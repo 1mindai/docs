@@ -7,6 +7,10 @@ availability: "Live (multilingual calls in beta)"
 public: true
 ---
 
+<Note>
+**This page is in review and not yet approved (DOCS-35).** It adds a drafted email-alias setup section and is not final. Remove this banner before publishing.
+</Note>
+
 The 1mind Ride-Along Superhuman is an AI sales engineer that joins your live calls
 as a full participant: on camera, with a voice, and with deep knowledge of your
 product. It listens to the whole room, watches what is shared on screen, and
@@ -101,6 +105,55 @@ to it, and:
 - **Recurring meetings are supported** (daily, weekly, monthly, yearly), including edited or cancelled single occurrences. You can also forward just one occurrence.
 - **Reschedules and cancellations sync.** Move or cancel the event and the Superhuman moves or bows out with it.
 - **All-day events are not supported.** If an invite can't be scheduled (no link, unsupported link, past event), you get an email explaining why.
+
+## Use a friendly email alias on your own domain
+
+By default, invites reach the Superhuman's system address (for example `superhuman-a1b2c3@1mind.app`). You can display a friendly address on your own domain instead, such as `meetings@yourcompany.com`. This has two parts: you set up forwarding in your own email system, and you enter the friendly address in the console so it shows in the UI.
+
+<Note>
+The **Email alias** field is **display only**. It changes the address your team sees and copies; it does not route any mail. Setting the alias without configuring forwarding schedules nothing.
+</Note>
+
+### The two email fields
+
+In the console, open the deployment and go to **Email settings**. There are two fields:
+
+- **Superhuman email**: the read-only system address (the real inbox). Invites must ultimately reach this address. Each deployment has its own, and **Sandbox and Production have different addresses**. The Production address exists only after the Sandbox deployment is promoted to Production; until then, use the Sandbox address for testing.
+- **Email alias**: the friendly address you want shown in the UI. Display only.
+
+### Set up forwarding from your own domain
+
+1. Decide the address on your domain, for example `meetings@yourcompany.com`.
+2. In your email or domain admin (Google Workspace, Microsoft 365, and so on), create a forwarding rule, alias, or group that forwards **all** mail sent to that address to the **Superhuman email for the correct environment**.
+3. Make sure **external forwarding is allowed**. Many domains block forwarding to outside addresses by default, and this must be turned on.
+4. Send a test calendar invite to your address and confirm the meeting appears in the **Upcoming** tab within a minute or two.
+
+<Warning>
+Forward to the **exact** Superhuman email for the environment you are using. Forwarding to the wrong or an old address means the invite is never matched to the deployment: nothing is scheduled, and no error is shown.
+</Warning>
+
+### Option: route through a Google Group
+
+A Google Group is one way to forward mail to the Superhuman. The group acts as an alias: invites sent to the group address are forwarded to the Superhuman's system address.
+
+1. **Create the group** at [groups.google.com](https://groups.google.com/). Give it a name and address (for example `meetings@yourcompany.com`). Leave members empty at creation; the Superhuman's address is external and is added afterward.
+2. **Set privacy so invites can reach it.** Set **Who can post** to **Entire organization** (if it is too restrictive, invites will not reach the Superhuman), and **Who can join** to **Only invited users** (so no one self-adds and starts receiving every invite).
+3. **Enable external members.** In **Group settings → General**, set **Allow external members** to **ON** and save.
+4. **Add the Superhuman.** Under **People → Members → Add members**, enter the Superhuman's email, leave **Subscription** as **Each email**, check **Directly add members**, and add.
+5. **Test it.** Send an invite to the group address; the meeting should appear in the **Upcoming** tab within a minute or two.
+
+### Enter the alias in the console
+
+Once forwarding works, enter your domain address in the **Email alias** field under **Email settings** for that deployment and environment. Your team will then see and copy your address instead of the default `@1mind.app` one.
+
+Because Sandbox and Production use different system addresses, set up **two** forwards and aliases if you both test in Sandbox and run in Production:
+
+| Your alias | Forward to |
+| --- | --- |
+| `meetings@yourcompany.com` | Production Superhuman email |
+| `meetings-test@yourcompany.com` | Sandbox Superhuman email |
+
+{/* TODO (DOCS-35, verify before publish): confirm the Email alias input is present in the Production console. Product's Calendar Integration guide notes it was missing, but it was reportedly restored on 2026-10-14 (cognition PR #9854). A quick console check confirms the current state. Owner: Sabina / Product. */}
 
 ## Engagement modes
 
