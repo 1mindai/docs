@@ -1,0 +1,5 @@
+User-agent: OneMindBot
+Allow: /
+
+User-agent: *
+Disallow: /
