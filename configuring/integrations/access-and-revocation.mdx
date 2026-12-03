@@ -1,0 +1,70 @@
+---
+title: "Access & revocation"
+description: "What access a customer grants 1mind for each CRM and marketing integration, and how an admin revokes it from inside their own platform without contacting 1mind."
+contentType: "reference"
+status: "draft"
+---
+
+<Note>
+**This page is in review and not yet approved (DOCS-37).** Salesforce, Account Engagement, and HubSpot are drafted from confirmed sources; Marketo and Eloqua are placeholders pending Pete Shum. Remove this banner before publishing.
+</Note>
+
+Your admin controls 1mind's access from inside your own platform. For each integration below, this page covers what you grant, how to revoke it yourself, how soon revocation takes effect, and where to audit activity. You do not need to contact 1mind to cut off access. On request, 1mind also deletes the stored credential and saved sign-in session.
+
+## Salesforce and Account Engagement (Pardot)
+
+Salesforce and Account Engagement use the same 1mind install, so the revocation steps are the same.
+
+**What you grant**
+
+- **The app:** the **1mind External Client App**, installed with the **1mind Integration Client** managed package.
+- **The identity it runs as:** a dedicated integration user that you create and control.
+- **The token type:** OAuth 2.0 authorization-code tokens, issued to the External Client App.
+
+**How your admin revokes access** (any one of these cuts off access on its own):
+
+1. **Revoke the OAuth tokens.** In **Setup → Connected Apps OAuth Usage**, find the 1mind app and revoke its tokens.
+2. **Block or uninstall the app.** Block the 1mind External Client App, or uninstall the 1mind Integration Client managed package.
+3. **Freeze or deactivate the integration user.** Freeze or deactivate the dedicated integration user the connection runs as.
+
+**How soon it takes effect:** immediately. The next API call from 1mind fails.
+
+**Where to audit:** Salesforce **Setup → Login History** and **Connected Apps OAuth Usage** show the integration user's sign-ins and the app's API activity.
+
+## HubSpot
+
+**What you grant**
+
+- **The app:** a private app you create in HubSpot (older connections use a 1mind Service Key), which issues an access token.
+- **The token type:** a HubSpot private-app access token.
+
+**How your admin revokes access** (either one):
+
+1. **Delete the app or key.** In HubSpot, delete the 1mind private app, or delete the 1mind Service Key.
+2. **Uninstall from Connected Apps.** Remove 1mind from your HubSpot **Connected Apps**.
+
+**How soon it takes effect:** immediately. The token stops working on the next request.
+
+**Where to audit:** HubSpot's private-app activity and Connected Apps pages show the app's calls.
+
+## Marketo
+
+{/* TODO (DOCS-37, owed from Pete Shum): document what access Marketo grants 1mind (the app/identity and token type), how an admin revokes it from inside Marketo without contacting 1mind, how soon it takes effect, and where to audit. Pete described in the source thread that Marketo differs from the Salesforce model. */}
+
+Revocation steps for Marketo are being confirmed with 1mind and will be added here.
+
+## Eloqua
+
+{/* TODO (DOCS-37, owed from Pete Shum): document what access Eloqua grants 1mind (the app/identity and token type), how an admin revokes it from inside Eloqua without contacting 1mind, how soon it takes effect, and where to audit. Pete described in the source thread that Eloqua differs from the Salesforce model. */}
+
+Revocation steps for Eloqua are being confirmed with 1mind and will be added here.
+
+## Related
+
+- [Salesforce OAuth & package install](/configuring/integrations/salesforce/oauth-setup)
+- [Salesforce overview](/configuring/integrations/salesforce/overview)
+- [Account Engagement (Pardot)](/configuring/integrations/pardot)
+- [HubSpot connection](/configuring/integrations/hubspot-connection)
+- [Marketo](/configuring/integrations/marketo) · [Eloqua](/configuring/integrations/eloqua)
+
+{/* TODO (DOCS-37, placement decision owed): this is drafted as one shared Access & revocation page. Decide whether to keep it shared and link to it from each integration guide, or inline a section per guide. */}

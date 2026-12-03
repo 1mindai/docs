@@ -5,6 +5,10 @@ icon: "hubspot"
 public: true
 ---
 
+<Note>
+**This page is in review (DOCS-39).** The Ride-Along deal scopes and an empty-opportunity troubleshooting entry are being added. Remove this banner before publishing.
+</Note>
+
 1mind connects to HubSpot in two ways, depending on which Superhuman you use. Each has its own permissions, objects, and setup.
 
 |  | **Inbound Website SDR** | **RideAlong** |
@@ -351,7 +355,8 @@ The connection requests the following HubSpot scopes:
 | `oauth` | Yes | Standard HubSpot app connection |
 | `crm.objects.contacts.read` | Yes | Read attendee Contacts for the pre-call briefing |
 | `crm.objects.companies.read` | Yes | Read the account for the pre-call briefing |
-| `crm.objects.deals.read` | Optional | Required only if the briefing includes Deal context, such as with the Sales Engineer profile |
+| `crm.objects.deals.read` | Required to choose a Deal | Reads Deal context for the briefing, and required whenever a rep selects a Deal or opportunity (including from account memory). Without it, no opportunity appears for any account. |
+| `crm.schemas.deals.read` | Required to choose a Deal | Lets 1mind search your Deals. HubSpot requires it alongside `crm.objects.deals.read` for the deal search. |
 | `crm.objects.custom.read` | Optional | Required only for the custom objects. Finds existing Ride-Along records to prevent duplicates. |
 | `crm.objects.custom.write` | Optional | Required only for the custom objects. Creates Ride-Along records and their associations. |
 | `crm.schemas.custom.read` | Optional | Required only for the custom objects. Reads the two Ride-Along object schemas. |
@@ -500,6 +505,10 @@ After you disconnect, new meetings no longer sync to HubSpot. Existing records r
 
   <Accordion title="Will running the same meeting twice create duplicates?">
     No. Reprocessing a meeting updates the existing records instead of creating new ones.
+  </Accordion>
+
+  <Accordion title="No opportunities appear when a rep selects an account.">
+    The connection is most likely missing the deal read scopes. Add `crm.objects.deals.read` and `crm.schemas.deals.read` to your HubSpot private app or Service Key and save. Adding scopes keeps the same token, so nothing is re-entered in 1mind, and opportunities appear on the next search.
   </Accordion>
 
   <Accordion title="The integration was working and has stopped.">

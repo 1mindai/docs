@@ -139,6 +139,7 @@
             "group": "Integrations",
             "pages": [
               "configuring/integrations/overview",
+              "configuring/integrations/access-and-revocation",
               "configuring/integrations/website-embed",
               "configuring/integrations/behind-the-form",
               "configuring/integrations/embedding-forms-calendars",

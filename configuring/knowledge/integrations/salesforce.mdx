@@ -5,6 +5,10 @@ contentType: "how-to"
 status: "published"
 ---
 
+<Note>
+**This page is in review (DOCS-36).** The Presentable documents guidance is being clarified. Remove this banner before publishing.
+</Note>
+
 The Salesforce integration brings your Salesforce **Knowledge articles**: including the images inside them, directly into the 1mind Knowledge Hub. Once connected, your published articles sync into the Hub on a schedule, and any images in an article are processed so they can be shown in conversation. When an article changes in Salesforce, the Hub picks it up on the next sync, so you no longer have to export or re-upload knowledge content by hand.
 
 This guide walks through connecting Salesforce step by step. The whole setup takes a few minutes; after that, the sync runs on its own.
@@ -48,7 +52,7 @@ Before you start, have these three things ready. They all come from your Salesfo
 
     If you want images in your articles to be processed and shown in conversation, turn on the **Presentable documents** toggle, this generates page images for in-conversation display. Then click **Connect Salesforce**.
 
-    <Tip>Turn on **Presentable documents** *before* you connect. It applies to new and updated documents and overrides per-document Presentable settings when an article syncs.</Tip>
+    <Warning>**Presentable documents** does more than process images. It marks every synced article **presentable**, which lets the Superhuman **show the full article** in conversation. Most Knowledge articles are not meant to be shown, so leave this **off** unless you want articles displayed. When on, it applies to new and updated documents and overrides per-document Presentable settings on each sync; undoing it in bulk requires help from 1mind. {/* TODO (DOCS-36, owed from Product / Priyank Chhipa): confirm whether article images can be processed without making the whole article presentable. If they can, separate image processing from showing the article here. */}</Warning>
 
     <Frame>
       <img src="/images/knowledge/salesforce/03-credentials-and-presentable-toggle.png" alt="Credentials and presentable toggle" />
@@ -108,7 +112,7 @@ Each synced Salesforce article is named with two parts:
 - **Salesforce document ID prefix** (e.g., `kA0au000000BnhCAS-en_US`), uniquely identifies the source article and its language.
 - **Article title** (e.g., `test 3.md`), for quick, human-friendly identification.
 
-You'll also see the **Source** column show **Salesforce**, and tags such as **text** and **presentable** on each document.
+You'll also see the **Source** column show **Salesforce**. Each document carries a **text** tag. A **presentable** tag appears only when **Presentable documents** is on, and it means that article can be shown in conversation. With Presentable off, articles sync as text and are not shown, which is the right result for most help-center content.
 
 ## Troubleshooting
 
