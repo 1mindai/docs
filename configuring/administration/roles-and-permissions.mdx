@@ -1,0 +1,76 @@
+---
+title: "Roles and permissions"
+description: "The five workspace and organization roles in 1mind, and a full matrix of who can do what."
+contentType: "reference"
+status: "published"
+public: true
+---
+
+Choose the role that matches the work someone needs to do. Workspace roles apply across the workspace. Superhuman Managers can train and publish any Superhuman in that workspace.
+
+## The roles
+
+| Role | Use it for |
+| --- | --- |
+| **Super Admin** | Organization administrators. Manages every workspace, organization settings, and organization-wide access. |
+| **Workspace Admin** | The person running a workspace. Manages its people, integrations, workflows, knowledge, and deployments. |
+| **Superhuman Manager** | People training Superhumans. Can train any Superhuman in this workspace, upload, create, edit, and assign knowledge, and promote versions to production. Uses approved workflows. Cannot delete library content or manage people or workspace credentials. |
+| **Member** | Reps and other users doing their day-to-day work. Can use their Superhumans and access their own meetings and related context. |
+| **Viewer** | Access to permitted conversations and reports. Can export permitted conversations and submit conversation feedback, but cannot view Superhuman configuration. |
+
+## Who can do what
+
+### Administration
+
+| Action | Super Admin | Workspace Admin | Superhuman Manager | Member | Viewer |
+| --- | --- | --- | --- | --- | --- |
+| Create workspaces and manage organization settings | Yes | No | No | No | No |
+| Grant or remove Super Admin access | Another person only | No | No | No | No |
+| Invite people and assign workspace roles | All workspaces | Managed workspace | No | No | No |
+
+### Knowledge and configuration
+
+| Action | Super Admin | Workspace Admin | Superhuman Manager | Member | Viewer |
+| --- | --- | --- | --- | --- | --- |
+| View Superhuman configuration | All Superhumans | Workspace Superhumans | Workspace Superhumans | No | No |
+| Create Superhumans | Yes | Yes | No | No | No |
+| Edit prompts, training, and tests | All Superhumans | Workspace Superhumans | Workspace Superhumans | No | No |
+| Use the Assistant to train a Superhuman | All Superhumans | Workspace Superhumans | Workspace Superhumans | No | No |
+| Upload knowledge and assign it to a Superhuman | All Superhumans | Workspace Superhumans | Workspace Superhumans | No | No |
+| Add or update knowledge on a Superhuman | All Superhumans | Workspace Superhumans | Workspace Superhumans | No | No |
+| Manage shared knowledge sources and delete library content | Yes | Yes | Upload, create, and edit; no deletion | No | No |
+| Create or edit Signal Studio definitions | All Superhumans | Workspace Superhumans | Workspace Superhumans | No | No |
+
+### Integrations, workflows, and deployments
+
+| Action | Super Admin | Workspace Admin | Superhuman Manager | Member | Viewer |
+| --- | --- | --- | --- | --- | --- |
+| Set up integrations and manage credentials | Yes | Yes | No | No | No |
+| Create, edit, or activate shared workflows | Yes | Yes | No | No | No |
+| Select approved workflows for a Superhuman | All Superhumans | Workspace Superhumans | Workspace Superhumans | No | No |
+| Manage scheduling Routing groups | Yes | Yes | No | No | No |
+| Create, edit, and test sandbox deployments | All Superhumans | Workspace Superhumans | Workspace Superhumans | No | No |
+| Publish to production | Yes | Yes | Workspace Superhumans | No | No |
+
+### Use and visibility
+
+| Action | Super Admin | Workspace Admin | Superhuman Manager | Member | Viewer |
+| --- | --- | --- | --- | --- | --- |
+| Read permitted conversations and reports | All workspaces | Workspace records | Permitted records | No | Permitted records |
+| View meetings and related context | All workspaces | Workspace records | Permitted records | Own meetings and related context | No |
+| Export permitted conversations | Yes | Yes | Yes | No | Yes |
+| Submit feedback on permitted conversations | Yes | Yes | Yes | No | Yes |
+| Submit feedback on own meetings | Yes | Yes | Yes | Yes | No |
+| Review feedback in the console and apply improvements | All Superhumans | Workspace Superhumans | No | No | No |
+
+## Scope matters
+
+Workspace roles apply only within that workspace. Super Admin is the organization-wide exception. Signal Studio definitions belong to a Superhuman.
+
+**Integrations and workflows:** Workspace Admins create and manage shared connections, credentials, and workflows. Superhuman Managers can attach approved workflows to Superhumans in their workspace.
+
+**Production access:** Members do not see environment toggles. Viewers can switch between permitted sandbox and production views, but cannot edit or publish. Superhuman Managers can train, test, and promote versions to production for any Superhuman in their workspace.
+
+## Related
+
+- [Settings & Administration](/configuring/administration/overview) · [SSO configuration](/configuring/administration/sso)
