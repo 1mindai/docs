@@ -161,7 +161,12 @@
                 ]
               },
               "configuring/integrations/calendars",
-              "configuring/integrations/marketo",
+              {
+                "group": "Marketo",
+                "pages": [
+                  "configuring/integrations/marketo"
+                ]
+              },
               "configuring/integrations/pardot",
               "configuring/integrations/eloqua",
               "configuring/integrations/chili-piper",
