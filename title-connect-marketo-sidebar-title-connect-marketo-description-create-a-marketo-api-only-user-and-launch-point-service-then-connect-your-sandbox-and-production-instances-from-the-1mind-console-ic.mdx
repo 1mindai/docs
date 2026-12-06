@@ -1,0 +1,208 @@
+---
+title: "Connect Marketo"
+sidebarTitle: "Connect Marketo"
+description: "Create a Marketo API-only user and LaunchPoint service, then connect your sandbox and production instances from the 1mind Console."
+icon: "plug"
+---
+
+This guide walks you through connecting Adobe Marketo Engage to 1mind. For what the integration reads and writes, see [Marketo: Inbound Website SDR](/path-to-marketo-inbound-guide).
+
+1mind connects to Marketo through a **LaunchPoint custom service**. The service belongs to an **API-only user**, whose **API role** controls what 1mind can access. You'll create all three in Marketo, then enter the service's **Client ID**, **Client Secret**, and your instance's **token endpoint** in the 1mind Console. Sandbox and production are connected separately, and each keeps its own credentials.
+
+## Before you begin
+
+Make sure you have:
+
+- **Access to the 1mind Console.** Your 1mind Customer Success Manager provides access.
+- **A Marketo Admin**, to create the API role, API-only user, and LaunchPoint service.
+- **Your Marketo sandbox and production instances.** If you have a sandbox, we recommend connecting it first, testing, then connecting production.
+- **The required Marketo fields created**, as agreed with 1mind Services in your field mapping.
+
+## Step 1: Create the API role
+
+<Steps>
+  <Step title="Create a new role">
+    In Marketo, go to **Admin → Users & Roles → Roles** and click **New Role**.
+  </Step>
+  <Step title="Name the role">
+    Enter a name you'll recognize, such as `1mind API`.
+  </Step>
+  <Step title="Select the API permissions">
+    Expand **Access API** and select the permissions your integration needs. See [Required permissions](#required-permissions) below. Then click **Create**.
+  </Step>
+</Steps>
+
+### Required permissions
+
+The permissions you need depend on how your integration is configured. 1mind Services confirms the final list with you.
+
+| Permission | Required | Purpose |
+| --- | --- | --- |
+| Read-Only Person | Yes | Look up known visitors and read Person fields |
+| Read-Write Person | Yes | Create and update Persons |
+| Read-Only Activity | Optional | Read recent activity to personalize the conversation |
+| Read-Write Activity | Optional | Log conversations as a 1mind custom activity |
+| Read-Write Custom Object | Optional | Store conversations on a 1mind custom object |
+| Read-Write Assets | Optional | Add Persons to a 1mind program and set their status |
+
+<Tip>
+  If your Marketo instance uses workspaces and person partitions, give the role access to the workspaces where 1mind should read and write Persons.
+</Tip>
+
+## Step 2: Create the API-only user
+
+<Steps>
+  <Step title="Invite a new user">
+    Go to **Admin → Users & Roles → Users** and click **Invite New User**.
+  </Step>
+  <Step title="Enter the user details">
+    Enter an email address, first name, and last name, such as `1mind API`, and click **Next**. The email address doesn't need to receive mail.
+  </Step>
+  <Step title="Assign the role">
+    Select the `1mind API` role you created in Step 1, select **API Only**, and click **Next**. Then click **Send**.
+  </Step>
+</Steps>
+
+## Step 3: Create the LaunchPoint service
+
+<Steps>
+  <Step title="Create a new service">
+    Go to **Admin → LaunchPoint**, click **New**, then select **New Service**.
+  </Step>
+  <Step title="Configure the service">
+    - **Display Name:** Enter a name you'll recognize, such as `1mind`.
+    - **Service:** Select **Custom**.
+    - **Description:** Optional.
+    - **API Only User:** Select the user you created in Step 2.
+
+    Click **Create**.
+  </Step>
+</Steps>
+
+## Step 4: Collect your credentials
+
+You need three values from Marketo:
+
+| Value | Where to find it |
+| --- | --- |
+| **Client ID** | **Admin → LaunchPoint**. Select the 1mind service and click **View Details**. |
+| **Client Secret** | Same location as the Client ID. |
+| **Token endpoint** | **Admin → Web Services**. In the **REST API** section, copy the **Identity** URL and add `/oauth/token` to the end. |
+
+For example, if your Identity URL is `https://123-ABC-456.mktorest.com/identity`, your token endpoint is:
+
+```text
+https://123-ABC-456.mktorest.com/identity/oauth/token
+```
+
+<Warning>
+  Treat the Client Secret like a password. Enter it only in the 1mind Console, and don't share it by email or chat.
+</Warning>
+
+## Step 5: Connect Marketo from the 1mind Console
+
+Your 1mind Customer Success Manager can walk you through this step.
+
+<Steps>
+  <Step title="Add a connection">
+    In the 1mind Console, go to **Workspace → Integrations** and click **\+ Add Connection**.
+
+    <Frame>
+      <img
+        src="/images/image-1794418078269.png"
+        alt="Add Connection on the Integrations page"
+      />
+    </Frame>
+  </Step>
+  <Step title="Select Marketo">
+    In the **Add a new connection** dialog, select **Marketo**.
+
+    <Frame>
+      <img
+        src="/images/integrations/marketo/02-select-marketo.png"
+        alt="Select Marketo in the Add a new connection dialog"
+      />
+    </Frame>
+  </Step>
+  <Step title="Enter the connection details">
+    In the **New Marketo connection** dialog:
+
+    - **Connection name:** Keep `Marketo`, or enter a name that tells this connection apart from others.
+    - **Environment:** Select **Sandbox** or **Production**, matching the Marketo instance the credentials came from.
+    - **Client ID:** Paste the Client ID from Step 4.
+    - **Client Secret:** Paste the Client Secret from Step 4.
+    - **Token endpoint:** Paste the token endpoint from Step 4.
+
+    Click **Create connection**.
+
+    <Frame>
+      <img
+        src="/images/integrations/marketo/03-new-connection.png"
+        alt="New Marketo connection dialog with connection name, environment, Client ID, Client Secret, and token endpoint"
+      />
+    </Frame>
+  </Step>
+  <Step title="Confirm the connection">
+    On the Marketo connection page, confirm the environment shows **Connected** at the top right of its tile.
+
+    <Frame>
+      <img
+        src="/images/integrations/marketo/04-connected.png"
+        alt="Marketo connection page showing the environment connected"
+      />
+    </Frame>
+  </Step>
+</Steps>
+
+<Note>
+  To connect the second environment, open the Marketo connection under **Workspace → Integrations** and click **Connect Production** (or **Connect Sandbox**) on the other tile. Use the credentials and token endpoint from that Marketo instance.
+</Note>
+
+## Verifying the connection
+
+On the Marketo connection page, click **List objects** on the connected environment's tile. Confirm the objects your integration uses appear.
+
+You can also confirm the credentials in Marketo: go to **Admin → LaunchPoint**, select the 1mind service, click **View Details**, then click **Get Token**. If a token is returned, the service is active.
+
+Your 1mind contact can also confirm on their end that API calls into your Marketo instance are succeeding.
+
+## Disconnecting
+
+To remove the integration:
+
+1. In the 1mind Console, go to **Workspace → Integrations**, open the Marketo connection, and click **Disconnect** on each environment's tile.
+2. In Marketo, go to **Admin → LaunchPoint** and deactivate or delete the 1mind service.
+3. Optionally, go to **Admin → Users & Roles → Users** and deactivate the 1mind API-only user.
+
+After you disconnect, new conversations no longer sync to Marketo. Existing Person field values and activities stay in Marketo.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="I can't create a role, user, or LaunchPoint service">
+    These steps require Marketo Admin permissions. Ask a Marketo Admin to complete them, or to grant you the necessary access.
+  </Accordion>
+
+  <Accordion title="The credentials aren't accepted">
+    Confirm you copied the full Client ID and Client Secret from **View Details**, and that the token endpoint ends in `/identity/oauth/token`. Also confirm the environment you selected matches the Marketo instance the credentials came from.
+  </Accordion>
+
+  <Accordion title="The connection succeeds but 1mind can't read or write data">
+    The API role may be missing a permission. In Marketo, go to **Admin → Users & Roles → Roles**, edit the 1mind role, and add the missing Access API permission. If your instance uses workspaces, confirm the role has access to the right workspaces.
+  </Accordion>
+
+  <Accordion title="The wrong Marketo instance was connected">
+    Disconnect the environment in the 1mind Console, then reconnect with the credentials and token endpoint from the correct Marketo instance.
+  </Accordion>
+
+  <Accordion title="The connection was working and has stopped">
+    The LaunchPoint service may have been deleted, the API-only user deactivated, or the role's permissions changed. Your instance may also have reached its daily API limit. Contact 1mind support to investigate.
+  </Accordion>
+</AccordionGroup>
+
+## Support
+
+For help with connecting Marketo:
+
+- **Email:** [support@1mind.com](mailto:support@1mind.com)
+- **1mind account manager:** use your existing channel

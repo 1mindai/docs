@@ -164,7 +164,8 @@
               {
                 "group": "Marketo",
                 "pages": [
-                  "configuring/integrations/marketo"
+                  "configuring/integrations/marketo",
+                  "title-connect-marketo-sidebar-title-connect-marketo-description-create-a-marketo-api-only-user-and-launch-point-service-then-connect-your-sandbox-and-production-instances-from-the-1mind-console-ic"
                 ]
               },
               "configuring/integrations/pardot",
