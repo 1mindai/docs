@@ -19,7 +19,7 @@ Your answers to these questions are captured in the field mapping worksheet and 
 | --- | --- |
 | Which Marketo fields the Superhuman can reference in conversation | [Deciding what the Superhuman says](#deciding-what-the-superhuman-says) |
 | Which form questions the Superhuman asks in conversation | [Collecting form information in conversation](#collecting-form-information-in-conversation) |
-| Whether conversation data lives on Person fields, a custom activity, or both | [Where conversation data lives](#where-conversation-data-lives) |
+| Whether conversation data lives on Person fields, a custom activity, a custom object, or a program | [Where conversation data lives](#where-conversation-data-lives) |
 | Which conversation fields to capture | [Recommended fields](#recommended-fields) |
 | How existing Person data is treated | [Creating and updating Persons](#creating-and-updating-persons) |
 | Whether Marketo or your CRM creates new people first | [Creating and updating Persons](#creating-and-updating-persons) |
@@ -41,6 +41,8 @@ Your answers to these questions are captured in the field mapping worksheet and 
 | Read-Write Person | Yes | Create and update Persons with conversation outcomes, and associate Munchkin cookies with Persons |
 | Read-Only Activity | Optional | Required only if recent activity (such as email clicks or web visits) is brought into the conversation |
 | Read-Write Activity | Optional | Required only if conversations are logged as a 1mind custom activity |
+| Read-Write Custom Object | Optional | Required only if conversations are stored on a 1mind custom object |
+| Read-Write Assets | Optional | Required only if Persons are added to a 1mind program |
 
 See [Connect Marketo](/path-to-marketo-connection-guide) for setup steps.
 
@@ -50,7 +52,7 @@ See [Connect Marketo](/path-to-marketo-connection-guide) for setup steps.
 | --- | --- | --- |
 | **Before the conversation** | The visitor has landed on your site but hasn't started talking | Captures the web session (Munchkin cookie, UTMs, URL values, form values) and looks up the visitor in Marketo |
 | **During the conversation** | The visitor and the Superhuman are talking | Looks up visitors who identify themselves and collects the information your forms would normally capture |
-| **After the conversation** | The conversation has ended | Writes conversation data back to Marketo (Person fields, the optional 1mind custom activity, and any custom fields you choose) and associates the visitor's Munchkin cookie with the Person |
+| **After the conversation** | The conversation has ended | Writes conversation data back to Marketo (Person fields, and optionally a 1mind custom activity, custom object record, or program membership) and associates the visitor's Munchkin cookie with the Person |
 
 ## Deployment types
 
@@ -114,8 +116,10 @@ When the conversation ends, 1mind writes what it learned back to Marketo. You de
 | --- | --- | --- |
 | **Person fields** | Simple to set up, easy to use in Smart Lists, scoring, and CRM sync | Holds only the most recent conversation. Each new conversation replaces the previous values. |
 | **1mind Conversation custom activity** | One activity per conversation on the Person's activity log, preserving full history. Can trigger Smart Campaigns directly. | The custom activity type must be created and approved in Marketo. |
+| **1mind Conversation custom object** | One record per conversation, linked to the Person, preserving full history in a structured, queryable form. Usable in Smart List filters. | Requires Marketo custom objects in your subscription. The object must be created and approved in Marketo. |
+| **Program membership** | Adds the Person to a 1mind program with a progression status, such as Engaged or Meeting Booked. Fits your existing program reporting and attribution. | Records that a conversation happened and its outcome, not the conversation details. Pair it with fields or an activity. |
 
-Many teams use both: a few key Person fields for segmentation, scoring, and CRM sync, and full detail on the custom activity. 1mind Services can review your Marketo instance with you to determine the best fit, and can help create the custom activity type.
+Many teams combine options: a few key Person fields for segmentation, scoring, and CRM sync, full detail on a custom activity or custom object, and program membership for attribution. 1mind Services can review your Marketo instance with you to determine the best fit, and can help create the custom activity or custom object.
 
 ### Recommended fields
 
@@ -198,7 +202,7 @@ Associating the cookie gives you:
   Cookie association uses the Read-Write Person permission, and it only applies to visitors whose browser has a Munchkin cookie, which requires Munchkin tracking on the page where the Superhuman runs. A cookie is associated only when the visitor shares an email address. 1mind never links a cookie to a Person based on its own visitor ID alone.
 </Note>
 
-1mind does not change lead score, lead status, lifecycle stage, program status, or owner unless you request it. Your Smart Campaigns continue to handle scoring, routing, alerts, and nurture.
+1mind does not change lead score, lead status, lifecycle stage, or owner, or add Persons to programs, unless you request it. Your Smart Campaigns continue to handle scoring, routing, alerts, and nurture.
 
 ## Using 1mind data in Marketo
 
