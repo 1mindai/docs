@@ -199,6 +199,47 @@ Once the Genesis User receives the invitation email, you can proceed with the se
 
   </Step>
 </Steps>
+
+## Sign in from an identity-provider app tile
+
+<Info>
+  **In review (DOCS-56).** This section is new and pending Services review. Remove this banner before publishing.
+</Info>
+
+Many teams sign in to their apps from a tile in their identity provider's dashboard, such as the Okta End-User Dashboard, Microsoft My Apps, or the Google apps menu. A 1mind tile works only when it points at the console's SSO bookmark link. Sign-in that starts from the identity provider on its own is not supported. The bookmark link starts the sign-in from the 1mind Console instead, sends the user to your identity provider, and brings them back to the console.
+
+### Find the SSO bookmark link
+
+A Super Admin can copy the link from the console:
+
+1. In the 1mind Console, go to **Settings** and open the **SSO** tab.
+2. On your SSO connection card, open the menu and select **SSO bookmark links**.
+3. Copy the **Organization SSO URL** (marked recommended).
+
+{/* TODO: screenshot of the SSO bookmark links menu on the SSO connection card. Owner: Miguel Ledesma (Services), or whoever can capture it from a production account. */}
+
+{/* TODO: blocked on Miguel Ledesma. Confirm the SSO bookmark links menu shows in production today (the ticket notes this wasn't checked), and confirm the exact click path to it on the SSO tab. */}
+
+{/* TODO: blocked on Miguel Ledesma. The menu also shows a Standard sign-in URL. When, if ever, should a customer use it instead of the Organization SSO URL? */}
+
+### Point the tile at the link
+
+Put the Organization SSO URL in the setting your identity provider uses for the tile's sign-in address:
+
+| Identity provider | Where the link goes |
+| --- | --- |
+| Okta | Add a **Bookmark App** whose **URL** is the Organization SSO URL, and assign it to the same users as your 1mind SAML app. In the SAML app's settings, hide its own tile so users see only the bookmark. |
+| Microsoft Entra ID | In the 1mind enterprise application, open **Single sign-on**, edit **Basic SAML Configuration**, and set **Sign on URL** to the Organization SSO URL. |
+| Google Workspace | In the 1mind SAML app, edit **Service provider details** and set **Start URL** to the Organization SSO URL. |
+
+{/* TODO: blocked on Miguel Ledesma. Verify each identity provider row against a working tenant. These setting names come from each provider's own admin console, not a 1mind source. */}
+
+### If a tile opens the wrong page
+
+A tile that points anywhere other than the bookmark link doesn't open the console. The user lands on a page that doesn't sign them in. Point the tile at the Organization SSO URL as above.
+
+Your users can always sign in at [app.1mind.com](https://app.1mind.com) with their work email, which sends them through your identity provider.
+
 ## Frequently Asked Questions
 
 **Q: The configuration link expired. How do I get a new one?**
