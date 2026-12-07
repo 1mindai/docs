@@ -1,0 +1,63 @@
+---
+title: "Start a conversation from your own button"
+description: "Open the 1mind widget and start a conversation when a visitor clicks a button or link on your own page."
+contentType: "how-to"
+status: "draft"
+---
+
+<Info>
+  **In review (DOCS-38).** This page is new and pending Product review. Remove this banner before publishing.
+</Info>
+
+Visitors don't have to find the widget launcher to talk to your Superhuman. Any button or link on your page, such as a "Talk to our AI guide" hero button or a call to action on a product page, can open the widget and start the conversation.
+
+This is a change to your own website only. Nothing needs to be set up in the 1mind Console.
+
+## Before you start
+
+- The 1mind widget is installed on the page. See [Website embed & script installation](/configuring/integrations/website-embed).
+- The deployment on that page uses a widget, not an embedded layout.
+
+{/* TODO: blocked on Sabina Mamedova (Product). Confirm this works for widget deployments only, and whether it applies to every widget layout the layout picker offers. */}
+
+## Add the button
+
+On the button's click handler, call `onemind.v1.startConversation()`:
+
+```html
+<button onclick="onemind.v1.startConversation()">Talk to our AI guide</button>
+```
+
+When a visitor clicks it, the widget opens and the conversation starts.
+
+## Handle a widget that hasn't loaded yet
+
+If a visitor clicks before the widget has finished loading, the call throws `Error: onemind: widget is not loaded yet`. Wrap the call so the button never fails silently, then retry after a short delay or show a fallback:
+
+```html
+<button id="talk-to-guide">Talk to our AI guide</button>
+<script>
+  document.getElementById("talk-to-guide").addEventListener("click", () => {
+    try {
+      onemind.v1.startConversation()
+    } catch (error) {
+      // The widget isn't loaded yet. Retry shortly, or show a fallback.
+    }
+  })
+</script>
+```
+
+{/* TODO: blocked on Muhammad Pen (Engineering). In production, startConversation also takes optional input, multimodal, waitForStart and deploymentCode, and resolves { experience, status } (it resolves true with no arguments). Which of these are meant for customers? Document only those here, and keep the SDK reference in step (DOCS-10). */}
+
+## The conversation starts muted
+
+A conversation started from your own button starts muted. The visitor clicks the unmute button inside the widget to turn on audio.
+
+This is how browsers work, and it's permanent. Chrome, Safari and other browsers block audio inside an embedded frame until the visitor clicks inside that frame. A click on your page doesn't count, so the widget can't start with audio on.
+
+If you mention it to visitors, one line is enough: "Click unmute in the chat to hear the guide."
+
+## Related
+
+- [SDK reference: startConversation](/developers/sdk-reference#startconversation)
+- [Website embed & script installation](/configuring/integrations/website-embed)

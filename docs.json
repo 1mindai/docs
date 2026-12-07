@@ -140,6 +140,7 @@
             "pages": [
               "configuring/integrations/overview",
               "configuring/integrations/website-embed",
+              "configuring/integrations/start-from-your-own-button",
               "configuring/integrations/behind-the-form",
               "configuring/integrations/embedding-forms-calendars",
               "configuring/integrations/iframe-embedding",
