@@ -36,6 +36,29 @@ Supported formats and limits:
 
 Do not rename a file extension to bypass a limit.
 
+### Upload a video as a demo
+
+<Info>
+  **In review (DOCS-55).** This section is new and pending Product review. Remove this banner before publishing.
+</Info>
+
+A video works as a demo only if **Demo video** is ticked when you upload it. A video uploaded without it is stored as an ordinary presentable video, and your Superhumans don't use it as a demo.
+
+1. In Knowledge Hub, select **Add document** and choose the video file.
+2. Mark the video **Presentable**. The **Demo video** option appears only on a video file marked Presentable.
+3. Tick **Demo video**. It starts unticked.
+4. Finish the upload.
+
+{/* TODO: blocked on Priyank Chhipa (Product, Knowledge Hub). What does a demo give the Superhuman that an ordinary presentable video doesn't? Add one or two sentences here, in customer terms. No current source states it. */}
+
+{/* TODO: blocked on Priyank Chhipa. Confirm the steps match the upload screen every account sees. The ticket's source is the redesigned upload screen, and the Knowledge Hub redesign is behind a feature flag (see DOCS-52). */}
+
+#### Fix a video that was uploaded without Demo video
+
+An existing upload can't be changed into a demo. Upload the video again with **Demo video** ticked.
+
+{/* TODO: blocked on Priyank Chhipa. Should the reader then disable or delete the original upload so Superhumans don't use both copies? If yes, link to "Control which Superhumans can use a document" below. */}
+
 ### Add from URL
 
 Choose the smallest mode that fits: **Single URL** for one known page, **URL List** for a defined CSV set, or **Website Crawl** to discover linked pages from a starting URL. Add tags, set Presentable as needed, and choose weekly or monthly auto-refresh when the content changes. New URL sources default to **Non-presentable** (a non-presentable page can still inform an answer). A website crawl defaults to a 1,000-page limit, supports up to 5,000 URLs, respects the site's robots rules, and can be narrowed by path prefix, depth, domains, subdomains, language, and exclusion patterns.
