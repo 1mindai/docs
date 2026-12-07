@@ -3,6 +3,9 @@ title: "Marketo: Inbound Website SDR"
 description: "How 1mind connects your Inbound Website SDR to Adobe Marketo Engage, what data flows in each direction, and the decisions you'll make with 1mind."
 sidebarTitle: "Marketo (Inbound Website SDR)"
 icon: "plug"
+contentType: "reference"
+status: "published"
+public: true
 ---
 
 The 1mind Marketo integration connects your Inbound Website SDR to Adobe Marketo Engage at three points in every conversation: before it starts, while it's happening, and after it ends. What the Superhuman learns lands on the Person record and in the Person's activity log, where your Smart Lists, Smart Campaigns, and scoring programs can act on it.
@@ -44,7 +47,7 @@ Your answers to these questions are captured in the field mapping worksheet and 
 | Read-Write Custom Object | Optional | Required only if conversations are stored on a 1mind custom object |
 | Read-Write Assets | Optional | Required only if Persons are added to a 1mind program |
 
-See [Connect Marketo](/path-to-marketo-connection-guide) for setup steps.
+See [Connect Marketo](/configuring/integrations/marketo-connect) for setup steps.
 
 ## How the integration works
 
@@ -227,7 +230,7 @@ Because conversation data is stored in standard Marketo fields and activities, y
     Your team completes the worksheet, typically within a week. It's the source of truth for both teams and covers which Marketo fields 1mind reads, what the Superhuman can reference in conversation, which form questions it asks, which fields 1mind writes after the conversation, and your update rules. Use Marketo API names, not display names.
   </Step>
   <Step title="Marketo fields and connection">
-    Your team creates the Marketo fields (and, optionally, the custom activity), then connects your sandbox and production instances from the 1mind Console. See [Connect Marketo](/path-to-marketo-connection-guide).
+    Your team creates the Marketo fields (and, optionally, the custom activity), then connects your sandbox and production instances from the 1mind Console. See [Connect Marketo](/configuring/integrations/marketo-connect).
   </Step>
   <Step title="Sandbox page">
     Your web development team places the Superhuman on a sandbox page using the launcher scripts 1mind provides.

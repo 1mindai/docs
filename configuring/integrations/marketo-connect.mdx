@@ -3,6 +3,7 @@ title: "Connect Marketo"
 sidebarTitle: "Connect Marketo"
 description: "Create a Marketo API-only user and LaunchPoint service, then connect your sandbox and production instances from the 1mind Console."
 icon: "plug"
+contentType: "how-to"
 ---
 
 This guide walks you through connecting Adobe Marketo Engage to 1mind. For what the integration reads and writes, see [Marketo: Inbound Website SDR](/configuring/integrations/marketo).
@@ -120,7 +121,7 @@ Your 1mind Customer Success Manager can walk you through this step.
 
     <Frame>
       <img
-        src="/images/image.png"
+        src="/images/integrations/marketo/select-marketo.png"
         alt="Select Marketo in the Add a new connection dialog"
         style={{ width: "100%", height: "auto" }}
       />
@@ -131,17 +132,17 @@ Your 1mind Customer Success Manager can walk you through this step.
 
     - **Connection name:** Keep `Marketo`, or enter a name that tells this connection apart from others.
     - **Environment:** Select **Sandbox** or **Production**, matching the Marketo instance the credentials came from.
+    - **Token host:** Paste the token endpoint from Step 4.
     - **Client ID:** Paste the Client ID from Step 4.
-    - **Client Secret:** Paste the Client Secret from Step 4.
-    - **Token endpoint:** Paste the token endpoint from Step 4.
+    - **Client secret:** Paste the Client Secret from Step 4.
 
     Click **Create connection**.
 
     <Frame>
       <img
         style={{ width: "100%", height: "auto" }}
-        src="/images/image-1796664444481.png"
-        alt="New Marketo connection dialog with connection name, environment, Client ID, Client Secret, and token endpoint"
+        src="/images/integrations/marketo/new-connection-dialog.png"
+        alt="New Marketo connection dialog with connection name, environment, token host, Client ID, and client secret"
       />
     </Frame>
   </Step>
@@ -151,7 +152,7 @@ Your 1mind Customer Success Manager can walk you through this step.
     <Frame>
       <img
         style={{ width: "100%", height: "auto" }}
-        src="/images/image-1796672472035.png"
+        src="/images/integrations/marketo/connection-connected.png"
         alt="Marketo connection page showing the environment connected"
       />
     </Frame>
