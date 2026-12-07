@@ -38,7 +38,7 @@ Your answers to these questions are captured in the field mapping worksheet and 
 | Permission | Required | Purpose |
 | --- | --- | --- |
 | Read-Only Person | Yes | Recognize known visitors and personalize the conversation |
-| Read-Write Person | Yes | Create and update Persons with conversation outcomes |
+| Read-Write Person | Yes | Create and update Persons with conversation outcomes, and associate Munchkin cookies with Persons |
 | Read-Only Activity | Optional | Required only if recent activity (such as email clicks or web visits) is brought into the conversation |
 | Read-Write Activity | Optional | Required only if conversations are logged as a 1mind custom activity |
 
@@ -50,7 +50,7 @@ See [Connect Marketo](/path-to-marketo-connection-guide) for setup steps.
 | --- | --- | --- |
 | **Before the conversation** | The visitor has landed on your site but hasn't started talking | Captures the web session (Munchkin cookie, UTMs, URL values, form values) and looks up the visitor in Marketo |
 | **During the conversation** | The visitor and the Superhuman are talking | Looks up visitors who identify themselves and collects the information your forms would normally capture |
-| **After the conversation** | The conversation has ended | Writes conversation data back to Marketo: Person fields, the optional 1mind custom activity, and any custom fields you choose |
+| **After the conversation** | The conversation has ended | Writes conversation data back to Marketo (Person fields, the optional 1mind custom activity, and any custom fields you choose) and associates the visitor's Munchkin cookie with the Person |
 
 ## Deployment types
 
@@ -70,7 +70,7 @@ Where the Superhuman lives on your site determines what it knows at the start of
 - **Form values (behind-the-form only):** The fields the visitor just submitted on your Marketo form.
 
 <Note>
-  A Munchkin cookie identifies a visitor only after Marketo has associated it with a Person. Anonymous cookies return no Person, and the conversation starts anonymously.
+  A Munchkin cookie identifies a visitor only after Marketo has associated it with a Person. Anonymous cookies return no Person, and the conversation starts anonymously. If the visitor shares their email during the conversation, 1mind associates the cookie afterward. See [Associating the Munchkin cookie](#associating-the-munchkin-cookie).
 </Note>
 
 ### Deciding what the Superhuman says
@@ -88,6 +88,7 @@ You make this decision **field by field**. For each value, choose whether the Su
 - A visitor is treated as a known Person when 1mind has a trusted identifier: a Munchkin cookie associated with a Person, a Marketo Person ID passed by your site, or an email address passed by your site or provided during the conversation.
 - 1mind assigns each visitor a 1mind visitor ID, which can be written to Marketo to link repeat conversations. The visitor ID is never used on its own to identify a person.
 - Without a trusted identifier, the conversation starts anonymously.
+- When an anonymous visitor shares their email during the conversation, 1mind associates their Munchkin cookie with the Person, so they're recognized on future visits.
 
 ## During the conversation
 
@@ -180,6 +181,23 @@ If Marketo syncs with Salesforce or another CRM, decide which system creates new
 | Marketo owns lead creation | Writes the Person (and the custom activity, if used) directly to Marketo. Your Marketo-to-CRM sync creates the Lead or Contact in your CRM. |
 | Your CRM owns lead creation and assignment | Writes to the CRM first. Your existing sync brings the person into Marketo, and 1mind does not also create the Person in Marketo. |
 
+### Associating the Munchkin cookie
+
+Many visitors arrive with a Munchkin cookie that isn't linked to anyone yet, because they've never filled out a Marketo form or clicked a tracked Marketo email. When one of these visitors shares their email address during the conversation, 1mind links their cookie to the Person after the conversation:
+
+1. 1mind finds the matching Person by email address, or creates a new Person if your rules allow it.
+2. 1mind associates the visitor's `_mkto_trk` cookie with that Person, the same way a Marketo form fill would.
+
+Associating the cookie gives you:
+
+- **Earlier web history:** Marketo attributes the visitor's previous anonymous page visits on your site to the Person, so their activity log shows what they browsed before the conversation.
+- **Ongoing tracking:** Future visits from that browser are logged on the Person, so your web-activity triggers and scoring apply.
+- **Recognition on return visits:** The next time the visitor comes back, 1mind identifies them from the cookie before the conversation starts.
+
+<Note>
+  Cookie association uses the Read-Write Person permission, and it only applies to visitors whose browser has a Munchkin cookie, which requires Munchkin tracking on the page where the Superhuman runs. A cookie is associated only when the visitor shares an email address. 1mind never links a cookie to a Person based on its own visitor ID alone.
+</Note>
+
 1mind does not change lead score, lead status, lifecycle stage, program status, or owner unless you request it. Your Smart Campaigns continue to handle scoring, routing, alerts, and nurture.
 
 ## Using 1mind data in Marketo
@@ -238,7 +256,7 @@ After you disconnect, new conversations no longer sync to Marketo. Existing Pers
   </Accordion>
 
   <Accordion title="Why didn't the Munchkin cookie identify a known visitor?">
-    Marketo only associates a Munchkin cookie with a Person after an identifying event, such as a form fill or a click on a tracked Marketo email. Visitors on a new device or browser, or who cleared their cookies, appear anonymous until they identify themselves.
+    Marketo only associates a Munchkin cookie with a Person after an identifying event, such as a form fill or a click on a tracked Marketo email. Visitors on a new device or browser, or who cleared their cookies, appear anonymous until they identify themselves. Once they share their email with the Superhuman, 1mind associates that browser's cookie with the Person, so they're recognized on their next visit.
   </Accordion>
 
   <Accordion title="Can the conversation replace a short form?">
