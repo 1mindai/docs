@@ -35,7 +35,8 @@
           {
             "group": "Overview",
             "pages": [
-              "using/overview"
+              "using/overview",
+              "using/completing-actions"
             ]
           },
           {
