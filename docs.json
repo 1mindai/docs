@@ -54,7 +54,8 @@
               {
                 "group": "Ride-Along",
                 "pages": [
-                  "using/superhumans/ride-along/conferencing"
+                  "using/superhumans/ride-along/conferencing",
+                  "configuring/integrations/ride-along-auto-join"
                 ]
               }
             ]
