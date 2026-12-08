@@ -53,21 +53,60 @@ In the Console, select the **Superhuman**, click **Deployments** → **Create Ne
 | **New launches** | AI Mode, Live Demo, Widget v2, Embedded v2 |
 | **Legacy (Limited support)** | Widget and Embedded, the previous designs |
 
-{/* TODO: screenshot of the Select a layout screen. */}
+Legacy layouts get limited support for new features and interface updates.
 
-{/* TODO: blocked on Kristine Lowery (Product Marketing) and Product. What does New launches give a customer over Legacy, and what does Limited support mean for a deployment that stays on Legacy? Add two or three sentences here. Also say who can choose AI Mode and Live Demo (Live Demo is a paid add-on) or leave them to their own pages. */}
+{/* TODO: screenshot of the Select a layout screen (New launches tab). */}
 
-**Dynamic layouts** is a setting on **New launches** layouts only, and it's on unless you turn it off. With it on, visitors can move between views, such as a sidebar, a floating window, an expanded view and full screen, without losing the conversation. With it off, a widget switches only between sidebar and floating, and an embedded layout only between expanded and full screen.
+{/* TODO: blocked on Kristine Lowery (Product Marketing). Two or three sentences on what New launches gives a customer over Legacy. Also decide whether AI Mode and Live Demo are covered here or only on their own pages (Live Demo is a paid add-on). */}
 
-To use dynamic layouts on a deployment:
+#### Widget v2 and Embedded v2
 
-1. In **Experience Builder**, choose a layout from **New launches**.
-2. Check that **Dynamic layouts** is on.
-3. Save, test the deployment, then promote it to Production.
+With **Widget v2** or **Embedded v2**, the Superhuman changes shape during one conversation. Visitors move between views without losing the conversation or leaving your page.
 
-A deployment on a **Legacy** layout doesn't offer dynamic layouts. To use them, choose a **New launches** layout.
+| View | What the visitor sees |
+| --- | --- |
+| **Expanded** | The Superhuman window centered over the page, with the chat beside it. The page behind it doesn't scroll. |
+| **Fullscreen** | The video fills the browser window. |
+| **Side-panel** or **Hover** | A rail on the right with your logo, the Superhuman video and the chat. The rest of your site stays usable. Slides, videos and the calendar the Superhuman shares open on the page next to the rail. |
+| **Picture-in-picture** | A small card with the video and the current reply. Visitors can drag it anywhere on the page. |
 
-{/* TODO: blocked on Product (Priyam Shah, to confirm). Confirm (1) where the Dynamic layouts setting sits after you pick a layout, (2) that the four views and the off-state behavior above still hold for Widget v2 and Embedded v2 (source: the October release page for the redesigned experience), and (3) whether widgets still offer Fixed or Floating. */}
+Where the conversation starts depends on the layout:
+
+- **Widget v2:** the launcher sits on the page. When the conversation starts, it opens in Side-panel or Hover, whichever the deployment uses. Closing it returns to the launcher and keeps the conversation.
+- **Embedded v2:** the embed sits on the page. When the conversation starts, the embed is replaced with a short note that the conversation continues, and the Superhuman opens in Expanded view.
+
+The experience never opens in Fullscreen on its own. Visitors choose Fullscreen themselves.
+
+{/* TODO: blocked on Priyam Shah. Confirm the starting templates for Widget v2: the release page names Pro and Pro Mini, DOCS-13 names Pro and Compact. Use one set of names on both pages. */}
+
+#### Turn it on
+
+1. Open the deployment in **Sandbox**, then open **Experience Builder** and select **Experience**.
+2. Under **Layout**, select the **New launches** tab, then **Widget v2** or **Embedded v2**.
+3. Widget only: choose the **Experience type**, **Side-panel** or **Hover** (see below).
+4. Turn on **Allow layout switching during conversation** so visitors can move between every view.
+5. **Save**, test on your staging site, then **Promote to Production**.
+
+{/* TODO: blocked on Priyam Shah. Is Allow layout switching during conversation on by default for a new Widget v2 or Embedded v2 deployment, and which views can a visitor use when it is off? */}
+
+#### Side-panel or Hover (widget only)
+
+A widget deployment uses one or the other.
+
+- **Side-panel:** your page resizes to make room for the rail, so nothing on the page is covered. Best for marketing sites, blogs and simple company sites.
+- **Hover:** the rail floats over your page, which stays full width. Best for web apps, dashboards, portals and sites with complex layouts. Test e-commerce sites first; they often need Hover.
+
+Choose **Hover** if your site has any of these, because Side-panel doesn't adjust them:
+
+- A menu that collapses into a hamburger menu at a set screen width. The browser window doesn't get narrower, so the menu doesn't switch.
+- Fixed elements that appear after the rail opens, such as late popups, headers that turn sticky on scroll, or cart and app drawers.
+- Page widths set by your site's own JavaScript.
+
+With Side-panel, a cookie banner can overlap the rail until the visitor dismisses it.
+
+<Warning>
+  Test on a staging site or a hidden test page before you promote to Production. Layout issues often show up only on a specific site.
+</Warning>
 
 <Tip>
   Before styling, gather the customer's brand colors and fonts (from their site or
