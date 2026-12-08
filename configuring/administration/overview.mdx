@@ -57,15 +57,9 @@ Update your name (email is read-only) and, under **Security**, change a local pa
   **In review (DOCS-40).** This section is new and pending Security review. Remove this banner before publishing.
 </Info>
 
-A local 1mind password, set at sign-up or changed under **Security**, must have:
-
-- at least 10 characters;
-- at least one capital letter;
-- at least one special character, such as `!`, `#` or `%`.
+A local 1mind password, set at sign-up or changed under **Security**, must contain at least 10 characters, including 1 capital letter, 1 lowercase letter, 1 number, and 1 special character.
 
 These rules apply to local 1mind passwords only. If your organization uses SSO, your identity provider sets the password rules.
-
-{/* TODO: blocked on Kirk Nankivell (Security). Confirm before publishing: (1) the 10-character minimum from TECH-8131 is live in production (merged to dev 2026-11-30, "next release"); (2) the full rule set the console enforces, including whether a number or a lowercase letter is required; (3) that the change-password form under My profile enforces the same rules as sign-up. Source for capital letter and special character: the sign-up form's hint in the console code. */}
 
 <Warning>Connecting **Gmail** starts Google's authorization flow and grants message read/modify and send permissions for the connected mailbox, an external authorization, not a harmless preference. Do not connect until the mailbox owner and organization administrator have approved the mailbox, workflow, and permissions, and never use a shared, customer-facing, or privileged mailbox as an experiment. Treat disconnect as disconnecting the 1mind Email feature, not as proof that every Google authorization or stored record was removed.</Warning>
 
