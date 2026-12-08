@@ -2,12 +2,8 @@
 title: "Microsoft admin approval"
 description: "The one-time approval some Microsoft tenants require before reps can connect Outlook, and the permissions it grants."
 contentType: "how-to"
-status: "draft"
+status: "published"
 ---
-
-<Note>
-**This page is in review and not yet approved (DOCS-18).** It is a new draft, gated until a reviewer approves it on the preview. Remove this banner before publishing.
-</Note>
 
 Some Microsoft tenants do not let users approve third-party apps for themselves. In those tenants, the first rep to connect Outlook sends an approval request for the **1mind Scheduling** app to the company's Microsoft admin, and every rep's connection waits on that one approval.
 
@@ -37,10 +33,10 @@ An admin cannot connect calendars on a rep's behalf. Connections are per rep. So
 
 Customer IT and security teams often ask which Microsoft permissions the connection requests. The connection requests these Microsoft Graph permissions:
 
-- **Calendars.ReadWrite** — read and write the rep's calendar to check availability and create events
-- **User.Read** — read the rep's basic profile
-- **offline_access** — keep the connection active without re-signing in
-- **OnlineMeetings.ReadWrite** — create Teams meetings for scheduled calls (required when the app calls `POST /me/onlineMeetings`)
+- **Calendars.ReadWrite**: read and write the rep's calendar to check availability and create events
+- **User.Read**: read the rep's basic profile
+- **offline_access**: keep the connection active without re-signing in
+- **OnlineMeetings.ReadWrite**: create Teams meetings for scheduled calls (required when the app calls `POST /me/onlineMeetings`)
 
 ## Related
 
