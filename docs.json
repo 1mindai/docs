@@ -73,7 +73,8 @@
             "group": "Sub-Agents",
             "pages": [
               "using/sub-agents/overview",
-              "using/sub-agents/calendar-routing"
+              "using/sub-agents/calendar-routing",
+              "using/sub-agents/live-demo"
             ]
           },
           {

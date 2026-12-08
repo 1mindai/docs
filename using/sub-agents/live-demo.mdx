@@ -1,0 +1,106 @@
+---
+title: "Live Demo setup"
+description: "What your team provides to set up Live Demo (sandbox, login, content, flows and guardrails), and answers to the security questions customers ask most."
+contentType: "how-to"
+status: "draft"
+---
+
+{/* TODO (DOCS-41, decide before publish): Visibility. This page stays gated (no public: true) until a reviewer rules on public vs gated, given the security detail. See ticket "Decision owed before drafting." */}
+
+{/* TODO (DOCS-41): Placement and title. "Using 1mind > Sub-Agents" is proposed. Confirm with reviewer. */}
+
+Live Demo lets a 1mind Superhuman show your product live. It signs in to a sandbox account you provide, then clicks, types and scrolls through your web app while explaining what is on screen. Live Demo runs on sales calls and on your website.
+
+<Note>Live Demo is in beta. Your feedback on early demos goes straight into improving it.</Note>
+
+To set up Live Demo we need six things from your team: a sandbox account, its login details, realistic data in that account, your product documentation, walkthrough videos, and a short list of flows and guardrails. This page explains each one and answers the security questions customers ask most.
+
+## Checklist
+
+| # | What we need | What to send |
+| --- | --- | --- |
+| 1 | Sandbox account | A dedicated demo or sandbox account in your web app that stays available to us |
+| 2 | Login details | Username and password, plus the authenticator setup key if 2FA is on, or the name of your SSO provider |
+| 3 | Realistic data | Records, dashboards and settings filled in, so no screen in the demo is empty |
+| 4 | Product documentation | Help docs and feature docs for the areas we will show |
+| 5 | Walkthrough videos | Recordings of the flows to demo. Videos you already have work |
+| 6 | Flows and guardrails | Three to five flows in priority order, and anything the Superhuman must never click |
+
+## Sandbox account
+
+The sandbox is the account the Superhuman signs in to and shows on screen. It should be a demo or sandbox account, never a real user's or a real customer's login.
+
+| What the sandbox needs | Details |
+| --- | --- |
+| Web app in a desktop browser | The product opens in a desktop browser and the flows we show stay in one browser tab |
+| Stable access | The account stays active and the login does not rotate or expire often |
+| Room for simultaneous demos | The account allows several sessions at once, or you give us one account per simultaneous demo. Otherwise demos sign each other out |
+| Realistic data | Feature demos need a fully set-up account with sample data and write access. Onboarding demos need a fresh account each time |
+| A reset plan (good to have) | A way to reset the account after demos, or a limit to view-only actions, so one demo does not change what the next one shows |
+| A clear path | Cookie and consent banners already accepted, browser notifications turned off, and no captcha on login or on the flows we show |
+
+## Login details
+
+A username and password for the sandbox account is the simplest setup. What we need depends on how the account signs in.
+
+| How the sandbox signs in | What to send |
+| --- | --- |
+| Username and password | The username and password |
+| Authenticator app (2FA) | The username, password and the setup secret key that generates the codes |
+| Single sign-on with Google or Microsoft | The provider name. One manual sign-in is needed, and the session is reused after that |
+| Sign-in link | A link that signs in to the sandbox directly |
+
+Not supported today: hardware security keys, phone-approval prompts, pop-up sign-in windows, and captcha on every login.
+
+<Warning>Share login details through a password manager share link, such as 1Password, or the channel your account team gives you. Do not send credentials in plain email or chat.</Warning>
+
+## Product documentation and walkthrough videos
+
+The Superhuman learns your product from the material you already have, together with a scan of the pages in your sandbox. The more context we get, the better the demo.
+
+**Documentation**
+
+- An overview of the product: what it does, the main screens, and how navigation is laid out
+- Feature docs for the areas we will show
+- How-to guides for the flows we will demo
+- Help center articles, FAQs and internal enablement material
+
+**Walkthrough videos**
+
+- Recordings of someone walking through each flow and explaining it as they go
+- Demo, onboarding or training videos you already have work, so there is no need to record new ones if these exist
+- For new recordings, use the sandbox account and walk through the product the way you would with a new customer
+
+## Flows and guardrails
+
+- **Flows:** three to five flows you want shown, in priority order. If you have a talk track for a flow (what to show and what to say at each step), send that too
+- **Guardrails:** the actions the Superhuman must never take, such as delete, send or pay
+- **Permissions:** give the sandbox account only the permissions the demo needs. Guardrails are instructions, so if an action must be impossible, remove that permission from the account. A read-only account is the strongest control
+- **Data on show:** use non-production data. For demos on your website, any visitor can see what is in the sandbox account, so include only data you are comfortable showing publicly
+
+## Security FAQ
+
+| Question | Answer |
+| --- | --- |
+| Which account does the Superhuman use? | A dedicated sandbox account that you create and control. It never uses an employee's or a customer's login |
+| Where is our password kept, and who can see it? | In an access-restricted password vault. Sign-in is automated, so no 1mind employee needs to see it. It is entered only on your product's own address or an identity provider you have listed |
+| Where does our product run during a demo? | In an isolated cloud browser created for that session. When the session ends, the browser is destroyed along with the page, cookies, local storage and downloads |
+| What is kept after a demo? | The cloud browser runs with zero data retention: no page content, URLs or screenshots are kept. 1mind keeps the conversation transcript and summary, with the screen described in words, for the retention period set on your account |
+| Are demo sessions recorded? | Browser sessions are not recorded as a routine. A diagnostic recording can be enabled for a specific setup to investigate an issue, and it is deleted after 30 days |
+| What can the Superhuman do in our product? | Only what the sandbox account can do, within the guardrails you set. It cannot type a web address. It starts at your product's address and moves by clicking inside your product |
+| Is our data used to train AI models? | No. We do not fine-tune on customer data. Your materials are used only for the Superhuman to reference in conversations with your buyers |
+| Can we allowlist your traffic? | Yes. Demo traffic reaches your product from fixed IP addresses. Ask your account team for them |
+| How do we pause it or revoke access? | Disable the sandbox account or change its password at any time. Live Demo can also be switched off for your account, and on request we delete the stored credential and saved sign-in session |
+| Who provides the cloud browser? | A sub-processor that holds SOC 2 Type II and ISO/IEC 27001 certifications and is listed on our sub-processor page. {/* TODO (DOCS-41): add the link to the sub-processor page (for example, the Trust Center) once the target is confirmed. */} |
+
+## What happens next
+
+1. Send the sandbox account and login details first. Setup starts once we have access.
+2. Send the documentation, videos, flows and guardrails as they are ready.
+3. We scan the pages in your sandbox and train the Superhuman on your material.
+
+For questions, the fixed IP addresses or security documentation, contact your 1mind account team.
+
+<Note>Cobrowse, which runs inside your own product in your user's signed-in session, needs no sandbox account or credentials and is out of scope for this page.</Note>
+
+{/* TODO (DOCS-41, reviewer decision): Whether to add product-fit limits from the internal sales guide (web apps only, no canvas-based screens, no file upload or drag and drop, text on the page only). That guide is internal and not customer-safe as written, and the limits may be out of date. Confirm current + customer-safe wording before including. */}
