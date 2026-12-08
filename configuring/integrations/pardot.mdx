@@ -108,7 +108,7 @@ The write order decides whether 1mind needs the Account Engagement API at all.
     | **IP Relaxation** | Per your security policy (1mind provides egress IPs on request) |
     | **Refresh Token Policy** | Valid until revoked, or per your policy |
 
-    Your 1mind implementation engineer sends an **Authorize** link from the 1mind console. The integration user opens it, signs in to Salesforce, and approves access, once for each 1mind connection the design uses (Salesforce, and Account Engagement for Path B). Salesforce returns the org's address with the approval, so you don't provide a My Domain URL or any app credentials.
+    You receive an **Authorize** link from 1mind, sent from the 1mind console. The integration user opens it, signs in to Salesforce, and approves access, once for each 1mind connection the design uses (Salesforce, and Account Engagement for Path B). Salesforce returns the org's address with the approval, so you don't provide a My Domain URL or any app credentials.
 
     **Re-authorization** is required if the integration user is deactivated, the refresh token is revoked, or 1mind adds a scope to the ECA (for example, moving from Path A to Path B).
   </Step>
