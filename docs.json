@@ -73,7 +73,8 @@
             "group": "Sub-Agents",
             "pages": [
               "using/sub-agents/overview",
-              "using/sub-agents/calendar-routing"
+              "using/sub-agents/calendar-routing",
+              "using/sub-agents/scheduling-links"
             ]
           },
           {
@@ -161,6 +162,8 @@
                 ]
               },
               "configuring/integrations/calendars",
+              "configuring/integrations/microsoft-admin-approval",
+              "configuring/integrations/round-robin-teams",
               "configuring/integrations/marketo",
               "configuring/integrations/pardot",
               "configuring/integrations/eloqua",
