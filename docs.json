@@ -160,6 +160,7 @@
                   "configuring/integrations/hubspot-connection"
                 ]
               },
+              "configuring/integrations/calendar-routing-setup",
               "configuring/integrations/calendars",
               "configuring/integrations/marketo",
               "configuring/integrations/pardot",
