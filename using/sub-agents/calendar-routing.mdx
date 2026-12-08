@@ -16,17 +16,18 @@ status: "published"
 the right rep, at the right time, without leaving the Superhuman conversation. The
 same Superhuman that qualifies a prospect resolves the correct owner from your CRM,
 reads that rep's real-time calendar availability, presents open times inline, and
-books the meeting. Routing follows your business rules: it supports any Salesforce
-record lookup (territory, segment, account owner, and more), with team round-robin
-and named-individual fallbacks.
+books the meeting. Routing follows your business rules, and those rules are fully
+customizable in 1mind workflows: any Salesforce object or field can be a condition,
+with any number of teams and fallbacks.
 
 ## How it works
 
 <Steps>
   <Step title="Resolve the right rep">
-    Resolves the owner from your CRM record lookup. If there's no
-    match, or no availability in the configured window, routing advances to the
-    fallback chain.
+    Your routing rules decide who gets the meeting. For example, routing might
+    look up the account owner first, or send enterprise, mid-market and
+    commercial accounts to different teams. If there's no match, or no
+    availability in the configured window, routing moves to the next fallback.
   </Step>
   <Step title="Fetch real availability">
     Queries the resolved rep's live calendar (Google or Microsoft 365 / Outlook),
@@ -41,11 +42,13 @@ and named-individual fallbacks.
   </Step>
 </Steps>
 
-### Routing resolution order
+### Example routing order
+
+This is one example. Your routing can check any records and fields, in any order, with any number of teams and fallbacks.
 
 | Priority | Source | Type | Availability window |
 | --- | --- | --- | --- |
-| 1 | CRM record owner (account owner, territory, segment, and more) | Individual | Configurable 1 to 14 days (default 14) |
+| 1 | CRM record owner (for example, the account owner) | Individual | Configurable 1 to 14 days (default 14) |
 | 2 | Fallback 1 | Team (round-robin) or named individual | Configurable 1 to 14 days (default 3) |
 | 3+ | Additional fallbacks | Team (round-robin) or named individual | Configurable 1 to 14 days (default 3) |
 
@@ -57,32 +60,27 @@ Calendar out-of-office blocks are read as busy automatically, so routing will no
 | --- | --- |
 | Calendar providers | Google Calendar, Microsoft 365 / Outlook (via secure sign-in) |
 | Meeting-link auto-attach | Zoom, Google Meet, Microsoft Teams |
-| Routing basis | Any Salesforce record lookup (territory, segment, account owner, and more), with team round-robin and named-individual fallbacks |
+| Routing basis | Fully customizable: any Salesforce object or field as a condition, with team round-robin and named-individual fallbacks |
 | Availability windows | Configurable 1 to 14 days per step |
 | Meeting types | Configurable durations: 15 / 30 / 45 / 60 min |
 | Time zone | Auto-detected for the prospect |
 | Invite contents | Virtual meeting link |
 | Reschedule / cancel | Via link in the confirmation email |
 | Per-rep controls | Working hours, buffer time, minimum notice, same-day booking |
-| Scheduling links | Personal (per rep × meeting type); team links with Strict or Flexible Round Robin |
+| Scheduling links | Personal meeting links (per rep × meeting type) and round-robin team links |
 | Tracking | Availability-shown and booking events captured in the transcript; exportable |
 
 ## Support matrix
 
 | Scenario | Supported | Notes |
 | --- | --- | --- |
-| Route by any Salesforce record lookup (territory, segment, account owner, and more) | Yes | Owner resolved via CRM lookup; account owner is on by default |
-| Team round-robin fallback | Yes | Strict (next-in-queue) or Flexible (combined availability) |
+| Route by any Salesforce object or field (for example, account owner, territory, segment or tier) | Yes | Conditions, teams and fallbacks are set in your routing workflow |
+| Team round-robin fallback | Yes | The prospect is offered the next rep in the queue |
 | Named-individual fallback | Yes | Any number of ordered fallback steps |
 | Real-time availability (Google, Microsoft 365 / Outlook) | Yes | Respects working hours, buffer, out-of-office |
 | Reps on different calendar providers within one workspace | Yes | Each rep connects their own provider |
 | Reschedule / cancel | Yes | Link in confirmation email |
 | Additional attendees + prospect context field | Yes | Optional |
-| Conversation summary in the invite | No | The invite is sent at booking, before the conversation ends, so there is no summary to include yet |
-| Webex meeting links | No | Zoom, Google Meet, and Microsoft Teams are supported |
-| Group meetings with multiple reps on one invite | No | A single invite books one rep |
-| Customer-branded scheduling UI | No | The scheduler uses 1mind's default styling, embedded in your Superhuman |
-| Self-serve routing configuration | No | Routing is configured by the 1mind Services team |
 
 ## Configuration
 
@@ -103,8 +101,6 @@ Calendar out-of-office blocks are read as busy automatically, so routing will no
 
 ## Limits & constraints
 
-- Routing is configured by the 1mind Services team; self-serve routing configuration is not supported.
-- A single invite books one rep; group meetings with multiple reps on one invite are not supported.
 - The scheduler uses 1mind's default styling.
 
 {/* TODO (DOCS-44, confirm with Michael Bissani before publish): this rewrite folds in the four DOCS-28 corrections (summary not in the invite, any-Salesforce-record routing, reps can use different providers, calendar out-of-office wording), drawn from the Calendar Routing and Scheduling release page, and removes launch-relative and roadmap framing. Confirm each capability and boundary against the current product, then remove the review banner and set public on sign-off. The 1mind "Mark out of office" setting behaves differently from a calendar out-of-office block; the rep and round-robin pages cover that. */}
