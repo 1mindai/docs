@@ -1,0 +1,59 @@
+---
+title: "Completing actions in the conversation"
+description: "How a 1mind Superhuman takes real actions during a conversation — booking, creating records, running checkout, or activating a product — instead of only answering questions."
+contentType: "explanation"
+status: "published"
+public: true
+---
+
+A 1mind Superhuman does more than answer questions. During a conversation it can take real actions on your systems: book a meeting, create or update a CRM record, run a checkout, or turn on a product. The person stays in the conversation and finishes the task in one place, instead of being sent off to a separate page or button.
+
+This page explains the ways a Superhuman completes an action, how each is set up, and how to choose the one that fits your use case.
+
+## The ways a Superhuman takes action
+
+### Tool calls (the general-purpose path)
+
+A **tool call** is a named action the Superhuman can invoke mid-conversation. When the Superhuman decides an action is needed, it calls the tool, your system does the work, and the result comes back into the conversation. This is the same mechanism that books meetings in-flow.
+
+Tool calls run in a few ways:
+
+- **Built-in actions** handled by 1mind directly, such as presenting content or setting a goal in the session.
+- **Your own actions through a tool server or processor.** 1mind forwards the call to your connector, where a method you implement runs your business logic or calls your API, for example looking up an account, creating a lead, or activating a product or plan. Example methods include `getMeetingLink`, `createLead`, and `lookupAccount`, plus any custom method you define.
+- **Longer actions as background workflows.** For operations that take more than a moment or need retries, a tool call starts an asynchronous workflow. The Superhuman acknowledges right away and keeps talking while the workflow runs. For example, a `create_lead` workflow can validate, enrich, create the record, and send a notification in the background.
+
+For the technical detail and configuration, see [Tool Calls](/developers/tool-calls).
+
+### Skills that complete a transaction
+
+Some actions come packaged as **Skills** you attach to a Superhuman:
+
+- **SMB Closer** — configure, price, quote, and pay in one conversation.
+- **Stripe Checkout** — checkout and CPQ quoting against your pricing rules.
+
+See [Skills](/using/skills/overview) for the full list.
+
+### Booking and scheduling
+
+Booking a meeting is the most common built-in action: the Superhuman resolves the right rep, reads live availability, and books the meeting inside the conversation. See [Sub-Agents](/using/sub-agents/overview) for how calendar routing and booking work.
+
+### Confirming the outcome
+
+After an action completes, the outcome is written back to your systems in post-processing, for example updating the CRM record or logging the conversation, so the result lands where your team already works. See [Pre & Post Processing](/developers/pre-post-processing).
+
+## How an action is set up
+
+Actions are configured per Superhuman with your 1mind implementation team. For a custom action, you expose a method in your connector or point 1mind at your API, 1mind defines the tool so the Superhuman knows when to call it and how to handle success and failure, and the action is tested and promoted to production before it goes live. For a packaged Skill, you enable the Skill and configure it against your pricing or systems.
+
+## Example: complete a product upgrade in the conversation
+
+A product-led (PLG) Superhuman embedded in your app can complete an upgrade or activation during the conversation, instead of pointing the user to an Activate button they have to click elsewhere. When a user says they want to turn on a product, the Superhuman calls your activation action ("Want me to turn that on for you now?"), your system performs the upgrade, and the Superhuman confirms it, all without leaving the chat. Because the upgrade happens inside the conversation, the user stays in the flow and the outcome is attributed to the Superhuman.
+
+{/* TODO (FREQ-206, retroactive PM validation by Sachin): confirm any constraints specific to PLG upgrade/activation actions (authentication, payment handling, which systems can be activated) beyond the general tool-call mechanism, and adjust the example if needed. */}
+
+## Related
+
+- [Tool Calls](/developers/tool-calls)
+- [Skills](/using/skills/overview)
+- [Sub-Agents](/using/sub-agents/overview)
+- [Pre & Post Processing](/developers/pre-post-processing)
