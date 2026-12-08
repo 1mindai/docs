@@ -15,16 +15,16 @@ public: true
 
 ### 1.1 Overview
 
-1mind deploys **Superhumans** that hold real-time voice and chat conversations with website visitors, prospects, and customers. A Superhuman answers product questions, qualifies the buyer against the customer's own criteria, and books the right meeting. Every conversation produces structured output: a summary, a readable transcript, qualification and discovery signals, the meeting outcome, and attribution data.
+1mind deploys **Superhumans** that hold real-time voice and chat conversations with website visitors, prospects, and customers. A Superhuman answers product questions, qualifies the buyer against your own criteria, and books the right meeting. Every conversation produces structured output: a summary, a readable transcript, qualification and discovery signals, the meeting outcome, and attribution data.
 
-The Account Engagement (Pardot) integration sends that output to the customer's marketing automation platform and to Salesforce. Depending on where the customer routes leads, 1mind writes approved data to:
+The Account Engagement (Pardot) integration sends that output to your marketing automation platform and to Salesforce. Depending on where you route leads, 1mind writes approved data to:
 
 - **Salesforce** (Lead, Contact, Task, or a 1mind conversation custom object), through the 1mind Salesforce connector; and/or
 - **Account Engagement Prospects** (default and custom Prospect fields, list membership, and optionally External Activities), through the **Account Engagement API v5**.
 
 Account Engagement then does what it already does: scoring and grading, automation rules, Engagement Studio, completion actions, assignment, and synchronization with Salesforce through the Salesforce connector.
 
-**One app per customer.** Every Salesforce customer installs the **1mind External Client App (1mind ECA)**, and the same app authorizes 1mind for Salesforce and for Account Engagement. The customer does not build an OAuth app and never runs two apps for 1mind. Their work is limited to installing the app, approving access as a dedicated integration user, and giving 1mind the Account Engagement Business Unit ID.
+**One app for both connections.** You install the **1mind External Client App (1mind ECA)**, and the same app authorizes 1mind for Salesforce and for Account Engagement. You don't build an OAuth app or run two apps for 1mind. Your work is limited to installing the app, approving access as a dedicated integration user, and giving 1mind your Account Engagement Business Unit ID.
 
 ### 1.2 What this guide covers
 
@@ -36,7 +36,7 @@ Account Engagement then does what it already does: scoring and grading, automati
 | **5. Data Model and Field Options** | Prospect fields, history-layer options (Account Engagement has no custom data objects), limits, and write rules | Account Engagement and Salesforce admins |
 | **6–10. Automation, testing, operations** | Automation patterns, acceptance tests, monitoring, go-live checklist, intake | Marketing Ops, 1mind |
 
-This guide does not cover Superhuman persona design, content training, or website deployment. Those are handled in the 1mind onboarding process. 1mind fits into the customer's existing lead-management process instead of creating a parallel one. **The first system 1mind writes to is the system where routing happens today.**
+This guide does not cover Superhuman persona design, content training, or website deployment. Those are handled in the 1mind onboarding process. 1mind fits into your existing lead-management process instead of creating a parallel one. **The first system 1mind writes to is the system where routing happens today.**
 
 ### 1.3 Guiding principle: keep your existing workflow and write order
 
@@ -52,7 +52,7 @@ Because Account Engagement and Salesforce share data through the Salesforce conn
 
 The write order decides whether 1mind needs the Account Engagement API at all.
 
-| Path | When to use | What the customer does | Status |
+| Path | When to use | What you do | Status |
 | --- | --- | --- | --- |
 | **A. Salesforce only, through the 1mind ECA** | Salesforce routes first. Account Engagement receives 1mind data through its existing Salesforce connector sync. | Install the 1mind ECA; approve access as the integration user. | **Production-ready** |
 | **B. Salesforce + Account Engagement, through the 1mind ECA** | Account Engagement routes first, or the design needs list membership or External Activities. | Install the 1mind ECA; approve access as an integration user who is also an Account Engagement user; provide the Business Unit ID. | **Production-ready** |
@@ -88,7 +88,7 @@ The write order decides whether 1mind needs the Account Engagement API at all.
   <Step title="Confirm write order, sync behavior, and connection path">
     Answer these with Marketing Ops, RevOps, and the Salesforce administrator: where are new leads created and routed today (Salesforce or Account Engagement)? How does Account Engagement create Salesforce records? For every field 1mind will write, what is the connector sync behavior? May 1mind **create** net-new records, or only **update** existing ones? Which stages use Account Engagement? Where will conversation history live? Which connection path applies (A or B)?
 
-    **Output:** a one-page decision recorded in the customer's 1mind solution blueprint.
+    **Output:** a one-page decision recorded in your 1mind solution blueprint.
   </Step>
   <Step title="Create the integration user">
     In Salesforce **Setup → Users**, create a dedicated user (e.g. `1mind Integration`) with a monitored team mailbox; a *Salesforce Integration* user license is appropriate where available. Assign a permission set granting **API Enabled** and the object access the design needs (Lead, Contact, Task, Campaign Member, and the 1mind conversation object). **Path B:** also make the user an Account Engagement user in the target business unit with permission to create/edit Prospects and use the API. All 1mind writes are attributed to this user.
@@ -108,7 +108,7 @@ The write order decides whether 1mind needs the Account Engagement API at all.
     | **IP Relaxation** | Per your security policy (1mind provides egress IPs on request) |
     | **Refresh Token Policy** | Valid until revoked, or per your policy |
 
-    1mind sends an **Authorize** link from the 1mind console. The integration user opens it, signs in to Salesforce, and approves access, once for each 1mind connection the design uses (Salesforce, and Account Engagement for Path B). Salesforce returns the org's address with the approval, so the customer does not provide a My Domain URL or any app credentials.
+    You receive an **Authorize** link from 1mind, sent from the 1mind console. The integration user opens it, signs in to Salesforce, and approves access, once for each 1mind connection the design uses (Salesforce, and Account Engagement for Path B). Salesforce returns the org's address with the approval, so you don't provide a My Domain URL or any app credentials.
 
     **Re-authorization** is required if the integration user is deactivated, the refresh token is revoked, or 1mind adds a scope to the ECA (for example, moving from Path A to Path B).
   </Step>
@@ -133,7 +133,7 @@ The write order decides whether 1mind needs the Account Engagement API at all.
     Run in a sandbox or demo business unit first, then production: authorize the ECA; update a 1mind field on a test Lead/Contact and confirm it syncs to the Prospect; (Path B) list the custom fields via the API, upsert a test Prospect, add it to a list, and post an External Activity; write the history record twice with the same conversation ID and confirm one record; run a full test conversation.
   </Step>
   <Step title="Configure Account Engagement automation">
-    Configure the customer-owned automation that reacts to 1mind data (Part 6), after the connections are verified so automation is tested against real 1mind records.
+    Configure your own automation that reacts to 1mind data (Part 6), after the connections are verified so automation is tested against real 1mind records.
   </Step>
 </Steps>
 
