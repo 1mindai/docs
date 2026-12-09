@@ -23,11 +23,11 @@ public: true
     6sense matches the IP address to a company using its own firmographic database and returns the company name to 1mind, when a match exists.
   </Step>
   <Step title="1mind associates the company with the conversation">
-    1mind associates the returned company with the corresponding conversation, giving the customer company-level visibility into an otherwise anonymous session.
+    1mind associates the returned company with the corresponding conversation, giving you company-level visibility into an otherwise anonymous session.
   </Step>
 </Steps>
 
-Currently, IP addresses are sent to 6sense in a daily batch at the end of each day, not in real time, company data typically appears within 24 hours of a session ending. No integration work, code changes, or tracking pixel are required on the customer's website. This enrichment capability is provided free for 1mind customers.
+Currently, IP addresses are sent to 6sense in a daily batch at the end of each day, not in real time, company data typically appears within 24 hours of a session ending. No integration work, code changes, or tracking pixel are required on your website. This enrichment capability is provided free for 1mind customers.
 
 ## Data shared with 6sense
 
@@ -37,7 +37,7 @@ Only the following data elements are sent to 6sense:
 | --- | --- |
 | IP address | Yes |
 | Timestamp | Yes |
-| Unique organization ID (identifying a 1mind customer tenant, not the customer name itself) | Yes |
+| Unique organization ID (identifying your 1mind account, not your company name) | Yes |
 | Visitor name, email, or other individual-level PII | No |
 | Conversation content / transcript | No |
 
@@ -45,7 +45,7 @@ Only the following data elements are sent to 6sense:
 
 ## Purpose of use
 
-- 6sense enrichment is used solely to attach company-level (firmographic) identity to otherwise anonymous conversations, enabling lead visibility and pipeline/revenue attribution reporting for the customer.
+- 6sense enrichment is used solely to attach company-level (firmographic) identity to otherwise anonymous conversations, enabling lead visibility and pipeline/revenue attribution reporting for you.
 - The service does not perform automated profiling or decision-making that produces legal or similarly significant effects on individuals. It returns company-level match data only; it does not affect how any individual is treated.
 
 ## What is never overwritten
@@ -61,7 +61,7 @@ If a session already has an identified company (for example, because the visitor
 
 ## Customer control
 
-1mind offers an opt-out capability for customers who prefer that no IP address data be sent to 6sense for enrichment purposes. When opted out, no IP addresses are shared with 6sense and the customer's anonymous sessions do not receive 6sense-based company enrichment. Opt-out can be enabled for a customer on request.
+If you prefer that no IP address data be sent to 6sense for enrichment, you can opt out. When opted out, no IP addresses are shared with 6sense and your anonymous sessions do not receive 6sense-based company enrichment. Opt-out is enabled on request.
 
 ## FAQ
 
@@ -76,6 +76,6 @@ If a session already has an identified company (for example, because the visitor
     No. The service provides company-level enrichment data only; it does not perform profiling or decision-making that affects individuals, and is not classified under any EU AI Act risk tier on that basis.
   </Accordion>
   <Accordion title="Is there a cost, or any setup required?">
-    No. The integration is provided at no cost and requires no setup, code changes, or tracking pixel on the customer's site. This is an included benefit for being a 1mind customer.
+    No. The integration is provided at no cost and requires no setup, code changes, or tracking pixel on your site. This is an included benefit for being a 1mind customer.
   </Accordion>
 </AccordionGroup>
