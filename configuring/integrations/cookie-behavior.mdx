@@ -1,6 +1,6 @@
 ---
 title: "Cookie behavior"
-description: "How the 1mind script loads relative to cookies and consent, cookies are optional, first-party, and gated behind your existing CMP."
+description: "How the 1mind launcher handles cookies and consent: cookies are optional and first-party, the launcher can wait for your consent manager's signal, and blocking the script itself hides the widget."
 contentType: "explanation"
 status: "published"
 ---
@@ -24,12 +24,34 @@ Both are entirely opt-in and customer-controlled. With neither enabled, the Supe
 
 ## Consent model
 
-The launcher loads behind your existing **CMP / tag-manager consent gate** (for example OneTrust or Cookiebot). Your data-privacy team controls how 1mind's cookies are classified (Functional/Required vs. Non-essential) within your CMP.
+<Info>
+  **In review (DOCS-20).** This section is updated and pending review. Remove this banner before publishing.
+</Info>
+
+The launcher reads the visitor's consent from your consent manager (CMP). It recognizes consent signals from OneTrust, Cookiebot and Google consent mode. Your data-privacy team controls how 1mind's cookies are classified (Functional/Required vs. Non-essential) within your CMP.
 
 If a visitor declines cookies, there are two graceful paths:
 
 - The Superhuman runs in **limited-memory mode** (no cross-session persistence), or
 - The widget **waits for the CMP consent signal** before initializing.
+
+### Recommended setup with a consent manager
+
+Load the launcher as a normal deferred script, not as a tag your consent manager controls, and turn on **Require consent**. The launcher then loads for every visitor and waits for the consent signal itself before it sets any cookie, such as `om_user_token` for remember-user. If you use a consent manager, turn on Require consent.
+
+{/* TODO: blocked on Alex Quin. Where is Require consent set (deployment Launch Settings, or another screen), and what is the exact label? */}
+
+### If your consent manager blocks the launcher script
+
+Blocking the launcher script itself, not just its cookies, hides the widget from every visitor who declines. Signs that your consent manager is the cause:
+
+- The widget shows in an incognito window but not in a normal session after you decline cookies.
+- The widget shows on the page where you accept cookies, then is gone on the next page view.
+
+If you gate the launcher in your consent manager anyway:
+
+- Allow `launcher.1mind.com`, or classify the launcher as **Strictly necessary** or **Functional**.
+- Make sure your consent manager activates the tag after consent, whenever the tag is added to the page. Some consent managers, such as OneTrust, run a gated tag only when they scan the page, at startup and when consent changes. A tag added later, for example after the page's load event, never runs.
 
 ## What 1mind does not do
 
