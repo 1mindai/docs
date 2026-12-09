@@ -1,0 +1,95 @@
+---
+title: "Pronunciations"
+description: "How your Superhuman learns to say your brand, product and people names, who sets it up, and how entries are written, matched and tested."
+contentType: "how-to"
+status: "draft"
+---
+
+<Info>
+  **In review (DOCS-31).** This page is new and pending review. Remove this banner before publishing.
+</Info>
+
+<Note>
+**Pronunciation is set up and tested with your 1mind Services team and forward-deployed engineers during activation.** After go-live, bring significant changes to your 1mind CSM, or reach out through Support.
+
+Significant changes include a new or renamed brand or product, a new language, a change to the persona's voice, and new knowledge that brings in new names.
+</Note>
+
+What works differs by voice provider, by language and by voice model, and an entry that sounds right once can still drift on the next play. That is why the team sets it up with you. The rest of this page explains how entries work, so you can follow along and make small fixes.
+
+Pronunciations live in the console under **Settings → Organization → Speech → Pronunciations**. They apply to every workspace and deployment in your organization.
+
+## Choose the kind of entry for each voice
+
+Check the persona's voice for each language it speaks. One persona can use different voices for different languages, so check every language.
+
+| The persona's voice for that language | Write the entry as |
+| --- | --- |
+| Cartesia, English or Spanish | **IPA** (see below). It holds steady where a respelling drifts from play to play. |
+| Cartesia, any other language | A respelling written for that language's spelling, for example German "Naila" for "Nyla". |
+| ElevenLabs | A respelling. IPA is not applied on ElevenLabs voices, and the name is said as written. |
+
+Some persona voices don't use pronunciation entries at all. If your Superhuman uses one and a name must be right, raise it with your 1mind CSM before go-live.
+
+{/* TODO: blocked on Tanmay Chaudhari / Brian Leveque. How should the page name the voices where entries don't apply (the GPT Live runtime) so a customer can recognize them in the console? */}
+
+## Write an IPA entry
+
+- Use one `<<...>>` group per word, with `|` between sounds and `ˈ` before the stressed syllable. Example: `<<ˈ|t|ɛ|b|ɹ|ə>>`.
+- A two-word name can sound better as one group, written as if it were one word. Two groups can leave a pause or sound like two separate words. Preview both.
+- Use only the symbols the voice accepts. Some common IPA symbols aren't supported, such as `ʌ`, `ɚ` and `ɾ`. Use `ə`, `ɝ` and `t` instead.
+- Moving the `ˈ` mark may not move the emphasis. Change one sound at a time and preview each change many times. A single vowel swap can break a word apart.
+
+## Rules for every entry
+
+- **A pronunciation spelled the same as the term changes nothing.** If the entry reads "Fior" for "Fior", the voice says it the way it already did.
+- **One entry per written form.** Different respellings for the same name, or the same form entered twice, give the voice different hints, and it may say the name differently each time.
+- **An entry matches at most two words.** A longer name never matches, so split it.
+- **An entry applies only under the exact language code the conversation uses.** Put English entries under both `en` and `en-US`.
+
+## Which forms of a name need their own entry
+
+Work through this list for your brand, then for each product name:
+
+- **The name itself**, in each case people write it (Acme, ACME). An entry can list these as variations.
+- **The possessive** (Acme's). When the base entry is IPA, the possessive always needs its own entry, with the "s" sound at the end of the last group: `<<ˈ|t|ɛ|b|ɹ|ə|z>>`.
+- **The plural**, if anyone would say it.
+- **The name joined to other words** (AcmeAI, AcmeGo). A form glued to another word doesn't match the base entry and needs its own entry or variation. Check how the Superhuman actually writes the name in its replies, not only how your brand spells it.
+- **Your website** (`acme.ai`) and **each email address** the Superhuman gives out.
+- **People's names** it says, starting with the Superhuman's own name.
+
+## Which entry wins
+
+1mind keeps a global pronunciation list for common terms. An entry your organization saves outranks the global list for the same written form, ignoring case. A global entry for a different form, such as a possessive, still applies. That's why every form of your name needs its own entry.
+
+## Test before you save
+
+One good play proves nothing. The same entry can be right alone and wrong in a sentence, or right on one play and wrong on the next.
+
+1. Open the entry and use **Try it in a sentence**.
+2. **Select the persona first.** Without it, the preview plays a default voice, not your Superhuman's.
+3. Play each test sentence many times. Use the greeting exactly as the Superhuman says it, a welcome line with the name, the possessive in a sentence, the website and an email address, and each product name with the brand. The suggested sentences in the preview are a good start.
+4. Every play must sound the same. If readings differ from play to play, the entry isn't holding. Try IPA (Cartesia English or Spanish) or a different respelling. If it still drifts, raise it with your 1mind CSM or Support.
+
+{/* TODO (Tom/Danny): screenshot of the Try it in a sentence preview with the persona selector. */}
+
+## After you save
+
+- A saved entry is live for your whole account right away. There is no sandbox step.
+- A conversation that's already open picks up the change only after a reload. Start a new conversation and have the Superhuman say the name, including in its greeting.
+- Entries change how a name sounds, not what the Superhuman writes. If someone asks "how do you say your name?", it answers from its brain and knowledge. If those spell out a pronunciation, make sure it matches the entry.
+
+## When a name is still wrong
+
+| What you hear | Check first |
+| --- | --- |
+| Wrong every time | The entry's language code matches the conversation's; the name is two words or fewer; the kind of entry suits the voice for that language. |
+| Right on some plays, wrong on others | The entry format. A respelling on a Cartesia English voice drifts; switch to IPA. If IPA drifts too, raise it with your 1mind CSM or Support. |
+| Right in the preview, wrong live | The persona was selected in the preview; the conversation started after you saved; the conversation's language. |
+| Never applied at all | Whether the persona's voice uses pronunciation entries (see above). |
+
+If you can't fix it, contact Support with a recording of the moment and the language the visitor was using.
+
+## Related
+
+- [Settings & Administration](/configuring/administration/overview) · [Personas](/using/deployments/personas)
