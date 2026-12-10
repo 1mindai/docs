@@ -28,7 +28,7 @@ Character limits count the text people see, not link markup. Translations of eac
 
 ### AI disclosure in the meeting chat
 
-When the Superhuman joins a call, it posts a disclosure to the meeting chat. The default is "Superhuman AI has joined the meeting." You can change it per deployment under **Call settings → AI disclosure**, and it is translated automatically for the meeting's language.
+When the Superhuman joins a call, it posts a disclosure to the meeting chat. The default is "Superhuman AI has joined the meeting." You can change it per deployment under **Call settings → AI disclosure**, and it is translated automatically for the meeting's language. If **Wait for a host to join** is on, the Superhuman still posts the disclosure when it joins, then stays silent until a host is in the call.
 
 <Frame>
   <img src="/images/ride-along/ai-disclosure-setting.png" alt="Call settings in a Ride-Along deployment, showing the Display name and the AI disclosure message" />
@@ -38,7 +38,7 @@ When the Superhuman joins a call, it posts a disclosure to the meeting chat. The
 
 To have the Superhuman say it is an AI, write the disclosure into its opening introduction, the greeting it delivers when it joins. For example: "Hi, I'm an AI assistant from Acme, here to help with technical questions."
 
-{/* TODO: blocked on Sabina Mamedova. Confirm where the opening introduction is set, its character limit, and whether it is spoken only in Active mode. The Conferencing page says the Superhuman doesn't greet unprompted in its default (Silent) mode. */}
+{/* TODO: blocked on Sabina Mamedova. A Ride-Along deployment has no greeting field (Persona, Call settings, Live Demo, Email settings only; console, 2026-12-10). The Superhuman's Brain has a Greeting section. Confirm that the Brain greeting is what a Ride-Along Superhuman says when it joins, whether it is spoken only in Active mode, and any length limit. The Conferencing page says the Superhuman doesn't greet unprompted in its default (Silent) mode. */}
 
 {/* TODO (Tom): screenshot ride-along/opening-introduction.png */}
 
@@ -46,7 +46,7 @@ The Superhuman also joins under the name you set in **Call settings → Display 
 
 ## Website embeds and widgets
 
-Set these in the deployment's **Experience Builder → Compliance & Privacy** tab: a consent message people see before the conversation, and a disclaimer that stays visible during it.
+Set these in the deployment's **Experience Builder → Compliance & Privacy** tab: a consent message people see before the conversation, and a disclaimer that stays visible during it. Each message can be written for every language the deployment supports.
 
 <Frame>
   <img src="/images/deployments/compliance-privacy-tab.png" alt="The Compliance and Privacy tab in Experience Builder, with the consent message, its character count and preview, and the in-experience disclaimer" />
@@ -65,7 +65,7 @@ Stays visible for the whole conversation. Up to 200 characters on both the widge
 
 ### Intro message
 
-Set under **System messages**. It opens every conversation. Up to 240 characters.
+Turn on **System messages** in the same tab to set it. It opens every conversation. Up to 240 characters.
 
 {/* TODO: blocked on Product. Is the intro message spoken by the Superhuman, shown as text, or both? */}
 
