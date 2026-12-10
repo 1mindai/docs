@@ -66,44 +66,49 @@ connector, see [Setup, troubleshooting & FAQ](/configuring/knowledge/integration
   **In review (DOCS-68).** This section is new and pending product review. Remove this banner before publishing.
 </Info>
 
-The folder connectors (Google Drive, OneDrive, SharePoint, Box and Dropbox) use the folder names on each file's path to decide how the file comes in. You set this on the connection: in the console, go to **Integrations → Knowledge Integrations** and click **Configure** on the connector's card.
+The folder connectors (Google Drive, OneDrive, SharePoint, Box and Dropbox) can use the folders a file sits in to decide how it comes in. You set this on the connection: in the console, go to **Integrations → Knowledge Integrations** and click **Configure** on the connector's card.
 
-{/* TODO: screenshot of the connection's content settings, showing the folder fields and the demo videos switch. Tom to capture. */}
+<Frame>
+  <img src="/images/knowledge/connection-content-settings.png" alt="A Google Drive connection's settings: Presentable documents with its folder option, and the demo videos switch with its folder field" />
+</Frame>
 
-| Folder | What happens to files in it |
-| --- | --- |
-| Named "Presentable", or a name you enter for presentable folders | The files come in as presentable files. |
-| Named "Demo", or a name you enter for demo folders | When the demo videos switch is on, videos come in as demo videos. When it's off, they sync like any other file. |
-| Named "Learning", or a name you enter for learning folders | The files come in as learning content. |
+### Presentable documents
 
-{/* TODO: blocked on Priyank Chhipa. (1) What learning content does for a Superhuman, in one sentence. (2) Whether a file in a presentable folder is presentable even when Presentable documents is off. */}
+Presentable files can be shown in conversations, with page images generated for them. The setting applies to new and updated files. With **Presentable documents** on, choose one:
 
-**How folder names match**
+- **All files:** every synced file is presentable, whatever folder it is in.
+- **Only files in these folders:** files in the folders you list under **Presentable folders**, and in their subfolders, are presentable. Leave the field blank to use every folder named "Presentable". A folder named "Non-Presentable" stays non-presentable, even inside one of those folders.
 
-- A folder counts only when its whole name matches. A folder named "Demo" counts, while "Demo Guides" or "Product Demos" doesn't.
-- A matching folder counts at any depth below the folder you connected.
-- Leave a folder field blank to use the default name. If you enter names, those folders are used instead.
+### Demo videos and learning content
 
-**The demo videos switch**
+These settings are optional.
 
 **Sync videos in demo folders as demo videos** decides what happens to videos in your demo folders:
 
 - **Off:** videos in demo folders sync like any other file and follow the **Presentable documents** setting.
 - **On:** these videos become demo videos. A demo video is always presentable and can be offered as a demo.
 
-The switch starts off on a new connection. Turning it on or off applies to each video the next time it syncs.
+List your demo folders under **Demo video folders**, or leave it blank to use folders named "Demo". The switch starts off on a new connection. Turning it on or off applies to each video the next time it syncs.
 
 A connection saved before this switch existed keeps the earlier behavior: a video in a demo folder becomes a demo video when it is first synced.
 
-{/* TODO: blocked on Priyank Chhipa. On a connection saved before the switch existed, what does turning the switch off do? And does a video already synced as a demo video change back on its next sync without a change to the file, or does the file need to change at the source? */}
+Learning content folders apply when a file is first synced.
 
-**Stop a synced video from being presentable**
+{/* TODO: blocked on Priyank Chhipa. (1) What learning content does for a Superhuman, in one sentence, and where its folders are set (the Google Drive screen shows no learning folder field). (2) On a connection saved before the switch existed, what does turning the switch off do? (3) Does a video already synced as a demo video change back on its next sync without a change to the file? */}
 
-A demo video has no Presentable switch in the Knowledge Hub, so make the change on the connection or in the source folder:
+### How to enter folders
+
+- Enter folders as paths in your source, separated by commas, for example `Sales/Decks, Customer Decks`.
+- A folder matches from the end of the path. A full path works, and a single name such as `Decks` matches every folder with that name.
+- A folder's whole name must match. A folder named "Demo" counts as a demo folder, while "Demo Guides" doesn't. Capital letters are ignored.
+- A Google Drive folder link can't be used in these fields, because it holds an ID, not the folder's path.
+
+### Stop a synced video from being presentable
+
+A demo video has no Presentable switch in the Knowledge Hub, so make the change on the connection or in your source:
 
 1. Do one of these:
    - On the connection, turn off **Sync videos in demo folders as demo videos** and save.
    - In your source, move the video out of the demo folder.
 2. Let the next sync run.
 3. Open the Knowledge Hub and check that the video no longer shows as presentable.
-
