@@ -59,3 +59,51 @@ In development: **Jira**.
 
 For the shared setup walkthrough, troubleshooting, and FAQ that apply to every
 connector, see [Setup, troubleshooting & FAQ](/configuring/knowledge/integrations/setup-troubleshooting-faq).
+
+## Presentable files, demo videos and learning content
+
+<Info>
+  **In review (DOCS-68).** This section is new and pending product review. Remove this banner before publishing.
+</Info>
+
+The folder connectors (Google Drive, OneDrive, SharePoint, Box and Dropbox) use the folder names on each file's path to decide how the file comes in. You set this on the connection: in the console, go to **Integrations → Knowledge Integrations** and click **Configure** on the connector's card.
+
+{/* TODO: screenshot of the connection's content settings, showing the folder fields and the demo videos switch. Tom to capture. */}
+
+| Folder | What happens to files in it |
+| --- | --- |
+| Named "Presentable", or a name you enter for presentable folders | The files come in as presentable files. |
+| Named "Demo", or a name you enter for demo folders | When the demo videos switch is on, videos come in as demo videos. When it's off, they sync like any other file. |
+| Named "Learning", or a name you enter for learning folders | The files come in as learning content. |
+
+{/* TODO: blocked on Priyank Chhipa. (1) What learning content does for a Superhuman, in one sentence. (2) Whether a file in a presentable folder is presentable even when Presentable documents is off. */}
+
+**How folder names match**
+
+- A folder counts only when its whole name matches. A folder named "Demo" counts, while "Demo Guides" or "Product Demos" doesn't.
+- A matching folder counts at any depth below the folder you connected.
+- Leave a folder field blank to use the default name. If you enter names, those folders are used instead.
+
+**The demo videos switch**
+
+**Sync videos in demo folders as demo videos** decides what happens to videos in your demo folders:
+
+- **Off:** videos in demo folders sync like any other file and follow the **Presentable documents** setting.
+- **On:** these videos become demo videos. A demo video is always presentable and can be offered as a demo.
+
+The switch starts off on a new connection. Turning it on or off applies to each video the next time it syncs.
+
+A connection saved before this switch existed keeps the earlier behavior: a video in a demo folder becomes a demo video when it is first synced.
+
+{/* TODO: blocked on Priyank Chhipa. On a connection saved before the switch existed, what does turning the switch off do? And does a video already synced as a demo video change back on its next sync without a change to the file, or does the file need to change at the source? */}
+
+**Stop a synced video from being presentable**
+
+A demo video has no Presentable switch in the Knowledge Hub, so make the change on the connection or in the source folder:
+
+1. Do one of these:
+   - On the connection, turn off **Sync videos in demo folders as demo videos** and save.
+   - In your source, move the video out of the demo folder.
+2. Let the next sync run.
+3. Open the Knowledge Hub and check that the video no longer shows as presentable.
+

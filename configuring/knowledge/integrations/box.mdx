@@ -107,6 +107,7 @@ Before you start, have this ready:
 | Some files from the folder are missing | Confirm they sit under the folder you configured (or one of its subfolders). Anything outside that parent folder won't be synced. |
 | Content isn't showing as presentable in conversation | Make sure **Presentable documents** was turned on before connecting. If it was added later, let a fresh sync run so new and updated files are processed. |
 | A large file never synced | Very large files can be slow to sync or may not import from cloud drives. Re-save as a PDF or split into smaller files, and flag persistent issues to your 1mind contact. |
+| A synced video shows as presentable, though Presentable documents is off | The video is in a folder named "Demo" (or one of your demo folders), and the connection syncs those videos as demo videos. Turn off **Sync videos in demo folders as demo videos**, or move the video out of that folder, then let the next sync run. |
 
 ## FAQ
 
@@ -129,6 +130,18 @@ The first sync can take up to an hour or more depending on how much content is u
 **Where do the credentials come from, and are they safe?**
 
 There are no credentials to copy for Box. You authorize through Box's own secure sign-in window with your own account. 1mind never sees or stores your Box password.
+
+## Presentable files and demo videos
+
+<Info>
+  **In review (DOCS-68).** This section is new and pending product review. Remove this banner before publishing.
+</Info>
+
+The folder names on each file's path in Box decide whether the file comes in as a presentable file, a demo video or learning content. A folder counts only when its whole name matches, at any depth. A folder named "Demo" counts, while "Demo Guides" doesn't.
+
+Videos in a demo folder become demo videos only when **Sync videos in demo folders as demo videos** is on for this connection. It starts off on a new connection. Demo videos are always presentable, and the Knowledge Hub has no Presentable switch for them.
+
+To stop a synced video from being presentable, turn that switch off, or move the video out of the demo folder in Box. Then let the next sync run. For the full rules, see [Presentable files, demo videos and learning content](/configuring/knowledge/integrations/overview#presentable-files-demo-videos-and-learning-content).
 
 ## Need help?
 
