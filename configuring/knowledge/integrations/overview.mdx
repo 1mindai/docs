@@ -66,7 +66,7 @@ connector, see [Setup, troubleshooting & FAQ](/configuring/knowledge/integration
   **In review (DOCS-68).** This section is new and pending product review. Remove this banner before publishing.
 </Info>
 
-The folder connectors (Google Drive, OneDrive, SharePoint, Box and Dropbox) can use the folders a file sits in to decide how it comes in. You set this on the connection: in the console, go to **Integrations → Knowledge Integrations** and click **Configure** on the connector's card.
+The folder connectors (Google Drive, OneDrive, SharePoint, Box and Dropbox) can use the folders a file sits in to decide how it comes in. You set this on the connection, under **Integrations** in the console. For a new connection, select **Add Connection** and choose the connector under **Knowledge**. For an existing one, open it from the **Connected** list.
 
 <Frame>
   <img src="/images/knowledge/connection-content-settings.png" alt="A Google Drive connection's settings: Presentable documents with its folder option, and the demo videos switch with its folder field" />
@@ -78,6 +78,8 @@ Presentable files can be shown in conversations, with page images generated for 
 
 - **All files:** every synced file is presentable, whatever folder it is in.
 - **Only files in these folders:** files in the folders you list under **Presentable folders**, and in their subfolders, are presentable. Leave the field blank to use every folder named "Presentable". A folder named "Non-Presentable" stays non-presentable, even inside one of those folders.
+
+With **Presentable documents** off, files sync as non-presentable.
 
 ### Demo videos and learning content
 
@@ -94,14 +96,14 @@ A connection saved before this switch existed keeps the earlier behavior: a vide
 
 Learning content folders apply when a file is first synced.
 
-{/* TODO: blocked on Priyank Chhipa. (1) What learning content does for a Superhuman, in one sentence, and where its folders are set (the Google Drive screen shows no learning folder field). (2) On a connection saved before the switch existed, what does turning the switch off do? (3) Does a video already synced as a demo video change back on its next sync without a change to the file? */}
+{/* TODO: blocked on Priyank Chhipa. (1) What learning content does for a Superhuman, in one sentence, and which folders count as learning folders. The Google Drive and Box screens show no learning folder field (console, 2026-12-10), so is it only folders named "Learning"? (2) On a connection saved before the switch existed, what does turning the switch off do? (3) Does a video already synced as a demo video change back on its next sync without a change to the file? */}
 
 ### How to enter folders
 
 - Enter folders as paths in your source, separated by commas, for example `Sales/Decks, Customer Decks`.
 - A folder matches from the end of the path. A full path works, and a single name such as `Decks` matches every folder with that name.
 - A folder's whole name must match. A folder named "Demo" counts as a demo folder, while "Demo Guides" doesn't. Capital letters are ignored.
-- A Google Drive folder link can't be used in these fields, because it holds an ID, not the folder's path.
+- A folder link from your source, such as a Google Drive or Box link, can't be used in these fields, because it holds an ID, not the folder's path.
 
 ### Stop a synced video from being presentable
 
