@@ -268,10 +268,6 @@ If you encounter any issues:
 
 ### Microphone blocked by your website's Permissions-Policy header
 
-<Info>
-  **In review (DOCS-11).** This section is new and pending engineering review. Remove this banner before publishing.
-</Info>
-
 If visitors see **"This website blocks microphone access. You can keep chatting by typing."**, your website is sending a `Permissions-Policy` header that turns the microphone off. The browser console shows: `Permissions policy violation: microphone is not allowed in this document.`
 
 This header comes from your own website, not from 1mind, and it is separate from your Content Security Policy. A value of `microphone=()` blocks the microphone for your page and for every frame inside it, including the Superhuman. The browser never asks the visitor for permission, so allowing the microphone in the browser's own settings doesn't help.
@@ -291,11 +287,10 @@ This header comes from your own website, not from 1mind, and it is separate from
    camera=(), microphone=(self "https://*.1mind.com"), geolocation=(), payment=(), usb=()
    ```
 
-3. If you place the widget inside an iframe of your own, that iframe also needs `allow="microphone"`. A frame can only narrow what the page allows, never widen it.
+3. If you place the widget inside an iframe of your own, that iframe also needs `allow="microphone"`, and the header must allow the iframe's origin too. If the iframe loads from a different origin than your page, add that origin to the `microphone` value. A frame can only narrow what the page allows, never widen it.
 4. Purge your CDN cache so the new header is served.
 5. Test in a fresh incognito window: start a conversation and turn on the microphone.
 
-{/* TODO: blocked on Sonaksh Saraswat. Confirm `https://*.1mind.com` is the one value we recommend, rather than the deployment's own address or the launcher script URL, so security reviews get one answer. */}
 
 
 <Frame>
