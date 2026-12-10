@@ -17,7 +17,11 @@ Significant changes include a new or renamed brand or product, a new language, a
 
 What works differs by voice provider, by language and by voice model, and an entry that sounds right once can still drift on the next play. That is why the team sets it up with you. The rest of this page explains how entries work, so you can follow along and make small fixes.
 
-Pronunciations live in the console under **Settings → Organization → Speech → Pronunciations**. They apply to every workspace and deployment in your organization.
+Pronunciations live in the console under **Settings → Organization → Speech → Pronunciations**. They apply to every workspace and deployment in your organization. Each entry has the term, how to say it in each language, and any variations.
+
+<Frame>
+  <img src="/images/administration/pronunciations-list.png" alt="The Pronunciations tab under Speech, with the list of entries and the Import and Add pronunciation buttons" />
+</Frame>
 
 ## Choose the kind of entry for each voice
 
@@ -43,35 +47,41 @@ Some persona voices don't use pronunciation entries at all. If your Superhuman u
 ## Rules for every entry
 
 - **A pronunciation spelled the same as the term changes nothing.** If the entry reads "Fior" for "Fior", the voice says it the way it already did.
-- **One entry per written form.** Different respellings for the same name, or the same form entered twice, give the voice different hints, and it may say the name differently each time.
-- **An entry matches at most two words.** A longer name never matches, so split it.
-- **An entry applies only under the exact language code the conversation uses.** Put English entries under both `en` and `en-US`.
+- **Each written form belongs to one entry.** The same form in two entries, or different respellings for the same name, give the voice different hints, and it may say the name differently each time.
+- **A term is at most two words.** A longer name never matches, so split it.
+- **A term matches as a whole word.** It also matches inside emails and links, such as sales@acme.com, but not inside a longer word, such as AcmeCorp.
+- **Capitalization is ignored.** You don't need separate entries for Acme and ACME.
+- **An entry applies only in the languages you add to it.** Use **Add language** for each language the Superhuman says the name in.
 
-## Which forms of a name need their own entry
+{/* TODO: blocked on Tanmay Chaudhari / Brian Leveque. The previous rule said English entries were needed under both `en` and `en-US`. The console now offers languages by name (English). Confirm one English row covers both, or say what a customer must add. */}
 
-Work through this list for your brand, then for each product name:
+## Cover every form of a name
 
-- **The name itself**, in each case people write it (Acme, ACME). An entry can list these as variations.
-- **The possessive** (Acme's). When the base entry is IPA, the possessive always needs its own entry, with the "s" sound at the end of the last group: `<<ˈ|t|ɛ|b|ɹ|ə|z>>`.
-- **The plural**, if anyone would say it.
-- **The name joined to other words** (AcmeAI, AcmeGo). A form glued to another word doesn't match the base entry and needs its own entry or variation. Check how the Superhuman actually writes the name in its replies, not only how your brand spells it.
-- **Your website** (`acme.ai`) and **each email address** the Superhuman gives out.
+Only the term and the forms listed in its **Variations** are matched, so cover each form the Superhuman says. Work through this list for your brand, then for each product name:
+
+- **The possessive and the plural** (Acme's, Acmes). Add them as variations. On a respelling, a variation ending in s, es, 's, s' or es adds that ending to the pronunciation, in English only. IPA gets no automatic ending, so when the entry is IPA the possessive needs its own entry, with the "s" sound at the end of the last group: `<<ˈ|t|ɛ|b|ɹ|ə|z>>`.
+- **Other spellings.** A variation that isn't a plural or possessive is said exactly like the term. If a form should sound different, give it its own entry.
+- **The name joined to other words** (AcmeAI, AcmeGo). A form glued to another word doesn't match the term. Give it its own entry, since a variation would be said exactly like the term. Check how the Superhuman actually writes the name in its replies, not only how your brand spells it.
+- **Your website** (`acme.ai`) and **each email address** the Superhuman gives out. The term matches inside them, but test them in the preview.
 - **People's names** it says, starting with the Superhuman's own name.
 
 ## Which entry wins
 
-1mind keeps a global pronunciation list for common terms. An entry your organization saves outranks the global list for the same written form, ignoring case. A global entry for a different form, such as a possessive, still applies. That's why every form of your name needs its own entry.
+1mind keeps a global pronunciation list for common terms. An entry your organization saves outranks the global list for the same written form, ignoring case. A global entry for a different form, such as a possessive, still applies. That's why every form of your name needs to be covered, as a term or a variation.
 
 ## Test before you save
 
 One good play proves nothing. The same entry can be right alone and wrong in a sentence, or right on one play and wrong on the next.
 
-1. Open the entry and use **Try it in a sentence**.
-2. **Select the persona first.** Without it, the preview plays a default voice, not your Superhuman's.
-3. Play each test sentence many times. Use the greeting exactly as the Superhuman says it, a welcome line with the name, the possessive in a sentence, the website and an email address, and each product name with the brand. The suggested sentences in the preview are a good start.
+1. Open the entry. Under **Preview voice**, choose your Superhuman's persona, then use the play button next to each pronunciation to hear it in that voice.
+2. Use **Try it in a sentence**, or **Suggest sentences**, to hear the name in context. Sentence previews always use a default voice, so they can sound different from your Superhuman.
+3. Play each test many times. Use the greeting exactly as the Superhuman says it, a welcome line with the name, the possessive in a sentence, the website and an email address, and each product name with the brand.
 4. Every play must sound the same. If readings differ from play to play, the entry isn't holding. Try IPA (Cartesia English or Spanish) or a different respelling. If it still drifts, raise it with your 1mind CSM or Support.
+5. After you save, confirm it in a live conversation with your Superhuman. That's the only check in its own voice for whole sentences.
 
-{/* TODO (Tom/Danny): screenshot of the Try it in a sentence preview with the persona selector. */}
+<Frame>
+  <img src="/images/administration/pronunciations-preview.png" alt="Editing a pronunciation: Term, Preview voice, the pronunciation for each language, Variations, and Try it in a sentence" />
+</Frame>
 
 ## After you save
 
@@ -83,9 +93,9 @@ One good play proves nothing. The same entry can be right alone and wrong in a s
 
 | What you hear | Check first |
 | --- | --- |
-| Wrong every time | The entry's language code matches the conversation's; the name is two words or fewer; the kind of entry suits the voice for that language. |
+| Wrong every time | The entry has the conversation's language; the form said is the term or one of its variations; the term is two words or fewer; the kind of entry suits the voice for that language. |
 | Right on some plays, wrong on others | The entry format. A respelling on a Cartesia English voice drifts; switch to IPA. If IPA drifts too, raise it with your 1mind CSM or Support. |
-| Right in the preview, wrong live | The persona was selected in the preview; the conversation started after you saved; the conversation's language. |
+| Right in the preview, wrong live | The preview used a different voice: choose the persona under **Preview voice**, and remember sentence previews always use a default voice. Then check that the conversation started after you saved, and the conversation's language. |
 | Never applied at all | Whether the persona's voice uses pronunciation entries (see above). |
 
 If you can't fix it, contact Support with a recording of the moment and the language the visitor was using.
