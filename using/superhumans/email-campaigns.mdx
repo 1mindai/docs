@@ -20,10 +20,6 @@ There are two kinds of campaign:
 
 Every email sends from an inbox you own: your reps' Gmail or Microsoft 365 inboxes, or one dedicated inbox you create for your Superhuman. 1mind never provides a sending inbox or domain.
 
-<Note>
-1mind Email is separate from [Post-Conversation Actions](/using/superhumans/post-conversation-actions), which sends one automated follow-up email through your own SendGrid account. Use Email campaigns for managed follow-up sent from your reps' inboxes, with replies and booking handled for you.
-</Note>
-
 ## Before you start
 
 - **Sending inboxes.** Each rep who will send connects their own Gmail or Microsoft 365 inbox from their 1mind profile, under **Profile → Email**. Connecting asks for these permissions, and all of them are needed:
@@ -57,9 +53,9 @@ We recommend starting in draft mode, then moving to auto-send once your team tru
 
 ## Who is skipped
 
-**Exclusion rules** run when a lead would join a campaign. They look the lead up in your CRM and skip anyone you don't want emailed, for example existing customers, leads with an open opportunity, or leads already in a campaign in another tool. Your 1mind team builds them into the sending workflow.
+**Exclusion rules** can be set up for any campaign, inbound or outbound, as part of the sending workflow. Before anything is sent, they look the lead up in any connected integration, such as Salesforce, HubSpot or Marketo, and skip anyone you don't want emailed, for example existing customers, leads with an open opportunity, or leads already in an active campaign in another tool.
 
-{/* TODO: blocked on Michael Bissani. Proposed: exclusion rules check Salesforce, HubSpot or Marketo for both inbound and outbound (the outbound release doc names only Salesforce). Also proposed: Send checks are set up with your 1mind team, since the inbound flow in the console has no Send checks step. */}
+{/* Exclusion rules confirmed by Michael Bissani, Slack 2026-12-11. TODO: blocked on Michael Bissani. Proposed: Send checks are set up with your 1mind team, since the inbound flow in the console has no Send checks step. */}
 
 **Send checks** run before the first email and before every follow-up. You define rules a lead must still meet, such as "hasn't unsubscribed" or "doesn't already have a meeting booked." A lead who fails a Send check isn't emailed again. Send checks never block replies: if the lead writes back, 1mind still answers or drafts the response.
 
@@ -149,7 +145,7 @@ Meetings booked through 1mind booking links show on the thread, so follow-ups st
 Go to the **Email** tab in the console.
 
 - **Unified inbox:** every thread in one place, with booked meetings when you use 1mind booking links. Admins can pause or remove a contact.
-- **Metrics:** sent, opens, replies, contacts and meetings booked. Outbound campaigns also show each lead's status: queued, contacted, in conversation, booked, exited or skipped.
+- **Metrics:** emails sent, replies, contacts, meetings booked, bounces and unsubscribes. Outbound campaigns also show each lead's status: queued, contacted, in conversation, booked, exited or skipped.
 - **Pause and resume:** pausing stops new emails. Replies are still handled.
 - **Automatic pauses:** an outbound campaign pauses itself if bounces spike or most leads can't be matched to a rep.
 
@@ -176,6 +172,5 @@ Go to the **Email** tab in the console.
 
 ## Related
 
-- [Post-Conversation Actions](/using/superhumans/post-conversation-actions)
 - [Signal Studio](/using/superhumans/signal-studio)
 - [Scheduling links](/using/sub-agents/scheduling-links)
