@@ -35,7 +35,7 @@ Check the persona's voice for each language it speaks. One persona can use diffe
 
 Some persona voices don't use pronunciation entries at all. If your Superhuman uses one and a name must be right, raise it with your 1mind CSM before go-live.
 
-{/* TODO: blocked on Tanmay Chaudhari / Brian Leveque. How should the page name the voices where entries don't apply (the GPT Live runtime) so a customer can recognize them in the console? */}
+{/* TODO: blocked on Tanmay Chaudhari / Brian Leveque. Proposed default: don't name the runtime; say "Some voices don't use pronunciation entries. If a term still sounds wrong in a live conversation, contact your 1mind CSM." */}
 
 ## Write an IPA entry
 
@@ -53,7 +53,7 @@ Some persona voices don't use pronunciation entries at all. If your Superhuman u
 - **Capitalization is ignored.** You don't need separate entries for Acme and ACME.
 - **An entry applies only under the exact language the conversation uses.** Use **Add language** for each language the Superhuman says the name in. The list includes regional versions, such as English (US), English (UK) and Spanish (Mexico), next to the base language. For English, add both **English** and **English (US)**.
 
-{/* TODO: blocked on Tanmay Chaudhari / Brian Leveque. Confirm the English plus English (US) rule still holds now that the console lists languages by name with regional versions (seen in the console 2026-12-10). */}
+{/* TODO: blocked on Tanmay Chaudhari / Brian Leveque. Console 2026-12-11: a new pronunciation starts with "English", regional versions (English (US), (UK), (Australia), (India)) are optional under Add language, and all 12 of 1mind's own entries use English alone. Proposed default: replace the "add both English and English (US)" rule with "Add English. Add a regional version only if voices for that region should say the term differently." */}
 
 ## Cover every form of a name
 
