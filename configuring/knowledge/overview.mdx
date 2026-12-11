@@ -36,6 +36,21 @@ Supported formats and limits:
 
 Do not rename a file extension to bypass a limit.
 
+### Upload a video as a demo
+
+A video works as a demo only if **Demo video** is ticked when you upload it. A video uploaded without it is stored as an ordinary presentable video, and your Superhumans don't use it as a demo.
+
+A demo video joins your Superhuman's list of demos, with a summary and trigger phrases. Once your Superhuman's changes are published, it can start the video as a demo in a conversation. An ordinary presentable video can only be shown. A demo video also has a **Loop video** option.
+
+1. In Knowledge Hub, select **Add knowledge → File upload** and choose the video file.
+2. Mark the video **Presentable**. The **Demo video** option appears only on a video file marked Presentable.
+3. Tick **Demo video**. It starts unticked.
+4. Finish the upload.
+
+#### Fix a video that was uploaded without Demo video
+
+An existing upload can't be changed into a demo. Upload the video again with **Demo video** ticked. Once the new upload has finished processing, delete the original. Disabling it only removes it from one Superhuman. See [Destructive actions](#destructive-actions).
+
 ### Add from URL
 
 Choose the smallest mode that fits: **Single URL** for one known page, **URL List** for a defined CSV set, or **Website Crawl** to discover linked pages from a starting URL. Add tags, set Presentable as needed, and choose weekly or monthly auto-refresh when the content changes. New URL sources default to **Non-presentable** (a non-presentable page can still inform an answer). A website crawl defaults to a 1,000-page limit, supports up to 5,000 URLs, respects the site's robots rules, and can be narrowed by path prefix, depth, domains, subdomains, language, and exclusion patterns.
