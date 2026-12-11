@@ -60,7 +60,7 @@ In development: **Jira**.
 For the shared setup walkthrough, troubleshooting, and FAQ that apply to every
 connector, see [Setup, troubleshooting & FAQ](/configuring/knowledge/integrations/setup-troubleshooting-faq).
 
-## Presentable files, demo videos and learning content
+## Presentable files and demo videos
 
 <Info>
   **In review (DOCS-68).** This section is new and pending product review. Remove this banner before publishing.
@@ -81,22 +81,18 @@ Presentable files can be shown in conversations, with page images generated for 
 
 With **Presentable documents** off, files sync as non-presentable.
 
-### Demo videos and learning content
-
-These settings are optional.
+### Demo videos
 
 **Sync videos in demo folders as demo videos** decides what happens to videos in your demo folders:
 
 - **Off:** videos in demo folders sync like any other file and follow the **Presentable documents** setting.
 - **On:** these videos become demo videos. A demo video is always presentable and can be offered as a demo.
 
-List your demo folders under **Demo video folders**, or leave it blank to use folders named "Demo". The switch starts off on a new connection. Turning it on or off applies to each video the next time it syncs.
+List your demo folders under **Demo video folders**, or leave it blank to use folders named "Demo". The switch starts off on a new connection.
 
-A connection saved before this switch existed keeps the earlier behavior: a video in a demo folder becomes a demo video when it is first synced.
+A change to the switch reaches a video only the next time that file changes in your source: an edit, a move or a rename. A video that doesn't change keeps its current type.
 
-Learning content folders apply when a file is first synced.
-
-{/* TODO: blocked on Priyank Chhipa. (1) What learning content does for a Superhuman, in one sentence, and which folders count as learning folders. The Google Drive and Box screens show no learning folder field (console, 2026-12-10), so is it only folders named "Learning"? (2) On a connection saved before the switch existed, what does turning the switch off do? (3) Does a video already synced as a demo video change back on its next sync without a change to the file? */}
+**Connections saved before this switch existed** show it as on. On those connections, a video becomes a demo video only when it is first synced into a demo folder, and existing documents never change type. Turning the switch off stops new demo videos. Turning it on again makes a video's demo status follow its folder each time the file changes.
 
 ### How to enter folders
 
@@ -107,10 +103,10 @@ Learning content folders apply when a file is first synced.
 
 ### Stop a synced video from being presentable
 
-A demo video has no Presentable switch in the Knowledge Hub, so make the change on the connection or in your source:
+A demo video has no Presentable switch in the Knowledge Hub, so make the change in your source:
 
-1. Do one of these:
-   - On the connection, turn off **Sync videos in demo folders as demo videos** and save.
-   - In your source, move the video out of the demo folder.
+1. Move the video out of the demo folder.
 2. Let the next sync run.
 3. Open the Knowledge Hub and check that the video no longer shows as presentable.
+
+Turning off **Sync videos in demo folders as demo videos** stops new demo videos, but it changes an existing demo video only the next time that file changes in your source.

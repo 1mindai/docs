@@ -110,7 +110,7 @@ Before you start, have this ready:
 | Some files from the folder are missing | Confirm they sit under the folder path you configured (or one of its subfolders). Anything outside that parent folder won't be synced. |
 | Content isn't showing as presentable in conversation | Make sure **Presentable documents** was turned on before connecting. If it was added later, let a fresh sync run so new and updated files are processed. |
 | A large file never synced | Very large files can be slow to sync or may not import from cloud drives. Re-save as a PDF or split into smaller files, and flag persistent issues to your 1mind contact. |
-| A synced video shows as presentable, though Presentable documents is off | The video is in a folder named "Demo" (or one of your demo folders), and the connection syncs those videos as demo videos. Turn off **Sync videos in demo folders as demo videos**, or move the video out of that folder, then let the next sync run. |
+| A synced video shows as presentable, though Presentable documents is off | The video is in a folder named "Demo" (or one of your demo folders), and the connection syncs those videos as demo videos. Move the video out of that folder, then let the next sync run. Turning off **Sync videos in demo folders as demo videos** changes only videos whose file changes afterward. |
 
 ## FAQ
 
@@ -142,9 +142,9 @@ There are no credentials to copy for OneDrive. You authorize through Microsoft's
 
 The folders a file sits in can decide how it comes in from OneDrive or SharePoint. With **Presentable documents** set to **Only files in these folders**, files in your presentable folders are presentable. Videos in your demo folders can come in as demo videos. A folder counts only when its whole name matches: a folder named "Demo" counts, while "Demo Guides" doesn't.
 
-Videos in a demo folder become demo videos only when **Sync videos in demo folders as demo videos** is on for this connection. It starts off on a new connection. Demo videos are always presentable, and the Knowledge Hub has no Presentable switch for them.
+Videos in a demo folder become demo videos only when **Sync videos in demo folders as demo videos** is on for this connection. It starts off on a new connection, and shows as on for connections saved before it existed. Demo videos are always presentable, and the Knowledge Hub has no Presentable switch for them.
 
-To stop a synced video from being presentable, turn that switch off, or move the video out of the demo folder in OneDrive or SharePoint. Then let the next sync run. For the full rules, see [Presentable files, demo videos and learning content](/configuring/knowledge/integrations/overview#presentable-files-demo-videos-and-learning-content).
+To stop a synced video from being presentable, move it out of the demo folder in OneDrive or SharePoint, then let the next sync run. Turning the switch off changes an existing demo video only the next time the file changes in OneDrive or SharePoint. For the full rules, see [Presentable files and demo videos](/configuring/knowledge/integrations/overview#presentable-files-and-demo-videos).
 
 ## Need help?
 
