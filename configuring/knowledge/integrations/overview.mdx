@@ -59,3 +59,54 @@ In development: **Jira**.
 
 For the shared setup walkthrough, troubleshooting, and FAQ that apply to every
 connector, see [Setup, troubleshooting & FAQ](/configuring/knowledge/integrations/setup-troubleshooting-faq).
+
+## Presentable files and demo videos
+
+<Info>
+  **In review (DOCS-68).** This section is new and pending product review. Remove this banner before publishing.
+</Info>
+
+The folder connectors (Google Drive, OneDrive, SharePoint, Box and Dropbox) can use the folders a file sits in to decide how it comes in. You set this on the connection, under **Integrations** in the console. For a new connection, select **Add Connection** and choose the connector under **Knowledge**. For an existing one, open it from the **Connected** list.
+
+<Frame>
+  <img src="/images/knowledge/connection-content-settings.png" alt="A Google Drive connection's settings: Presentable documents with its folder option, and the demo videos switch with its folder field" />
+</Frame>
+
+### Presentable documents
+
+Presentable files can be shown in conversations, with page images generated for them. The setting applies to new and updated files. With **Presentable documents** on, choose one:
+
+- **All files:** every synced file is presentable, whatever folder it is in.
+- **Only files in these folders:** files in the folders you list under **Presentable folders**, and in their subfolders, are presentable. Leave the field blank to use every folder named "Presentable". A folder named "Non-Presentable" stays non-presentable, even inside one of those folders.
+
+With **Presentable documents** off, files sync as non-presentable.
+
+### Demo videos
+
+**Sync videos in demo folders as demo videos** decides what happens to videos in your demo folders:
+
+- **Off:** videos in demo folders sync like any other file and follow the **Presentable documents** setting.
+- **On:** these videos become demo videos. A demo video is always presentable and can be offered as a demo.
+
+List your demo folders under **Demo video folders**, or leave it blank to use folders named "Demo". The switch starts off on a new connection.
+
+A change to the switch reaches a video only the next time that file changes in your source: an edit, a move or a rename. A video that doesn't change keeps its current type.
+
+**Connections saved before this switch existed** show it as on. On those connections, a video becomes a demo video only when it is first synced into a demo folder, and existing documents never change type. Turning the switch off stops new demo videos. Turning it on again makes a video's demo status follow its folder each time the file changes.
+
+### How to enter folders
+
+- Enter folders as paths in your source, separated by commas, for example `Sales/Decks, Customer Decks`.
+- A folder matches from the end of the path. A full path works, and a single name such as `Decks` matches every folder with that name.
+- A folder's whole name must match. A folder named "Demo" counts as a demo folder, while "Demo Guides" doesn't. Capital letters are ignored.
+- A folder link from your source, such as a Google Drive or Box link, can't be used in these fields, because it holds an ID, not the folder's path.
+
+### Stop a synced video from being presentable
+
+A demo video has no Presentable switch in the Knowledge Hub, so make the change in your source:
+
+1. Move the video out of the demo folder.
+2. Let the next sync run.
+3. Open the Knowledge Hub and check that the video no longer shows as presentable.
+
+Turning off **Sync videos in demo folders as demo videos** stops new demo videos, but it changes an existing demo video only the next time that file changes in your source.
