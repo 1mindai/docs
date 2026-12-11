@@ -51,6 +51,16 @@ Role summaries are orientation, not a complete permission matrix, capabilities a
 
 Update your name (email is read-only) and, under **Security**, change a local password. The password form applies only when you have a local 1mind password, **SSO-only users** manage credentials through the organization's identity provider; an existing local user joining an SSO-enabled organization may enter their password once to link identities, then sign in through the provider. **Theme** (Light/Dark/Match system) is a personal display preference only.
 
+### Password requirements
+
+<Info>
+  **In review (DOCS-40).** This section is new and pending Security review. Remove this banner before publishing.
+</Info>
+
+A local 1mind password, set at sign-up or changed under **Security**, must contain at least 10 characters, including 1 capital letter, 1 lowercase letter, 1 number, and 1 special character.
+
+These rules apply to local 1mind passwords only. If your organization uses SSO, your identity provider sets the password rules.
+
 <Warning>Connecting **Gmail** starts Google's authorization flow and grants message read/modify and send permissions for the connected mailbox, an external authorization, not a harmless preference. Do not connect until the mailbox owner and organization administrator have approved the mailbox, workflow, and permissions, and never use a shared, customer-facing, or privileged mailbox as an experiment. Treat disconnect as disconnecting the 1mind Email feature, not as proof that every Google authorization or stored record was removed.</Warning>
 
 ## Related
