@@ -37,8 +37,8 @@ Every email sends from an inbox you own: your reps' Gmail or Microsoft 365 inbox
 
 | Option | How it works | Things to know |
 | --- | --- | --- |
-| **Multiple rep inboxes** (recommended) | The sending workflow picks a rep for each lead from a CRM owner field, such as the SDR, the account owner or a custom field. If a lead has no owner, it falls back to a round-robin team or a named user. | Each connected inbox adds daily sending capacity. With 1mind booking links, the link is always for the rep who sent the email. |
-| **One dedicated inbox** | Every email sends from a single inbox you create and connect for your Superhuman. | The whole campaign is limited to that one inbox's daily sending limit, so large campaigns take longer. Someone needs to watch the inbox. |
+| **Routing workflow** (recommended) | The sending workflow picks a rep for each lead from a CRM owner field, such as the SDR, the account owner or a custom field. If a lead has no owner, it falls back to a round-robin team or a named user. | Each connected inbox adds daily sending capacity. With 1mind booking links, the link is always for the rep who sent the email. |
+| **One user** | Every email sends from one connected inbox, such as a dedicated inbox you create for your Superhuman. No routing workflow runs. | The whole campaign is limited to that one inbox's daily sending limit, so large campaigns take longer. Someone needs to watch the inbox. |
 
 Sending as an alias under another person's account isn't supported.
 
@@ -59,7 +59,7 @@ We recommend starting in draft mode, then moving to auto-send once your team tru
 
 **Exclusion rules** run when a lead would join a campaign. They look the lead up in your CRM and skip anyone you don't want emailed, for example existing customers, leads with an open opportunity, or leads already in a campaign in another tool. Your 1mind team builds them into the sending workflow.
 
-{/* TODO: blocked on Michael Bissani. Inbound exclusion rules can check Salesforce, HubSpot or Marketo. The outbound release doc mentions only Salesforce. Is outbound Salesforce-only today? */}
+{/* TODO: blocked on Michael Bissani. Proposed: exclusion rules check Salesforce, HubSpot or Marketo for both inbound and outbound (the outbound release doc names only Salesforce). Also proposed: Send checks are set up with your 1mind team, since the inbound flow in the console has no Send checks step. */}
 
 **Send checks** run before the first email and before every follow-up. You define rules a lead must still meet, such as "hasn't unsubscribed" or "doesn't already have a meeting booked." A lead who fails a Send check isn't emailed again. Send checks never block replies: if the lead writes back, 1mind still answers or drafts the response.
 
@@ -69,18 +69,18 @@ Every email has an unsubscribe link, and a reply asking to stop counts as an opt
 
 An inbound campaign starts when a website Superhuman conversation ends with an email address captured and no meeting booked, and the lead is qualified by your [Signal Studio](/using/superhumans/signal-studio) definition. A Superhuman form fill with no conversation also starts one, using the form fields as context.
 
-In the console, go to **Email → Campaigns → New** and choose the inbound campaign.
+In the console, open your Superhuman, go to **Email → Campaigns** and select **New campaign**. Under **Choose a trigger**, pick **Inbound meeting abandoned**. The trigger can't be changed once the campaign is saved; to use a different one, create a new campaign.
 
-1. **Sending.** Choose multiple rep inboxes or one dedicated inbox, and the sending workflow. Run the **sending test**: enter a sample email address or domain and check which rep it resolves to. Until your 1mind team finishes the sending workflow, you can choose **Skip for now** and keep setting up and simulating.
-2. **Settings.** Choose draft mode or auto-send, the booking link, and the send delay: immediately, or after 5, 15 or 60 minutes. Sooner usually works better.
-3. **Goal and call to action.** For example, "book a meeting with the account executive."
-4. **Cadence.** Up to 5 follow-ups, with the spacing you choose, for example day 3, 7, 14 and 21. Follow-ups only go out while the lead stays quiet.
+1. **Sending.** Choose **One user**, whose connected inbox sends every email, or **Routing workflow**, which decides who each email is sent from. You can select **Skip for now** and keep setting up, but you need to choose who sends before you publish.
+2. **Settings.** Set **Time after inbound follow-up**: immediately, 5 mins, 15 mins or 1 hr. Sooner usually works better. Turn **Auto-send** on, or leave it off to work in draft mode. Set up the calls to action at the bottom of every email: **Book a Meeting** (the link source and meeting type) and **Talk to Superhuman** (the website page it opens).
+3. **Goal.** Pick a goal that's already configured, or write your own, up to 2,000 characters. The goal shapes how every email and reply is written.
+4. **Cadence.** Choose 0 to 5 follow-ups after the first email, and the days between each. Follow-ups only go out while the lead stays quiet.
 5. **Template.** Storytelling, Direct or Question-led, where 1mind writes the personal lines and your greeting, call to action and sign-off stay fixed. Or paste exact copy for the first email. Follow-ups and replies are still written by 1mind.
 6. **Simulate.** Play out threads against real recent leads, including objections, with nothing sent. Leads who had real conversations give the best simulations; internal test chats give generic ones.
-7. **Send checks.** Optionally choose the rules a lead must meet before each email.
-8. **Publish** in draft mode.
+7. **Exit criteria.** Choose whether a booked meeting ends the thread. A reply asking to unsubscribe, a click on the unsubscribe link, a hard bounce and a rep taking over the thread always end it.
+8. **Review & confirm.** Check the campaign summary, then select **Push to Production**, or **Save as draft** to come back later.
 
-{/* TODO: blocked on Michael Bissani. Confirm the console's step names and order for the inbound flow, and whether the fix that lets a user switch campaign type mid-flow has shipped. */}
+{/* Console checked 2026-12-11 (GTM Team workspace): step names, trigger, Settings, Goal, Cadence, Exit criteria and Review & confirm match the console. */}
 
 Emails continue in the language the website conversation used.
 
@@ -88,11 +88,11 @@ Emails continue in the language the website conversation used.
 
 Outbound campaigns are in Beta. Ask your 1mind CSM to turn them on for your account.
 
-In the console, go to **Email → Campaigns → New** and choose **Outbound to a target list**.
+In the console, go to **Email → Campaigns**, select **New campaign**, and under **Choose a trigger** pick **Outbound to a target list**.
 
 1. **Upload.** Upload a CSV or Excel file of up to 10 MB or 10,000 rows, and confirm you're permitted to email the list. A sample template shows the format. If a workbook has several sheets, choose the one with the leads.
 2. **Map columns.** 1mind maps your columns to Email, First name, Last name, Company, Title or **Context for AI**, and leaves out IDs, internal CRM fields and mostly empty columns, with a reason for each. Email is the only required column. You can change any mapping or rename a context column.
-3. **Sending.** Choose multiple rep inboxes or one dedicated inbox, the sending workflow, and any exclusion rules. Test which rep your leads resolve to.
+3. **Sending.** Choose **One user** or **Routing workflow**, and any exclusion rules. Test which rep your leads resolve to.
 4. **Validation.** See how many leads can be emailed, and why the rest can't (see below). Download any group to fix it and upload again.
 5. **Settings.** Choose draft mode or auto-send, and the booking link.
 6. **Goal.** Pick a goal to start from, or write your own.
