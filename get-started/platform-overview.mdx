@@ -16,7 +16,7 @@ The primary hierarchy is **Account → Workspace → Superhuman → Deployment**
 | **Account** | The top-level organizational container. | Contains one or more workspaces and organization-level administration. |
 | **Workspace** | A shared building area for a team or initiative. | Contains Superhumans, workspace Personas, Knowledge Hub content, Integrations, and settings. |
 | **Superhuman** | The shared AI configuration behind one or more experiences. | Owns the Brain and enabled knowledge used by its deployments, subject to Sandbox/Production release state. |
-| **Deployment** | A configured customer-facing experience for a channel, campaign, or surface. | Belongs to one Superhuman. Selects a Persona and holds its own experience and launch settings. |
+| **Deployment** | A configured experience your visitors use, for a channel, campaign, or surface. | Belongs to one Superhuman. Selects a Persona and holds its own experience and launch settings. |
 | **Persona** | The public-facing identity presented during an experience. | Created at workspace scope, then selected on a deployment, not created inside a Superhuman. |
 
 The same Superhuman can power multiple deployments. Its Brain and enabled knowledge stay shared at the Superhuman level, while each deployment has its own Persona selection, experience configuration, context, tracking, and launch settings.
@@ -35,7 +35,7 @@ Use the **Workspace** tab for objects and settings that sit above an individual 
 | --- | --- |
 | **Manage Superhumans** | Create, find, open, rename, and permanently delete Superhumans. |
 | **Manage Deployments** | Manage deployment lifecycle across the workspace (Active, Archived, Deletion views). |
-| **Personas** | Create and manage reusable customer-facing identities (name, appearance, voice, languages, behavior). |
+| **Personas** | Create and manage reusable identities visitors see (name, appearance, voice, languages, behavior). |
 | **Knowledge Hub** | Add and manage workspace knowledge sources. Knowledge must also be enabled per Superhuman in **Superhuman Knowledge**. |
 | **Integrations** | Configure workspace integration surfaces and event listeners. |
 | **Settings** | Workspace and organization administration available to your role. |
