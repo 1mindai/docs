@@ -73,6 +73,15 @@ it once and it joins. If your organization restricts guest or external
 participants, those platform policies apply to the Superhuman too, confirm them
 with your meeting-platform admin before an important call.
 
+**Some Microsoft Teams organizations block meeting bots before the lobby.** When
+the meeting host's Teams organization has this restriction, the Superhuman can't
+reach the lobby at all. Admitting it manually or allowlisting its domain doesn't
+help, and 1mind can't override it. The host organization's IT admin has to ask
+Microsoft to remove the restriction. Before rollout, test the kinds of meetings
+your team usually joins, including meetings hosted by other organizations: a
+successful test in your own Teams organization doesn't guarantee access to
+another organization's meetings.
+
 ## Two ways to bring your Superhuman to a meeting
 
 ### Instant: paste a meeting link
@@ -165,9 +174,8 @@ record.
 | **Standby** | Listens until activated by a wake word. Say its name to have it weigh in; it returns to listening afterward. Available on request for your workspace. |
 | **Active** | Actively participates, no wake words required. Jumps in on its own when it can add value. You can give it an opening introduction to deliver when it joins. |
 
-**Four ways to switch modes mid-call:** one click on the live meeting screen in
-the console; chat commands (`/active`, `/standby`, `/silent`); natural language in
-chat ("you can jump in now"); or wake words in Standby.
+**Three ways to switch modes mid-call:** one click on the live meeting screen in
+the console; chat commands (`/active`, `/standby`, `/silent`); or wake words in Standby.
 
 ## Brief it like you would a colleague
 
@@ -202,8 +210,15 @@ context with the voice brain. Host commands:
 | `/active` `/standby` `/silent` | Switches the engagement mode (hosts only, with a confirmation reply). |
 | `/message <note>` | Sends the Superhuman a private note it works into its next turn. |
 | `/urgent <note>` | Interrupts it immediately with your instruction. |
-| Plain language | Steer it conversationally ("wrap up this topic", "you can jump in now"). |
+| Plain language | Steer what it says conversationally ("wrap up this topic"). To change modes, use the slash commands, which work in any call language. |
 | Questions from attendees | Answered in chat when chat Q&A is on. On Zoom, hosts can also DM it privately. |
+
+**Where to type commands on each platform:**
+
+- **Zoom**: DM the Superhuman in the meeting chat for the most private option, or @mention it in the group chat, which everyone can see.
+- **Google Meet and Microsoft Teams**: use the main meeting chat, which everyone can see. You must be a host of the meeting in the console, and the message must start with the @mention of the Superhuman. A message with anything before the mention is ignored.
+
+**On a call in a language other than English**, switch modes with the slash commands (`/active`, `/standby`, `/silent`). A plain word such as "active", even after the Superhuman's @mention, may be answered as a question instead of switching modes.
 
 **Real-time instructions from the console.** The live meeting screen has an
 instruction box: **Act now** interrupts immediately; **Next turn** applies the next
@@ -288,9 +303,13 @@ Give your Superhuman a file it doesn't already have, such as a one-pager or a sl
 | Wrong password | The link's embedded passcode is missing or incorrect. Re-copy the full invite link including the passcode. |
 | Not speaking when expected | Check the engagement mode: Silent never speaks; Standby waits for its wake word. Switch to Active, or type `/active` in chat. |
 | No answers in the meeting chat | Chat Q&A may be off for this meeting or deployment. Flip the switch on the live meeting screen, or enable it when briefing. |
+| A chat command does nothing on Meet or Teams | Only hosts can send commands there, and the message must start with the @mention of the Superhuman. Check that the sender is a host in the console and that nothing comes before the mention. |
+| Can't reach the lobby of a Microsoft Teams meeting | The host's Teams organization may block meeting bots. Admitting or allowlisting the bot doesn't help. The host organization's IT admin needs to contact Microsoft. |
+| Camera looks soft or blurry on Microsoft Teams | Teams decides the video resolution it requests from the Superhuman, up to 1280 × 720, and can lower it during a call. There's no setting to override it. Use larger text and logos and thicker lines in on-camera visuals so they stay readable at small sizes. |
 
 ## Limits and fine print
 
+- Call length: the Superhuman can stay on a call for up to 120 minutes.
 - Session documents: up to 25 MB per file and 100 files per meeting.
 - Meeting chat replies respect platform message limits; longer answers arrive as a short series of messages.
 - Recurring series expand on daily, weekly, monthly, and yearly rules; sub-hourly recurrence and all-day events are not supported.
@@ -301,7 +320,7 @@ Give your Superhuman a file it doesn't already have, such as a one-pager or a sl
 
 ## Built for security review
 
-- **Compliance posture**: 1mind maintains SOC 2 compliance, aligns with GDPR and CCPA, encrypts data in transit and at rest, and undergoes regular penetration testing. Details and reports are available through the [Trust Center](https://trust.1mind.com/).
+- **Compliance posture**: 1mind holds SOC 2 Type 2, SOC 1, ISO 42001 and ISO 27001, supports GDPR and CCPA requirements, encrypts data in transit and at rest, and undergoes regular penetration testing. Details and reports are available through the [Trust Center](https://trust.1mind.com/).
 - **Nothing to install**: The Superhuman joins as a standard participant. No plugins, extensions, marketplace apps, or OAuth grants are required for anyone in the meeting.
 - **Authenticated media channels**: Real-time audio and screen streams flow over channels authenticated with per-session, expiring signed tokens. Event callbacks are signature-verified before they're trusted.
 - **Data minimization**: Meeting audio and video are processed in real time to participate, not to build an archive. Individual participant video is never stored; post-call data handling is governed by your data agreement with 1mind.
