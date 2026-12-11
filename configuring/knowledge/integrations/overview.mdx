@@ -47,6 +47,21 @@ In development: **Jira**.
 - **File size:** The per-file limit is **100MB**; we recommend keeping files **under 50MB** for reliable processing.
 - **Sync frequency:** Choose 1, 3, 6, 12, or 24 hours per connector.
 
+## Removing synced content
+
+You can remove synced content from 1mind yourself in the Knowledge Hub. You do not need to open a support request, and removing content in 1mind never changes the files in your source. 1mind connects with read access only.
+
+For Google Drive, OneDrive, SharePoint, Box, Dropbox, Notion, Confluence and Salesforce, you have three options:
+
+- **Remove specific documents, keep your source files.** Delete the documents in the Knowledge Hub. Your source files are untouched, a deleted document stays deleted even if the source file is edited later, and a later sync of the same connection does not bring it back.
+- **Stop syncing new changes, keep what is already in.** Disconnect the source. Disconnecting stops future syncs and leaves the documents already ingested in place.
+- **Remove a document everywhere by removing the original.** Deleting the file at the source removes it from 1mind on the next sync. This is the only option that also loses your original, so use it last.
+
+In Salesforce, archiving or unpublishing an article also removes it from 1mind on the next sync.
+
+To remove a source from one Superhuman without deleting it from the workspace, disable it for that Superhuman instead. A document you disable for a Superhuman stays disabled when its source changes. A new version doesn't turn it back on. See [Superhuman Knowledge](/configuring/knowledge/superhuman-knowledge) and the destructive actions in the [Knowledge overview](/configuring/knowledge/overview). Each per-source guide below repeats these steps for its connector.
+
+
 ## Per-source guides
 
 - [Google Drive](/configuring/knowledge/integrations/google-drive)
