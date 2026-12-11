@@ -83,7 +83,8 @@ The scopes you need depend on which Superhumans you use and how your integration
 | `crm.objects.contacts.read` | All | Read Contacts |
 | `crm.objects.contacts.write` | Inbound Website SDR | Write conversation outcomes to Contacts |
 | `crm.objects.companies.read` | Ride-Along, Inbound Website SDR (optional) | Read Company (account) details |
-| `crm.objects.deals.read` | Ride-Along (optional) | Read Deal context for the pre-call briefing |
+| `crm.objects.deals.read` | Ride-Along, required to choose a Deal | Reads Deal context, and required whenever a rep selects a Deal or opportunity. Without it, no opportunity appears. |
+| `crm.schemas.deals.read` | Ride-Along, required to choose a Deal | Lets 1mind search your Deals. HubSpot requires it alongside `crm.objects.deals.read`. |
 | `crm.objects.custom.read` / `crm.objects.custom.write` | Optional | Read and write 1mind custom object records |
 | `crm.schemas.custom.read` | Ride-Along (optional) | Read the Ride-Along custom object schemas |
 | `forms` | Inbound Website SDR (optional) | Submit HubSpot forms during the conversation |
@@ -173,6 +174,10 @@ After you disconnect, new conversations and meetings no longer sync to HubSpot. 
 ## Troubleshooting
 
 <AccordionGroup>
+  <Accordion title="No opportunities appear when a rep selects an account">
+    The connection is missing the deal read scopes. Add `crm.objects.deals.read` and `crm.schemas.deals.read` in HubSpot and save. Editing scopes keeps the same token, so nothing is re-entered in 1mind, and opportunities appear on the next search.
+  </Accordion>
+
   <Accordion title="I can't find Service keys in HubSpot">
     Creating a Service Key requires a Super Admin or Developer Tools access. Confirm your permissions, and check both **Development → Keys → Service keys** and **Settings → Integrations → Service Keys**.
   </Accordion>
