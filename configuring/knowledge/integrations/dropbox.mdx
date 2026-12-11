@@ -15,7 +15,7 @@ Before you start, have this ready:
 
 - **The Workspace Admin or Super Admin role in 1mind.** Knowledge integrations are managed at the workspace level, so those are the only two roles that can connect, edit, or remove a source. If you do not see the Integrations page, check your role assignment first.
 - **Access to the Dropbox account** that can reach the files you want to sync, you'll sign in to Dropbox during setup and authorize the connection with your own account.
-- **The Dropbox folder link** you want to sync, open the folder in Dropbox and copy its URL. Everything under that folder, including subfolders, will be synced.
+- **The path of the Dropbox folder** you want to sync, for example `/Sales` for a folder named Sales at the top of your Dropbox, or `/Sales/Decks` for a subfolder. Everything under that folder, including subfolders, will be synced.
 
 <Note>You authorize the connection through Dropbox's own secure sign-in window. 1mind never sees or stores your Dropbox password, you grant access directly with Dropbox.</Note>
 
@@ -42,7 +42,9 @@ Before you start, have this ready:
   </Step>
   <Step title="Enter the folder path">
 
-    In Dropbox, open the folder you want to sync and copy its URL, then paste it into the **Folder Path** field in the Console. All files under this path will be synced.
+    In the **Folder Path** field, enter the folder's path in Dropbox, starting with `/`. For a folder named Sales at the top of your Dropbox, enter `/Sales`; for a folder inside it, enter `/Sales/Decks`. All files under this path will be synced.
+
+    <Warning>Enter a path, not a link. A Dropbox folder link or a URL copied from your browser fails the connection test with **The requested Resource does not exist**.</Warning>
 
     <Tip>The connector pulls in the folder you select **and any subfolders inside it**. Each connection syncs one folder, so put everything you want in the Hub inside a single parent folder, organized into subfolders as needed.</Tip>
 
@@ -62,7 +64,15 @@ Before you start, have this ready:
   </Step>
   <Step title="Authorize with Dropbox">
 
-    Clicking **Connect Dropbox** opens a secure connection window. Click **Continue**, then **Authorize** to grant access. Select **Replicate unstructured files**, then click **Save & Test**. When the tests pass, you'll be returned to the 1mind Console.
+    Clicking **Connect Dropbox** opens a secure connection window. If asked, click **Continue**. Then:
+
+    1. Click **Authorize**, sign in to Dropbox, and allow access.
+    2. Under **File Handling**, select **Replicate unstructured files**. **Save & Test** stays unavailable until you do.
+    3. Under **Configure files**, check that **Base folder path** shows your folder path, starting with `/`.
+    4. Click **+ Add files**. Enter `data` as the **Table name** and leave **File pattern** blank. Click **Preview Files** and check that your files are listed, then click **Save**.
+    5. Click **Save & Test**. When the tests pass, you'll be returned to the 1mind Console.
+
+    <Note>Step 4 is required. Without it, the test fails with **No Table(s) Found**.</Note>
 
     <Frame>
       <img src="/images/knowledge/dropbox/05-authorize-with-dropbox.png" alt="Authorize with dropbox" />
@@ -101,7 +111,10 @@ Before you start, have this ready:
 
 | What you're seeing | What to check |
 | --- | --- |
-| The connection tests don't pass | Reopen the connection window and complete authorization again, clicking **Continue** and **Authorize**, then selecting **Replicate unstructured files**. If it keeps failing, disconnect and reconnect. |
+| The test fails with **No Table(s) Found** | No file mapping was added. In the connection window, click **+ Add files**, enter `data` as the **Table name**, leave **File pattern** blank, click **Save**, then **Save & Test** again. |
+| **Preview Files** or the test fails with **The requested Resource does not exist** | **Base folder path** holds a link or URL. Replace it with the folder's path starting with `/`, such as `/Sales`, then preview again. |
+| **Save & Test** can't be clicked | Under **File Handling**, select **Replicate unstructured files**. |
+| The connection tests don't pass for another reason | Reopen the connection window and click **Re-Authorize Connection**, then check the steps above. If it keeps failing, disconnect and reconnect. |
 | No data has appeared yet | Give it time, the first sync isn't instant, and data can take an hour or more to land depending on volume. Confirm the connection shows a **Connected** status and that the folder path points at the right folder. |
 | Files are stuck on Processing | Processing runs after files sync in; larger or content-heavy files take longer. Wait for it to finish, then refresh the Knowledge Hub. |
 | Some files from the folder are missing | Confirm they sit under the folder path you configured (or one of its subfolders). Anything outside that parent folder won't be synced. |
@@ -116,7 +129,7 @@ Files under the Dropbox folder you specify, including everything in its subfolde
 
 **How do I choose what gets synced?**
 
-You provide one folder link, and the Hub syncs everything under it. Each connection syncs one folder, so structure the content you want ingested inside a single parent folder.
+You provide one folder path, and the Hub syncs everything under it. Each connection syncs one folder, so structure the content you want ingested inside a single parent folder.
 
 **Is content presentable?**
 
