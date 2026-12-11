@@ -50,6 +50,7 @@
               "using/superhumans/engagement",
               "using/superhumans/scorecard",
               "using/superhumans/signal-studio",
+              "using/superhumans/email-campaigns",
               {
                 "group": "Ride-Along",
                 "pages": [
