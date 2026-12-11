@@ -179,7 +179,8 @@
             "group": "Administration",
             "pages": [
               "configuring/administration/overview",
-              "configuring/administration/sso"
+              "configuring/administration/sso",
+              "configuring/administration/network-requirements"
             ]
           },
           {
