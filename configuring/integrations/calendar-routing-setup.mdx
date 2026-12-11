@@ -1,0 +1,53 @@
+---
+title: "Set up calendar routing"
+sidebarTitle: "Routing setup"
+description: "How an admin takes an account from invited reps to validated calendar routing: the setup sequence, who owns each step, and how to check connections before go-live."
+contentType: "how-to"
+status: "published"
+---
+
+This guide covers how an admin sets up calendar routing end to end, so meetings booked through your Superhuman reach the right rep. It is the setup companion to the [Calendars integration](/configuring/integrations/calendars) and the [Calendar routing](/using/sub-agents/calendar-routing) reference.
+
+## Who does what
+
+- **Reps (Member role)** connect their own calendar and meeting provider, and set their availability. Every role manages its own scheduling profile.
+- **Admins (Workspace Admin or Super Admin)** invite reps, create meeting types and teams, and manage round-robin. These two roles are the only ones with the Scheduling and Meetings permission.
+- **1mind Services** builds and validates the routing workflow with you.
+
+For the full roles table, see [Workspace roles](/configuring/administration/overview#workspace-roles).
+
+## The setup sequence
+
+1. **The admin invites reps** into the workspace.
+2. **Each rep connects** their own calendar and meeting provider, and sets availability. A rep who has not connected both a calendar and a meeting provider is skipped by routing, with no warning, so confirm connections before go-live.
+3. **The admin creates meeting types and teams**, including any round-robin teams.
+4. **You write down your routing rules** and give them to Services (see below).
+5. **Services builds the routing and validates it** with you before launch.
+
+## What to give Services in writing
+
+Before routing can be built, give Services your routing rules in writing: which meeting types exist, which teams or reps each type should route to, the round-robin or priority order within a team, and any fallback when no one matches.
+
+## Check which reps have connected
+
+Routing skips a rep who has not connected, and it does not warn you, so check connections before go-live and again afterward. Each team's member list shows who has connected a calendar, and so does the **Add Teammate** picker when you build a team.
+
+Admins cannot connect a rep's calendar for them. Each rep connects their own.
+
+## Recommended practices
+
+- Keep a **backstop team** so a meeting still routes when no primary match is available.
+- Use **one team per routing branch**, so each decision in your rules maps to a single team.
+- **Check connections before launch**, and after any change to the team.
+
+## What 1mind Services configures
+
+1mind Services builds your routing workflow and validates it with you before launch.
+
+## Related pages
+
+- [Connect your calendar](/configuring/integrations/calendars)
+- [Microsoft admin approval](/configuring/integrations/microsoft-admin-approval)
+- [Manage a round-robin team](/configuring/integrations/round-robin-teams)
+- [Calendar & Routing](/using/sub-agents/calendar-routing)
+- [Scheduling links and the meetings dashboard](/using/sub-agents/scheduling-links)

@@ -54,7 +54,8 @@
               {
                 "group": "Ride-Along",
                 "pages": [
-                  "using/superhumans/ride-along/conferencing"
+                  "using/superhumans/ride-along/conferencing",
+                  "configuring/integrations/ride-along-auto-join"
                 ]
               }
             ]
@@ -73,7 +74,8 @@
             "group": "Sub-Agents",
             "pages": [
               "using/sub-agents/overview",
-              "using/sub-agents/calendar-routing"
+              "using/sub-agents/calendar-routing",
+              "using/sub-agents/scheduling-links"
             ]
           },
           {
@@ -160,7 +162,10 @@
                   "configuring/integrations/hubspot-connection"
                 ]
               },
+              "configuring/integrations/calendar-routing-setup",
               "configuring/integrations/calendars",
+              "configuring/integrations/microsoft-admin-approval",
+              "configuring/integrations/round-robin-teams",
               "configuring/integrations/marketo",
               "configuring/integrations/pardot",
               "configuring/integrations/eloqua",
