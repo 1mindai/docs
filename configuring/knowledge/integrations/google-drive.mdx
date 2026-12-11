@@ -44,7 +44,9 @@ Before you start, have this ready:
 
     In **Folder Path**, paste the link to the Google Drive folder you want to sync. All files under this path will be synced.
 
-    <Tip>The connector pulls in the folder you select **and any subfolders inside it**. Because you can configure only one folder, put everything you want in the Hub inside a single parent folder, organized into subfolders as needed.</Tip>
+    <Note>Paste the folder's full link, for example `https://drive.google.com/drive/folders/1AbC...`. In Google Drive, right-click the folder and choose **Share** > **Copy link**. A folder name such as `Sales Decks` or `My Drive/Sales Decks` won't be found.</Note>
+
+    <Tip>The connector pulls in the folder you select **and any subfolders inside it**. Each connection syncs one folder. Put the content you want in the Hub inside one parent folder, organized into subfolders, or add another connection for a second folder.</Tip>
 
     <Frame>
       <img src="/images/knowledge/google-drive/03-folder-path.png" alt="Folder path" />
@@ -62,7 +64,7 @@ Before you start, have this ready:
   </Step>
   <Step title="Authorize with Google">
 
-    Clicking **Connect Google Drive** opens a secure connection window where most settings are already pre-configured. Choose **Authorize with User account**, click **Authorize with Google**, sign in, and grant the requested permissions. When you're done, you'll see **Authentication Succeeded**. Your folder path is already filled in, so click **Save & Test**.
+    Clicking **Connect Google Drive** opens a secure connection window where most settings are already pre-configured. Choose **Authorize with User account**, click **Authorize with Google**, sign in, and grant the requested permissions. When you're done, you'll see **Authentication Succeeded**. Your folder link is already filled in as **Base folder path**; check that it is the full link, then click **Save & Test**.
 
     <Frame>
       <img src="/images/knowledge/google-drive/05-authorize-with-google.png" alt="Authorize with google" />
@@ -101,6 +103,7 @@ Before you start, have this ready:
 
 | What you're seeing | What to check |
 | --- | --- |
+| The test fails with **Folder not found, check your folder again** | The folder field holds a folder name instead of a link. In the connection window, replace **Base folder path** with the folder's full Google Drive link and click **Save & Test** again. |
 | The connection tests don't pass | Reopen the connection window and complete authorization again, choosing **Authorize with User account** and finishing the Google sign-in. If it keeps failing, disconnect and reconnect. |
 | No data has appeared yet | Give it time, the first sync isn't instant, and data can take an hour or more to land depending on volume. Confirm the connection shows a **Connected** status and that the folder path points at the right folder. |
 | Files are stuck on Processing | Processing runs after files sync in; larger or image-heavy files take longer. Wait for it to finish, then refresh the Knowledge Hub. |
@@ -116,7 +119,7 @@ Files under the Drive folder you specify, including everything in its subfolders
 
 **How do I choose what gets synced?**
 
-You provide one folder path, and the Hub syncs everything under it. Because you can configure only one folder, structure the content you want ingested inside a single parent folder.
+You provide one folder path, and the Hub syncs everything under it. To sync a second folder, add another connection.
 
 **Is content presentable?**
 

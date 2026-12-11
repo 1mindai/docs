@@ -44,7 +44,9 @@ Before you start, have this ready:
 
     In OneDrive, open the folder you want to sync, use **Copy link** to copy its link, then paste it into the **Folder Path** field in the Console. All files under this path will be synced.
 
-    <Tip>The connector pulls in the folder you select **and any subfolders inside it**. Because you can configure only one folder, put everything you want in the Hub inside a single parent folder, organized into subfolders as needed.</Tip>
+    <Note>Use the folder's link, not its name. A path such as `Sales Decks` fails the connection test. **Copy link** creates a sharing link: before copying, open **Settings** and set it to **Can view** (or **People in your organization**, if your account offers it). The connector signs in with your own Microsoft account, so it doesn't need an edit link.</Note>
+
+    <Tip>The connector pulls in the folder you select **and any subfolders inside it**. Each connection syncs one folder. Put the content you want in the Hub inside one parent folder, organized into subfolders, or add another connection for a second folder.</Tip>
 
     <Frame>
       <img src="/images/knowledge/onedrive-sharepoint/03-folder-path.png" alt="Folder path" />
@@ -102,6 +104,7 @@ Before you start, have this ready:
 | What you're seeing | What to check |
 | --- | --- |
 | The connection tests don't pass | Reopen the connection window and complete authorization again, clicking **Authorize** and finishing the Microsoft sign-in. If it keeps failing, disconnect and reconnect. |
+| The test fails with **API error while getting SharePoint folder** | The folder field holds a name or path instead of a link. In the connection window, replace **Base folder path** with the folder's link from **Copy link**, then click **Save & Test** again. You don't need to authorize again. |
 | No data has appeared yet | Give it time, the first sync isn't instant, and data can take an hour or more to land depending on volume. Confirm the connection shows a **Connected** status and that the folder path points at the right folder. |
 | Files are stuck on Processing | Processing runs after files sync in; larger or content-heavy files take longer. Wait for it to finish, then refresh the Knowledge Hub. |
 | Some files from the folder are missing | Confirm they sit under the folder path you configured (or one of its subfolders). Anything outside that parent folder won't be synced. |
@@ -116,7 +119,7 @@ Files under the OneDrive folder you specify, including everything in its subfold
 
 **How do I choose what gets synced?**
 
-You provide one folder path, and the Hub syncs everything under it. Because you can configure only one folder, structure the content you want ingested inside a single parent folder.
+You provide one folder path, and the Hub syncs everything under it. To sync a second folder, add another connection.
 
 **Is content presentable?**
 

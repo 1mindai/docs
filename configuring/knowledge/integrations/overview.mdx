@@ -25,8 +25,6 @@ The following source connectors are available today:
 - **Highspot**
 - **Salesforce** (Knowledge articles)
 - **Notion**
-- **Seismic**
-- **SFTP**
 
 In development: **Jira**.
 
@@ -37,14 +35,14 @@ In development: **Jira**.
 1. A Workspace Admin or Super Admin adds a connector and authenticates to the source.
 2. You select the folders, sites, spaces, or libraries to sync.
 3. 1mind syncs the content on your chosen frequency (every 1, 3, 6, 12, or 24 hours).
-4. Synced files land as **drafts** in your Sandbox. You review and **publish** them to make them live to the Superhuman.
+4. Synced files are added to your Knowledge Hub. They reach a Superhuman through its draft knowledge: publish its Knowledge to Sandbox, test, then promote to Production.
 5. Ongoing changes flow through automatically, edits re-sync, and deletes at the source remove the corresponding knowledge.
 
 ## Key facts to know before you start
 
 - **Permissions:** Only **Workspace Admins** and **Super Admins** can add or manage connectors.
-- **One connector per type:** You can connect one instance of each source type (for example, one Google Drive connection).
-- **Draft-then-publish:** Newly synced files are drafts in Sandbox until you publish them, nothing goes live automatically.
+- **One folder per connection:** Each connection syncs one folder and everything under it. For Google Drive and SharePoint/OneDrive, add another connection to sync another folder. For other sources, you connect one instance of each type.
+- **Publish to go live:** Synced files don't reach a Superhuman's Production environment until its Knowledge is published to Sandbox and promoted.
 - **Deletes propagate:** Removing a file at the source removes it from 1mind on the next sync.
 - **File size:** The per-file limit is **100MB**; we recommend keeping files **under 50MB** for reliable processing.
 - **Sync frequency:** Choose 1, 3, 6, 12, or 24 hours per connector.
