@@ -42,20 +42,18 @@ To set up your crawl, provide:
 
 ## Include subdomains and the page limit
 
-<Info>
-  **In review (DOCS-58).** This section and the next are new and pending Product review. Remove this banner before publishing.
-</Info>
-
-You set these when you add a **Website Crawl** in Knowledge Hub (**Add document**, then add from URL). Together they decide which pages a crawl reaches.
+You set these when you crawl a website in Knowledge Hub (**Add knowledge → Add from link**, then **Crawl the entire website**). Together they decide which pages a crawl reaches.
 
 - **Include subdomains** is on by default. It follows other sites under the same parent domain as your starting URL, not only sections like `help.example.com`. If you start at `docs.example.com` with it on, the crawl can also follow `www.example.com`, `shop.example.com`, and any other site under `example.com`.
-- **Max pages to crawl** is where the crawl stops. It's 1,000 pages by default, and you can raise it to 5,000. The crawl stops at the limit whether or not it has reached the pages you wanted.
+- **Max pages to crawl** is where the crawl stops. It's 1,000 pages by default, and you can raise it to 5,000. If you need more, ask your 1mind contact. The crawl stops at the limit whether or not it has reached the pages you wanted.
 
 On a large site, the two settings work against each other. A crawl that starts on one section with **Include subdomains** on can fill the page limit with the company's other sites and stop before it covers the section you wanted.
 
 ### When to turn Include subdomains off
 
 Turn **Include subdomains** off when you want one section of a large site, such as a product's documentation on its own subdomain. The crawl then stays on the site you started from, so the page limit goes to the pages you want.
+
+If your site is on a country domain such as `example.co.uk`, turn **Include subdomains** off.
 
 Leave it on when you start from your main site and want its help, support, or knowledge subdomains too. If the crawl stops at the limit before it covers them, raise **Max pages to crawl** or narrow the crawl with path, domain, and exclusion settings.
 
