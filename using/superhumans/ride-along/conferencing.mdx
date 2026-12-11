@@ -13,10 +13,6 @@ product. It listens to the whole room, watches what is shared on screen, and
 speaks when your team calls on it to handle technical questions, security
 objections, and product deep dives, everywhere your customers meet.
 
-<Info>
-  **In review (DOCS-9, DOCS-21).** New items on Teams video quality, Teams bot restrictions, chat commands on Meet and Teams, chat commands on non-English calls, call length and compliance are pending Product review. Remove this banner before publishing.
-</Info>
-
 ## What's new
 
 This page replaces the earlier Zoom App documentation. The Ride-Along platform has
@@ -127,9 +123,8 @@ record.
 | **Standby** | Listens until activated by a wake word. Say its name to have it weigh in; it returns to listening afterward. Available on request for your workspace. |
 | **Active** | Actively participates, no wake words required. Jumps in on its own when it can add value. You can give it an opening introduction to deliver when it joins. |
 
-**Four ways to switch modes mid-call:** one click on the live meeting screen in
-the console; chat commands (`/active`, `/standby`, `/silent`); natural language in
-chat ("you can jump in now"); or wake words in Standby.
+**Three ways to switch modes mid-call:** one click on the live meeting screen in
+the console; chat commands (`/active`, `/standby`, `/silent`); or wake words in Standby.
 
 ## Brief it like you would a colleague
 
@@ -164,7 +159,7 @@ context with the voice brain. Host commands:
 | `/active` `/standby` `/silent` | Switches the engagement mode (hosts only, with a confirmation reply). |
 | `/message <note>` | Sends the Superhuman a private note it works into its next turn. |
 | `/urgent <note>` | Interrupts it immediately with your instruction. |
-| Plain language | Steer it conversationally ("wrap up this topic", "you can jump in now"). |
+| Plain language | Steer what it says conversationally ("wrap up this topic"). To change modes, use the slash commands. |
 | Questions from attendees | Answered in chat when chat Q&A is on. On Zoom, hosts can also DM it privately. |
 
 **Where to type commands on each platform:**
@@ -173,8 +168,6 @@ context with the voice brain. Host commands:
 - **Google Meet and Microsoft Teams**: use the main meeting chat, which everyone can see. You must be a host of the meeting in the console, and the message must start with the @mention of the Superhuman. A message with anything before the mention is ignored.
 
 **On a call in a language other than English**, switch modes with the slash commands (`/active`, `/standby`, `/silent`). A plain word such as "active", even after the Superhuman's @mention, may be answered as a question instead of switching modes.
-
-{/* TODO: blocked on Product for Ride-along (Sabina Mamedova). The Plain language row above and the "natural language in chat" switch method under Engagement modes conflict with the verified Ride-Along FAQ, which says natural-language mode control isn't available. Confirm what typing plain language in chat does today, then fix both places. Standby wording is left to DOCS-45. */}
 
 **Real-time instructions from the console.** The live meeting screen has an
 instruction box: **Act now** interrupts immediately; **Next turn** applies the next
