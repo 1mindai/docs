@@ -1,62 +1,93 @@
 ---
 title: "Ride-along auto-join"
-description: "How admins turn on ride-along auto-join and set its rules, and how hosts opt in or keep the Superhuman out of a meeting."
+description: "How admins set up ride-along auto-join for the workspace and for each person, and how hosts opt in or keep the Superhuman out of a meeting."
 contentType: "how-to"
 status: "draft"
 ---
 
 <Note>
-**This page is in review and not yet approved (DOCS-23).** It is a new draft, gated until a reviewer approves it on the preview. Remove this banner before publishing.
+**This page is in review and not yet approved (DOCS-23).** It is a draft, gated until a reviewer approves it on the preview. Remove this banner before publishing.
 </Note>
 
-A ride-along Superhuman joins a call when it is on the meeting invite. Auto-join puts it there for you: a host connects their calendar once, and from then on the Superhuman is added to qualifying meetings on their calendar and joins when the meeting starts, in Silent mode. Google Calendar and Outlook are both supported.
+A ride-along Superhuman joins a call when it is on the meeting invite. Auto-join puts it there for you. Once a host connects their Google Calendar or Outlook calendar, the Superhuman is added to their qualifying meetings and joins when each meeting starts, in Silent mode.
 
-Everything after the invite is unchanged, because auto-join produces what a manual add produces: the Superhuman's email on the invite. Disclosure, recording, and consent are configured on the Superhuman, not here.
+Auto-join produces what a manual add produces: the Superhuman's email on the invite. Disclosure, recording, and consent are configured on the Superhuman, not here.
+
+Auto-join being available to your account doesn't turn it on for a workspace or connect anyone's calendar. You choose who it applies to, and each host connects their own calendar.
 
 ## Who sets what
 
-- **Org admin (Super Admin)** turns auto-join on for the organization. Until that happens, a workspace cannot enable it.
-- **Workspace Admin or Super Admin** turns it on for the workspace and sets the rules.
-- **Each host** connects their own calendar and, where the workspace allows it, opts in. An admin cannot connect a host's calendar for them.
+- **Workspace Admin or Super Admin** chooses the workspace's Ride-Along Superhuman, sets the workspace default, sets individual overrides, and sets the meeting rules.
+- **Each host** connects their own calendar, opts in when their setting allows it, and can remove the Superhuman from a single meeting. An admin can't connect a host's calendar for them.
 
-## Admin setup, in order
+## Admin setup
 
-1. **Set your company email domains first.** In **Org Settings → Company info**, add every company email domain (use **Add another domain** for more). External-versus-internal detection depends on this, so confirm the full list with the customer rather than using a website address.
-2. **Turn auto-join on for the organization** (org admin). Until this is done, the workspace switch has no effect.
-3. **Open the workspace settings** at **Settings → Scheduling and meetings → Ride-along**.
-4. **Auto-join meetings**: on or off. On means the Superhuman is added to meetings on your hosts' calendars. Nothing below has any effect until this is on.
-5. **Allow hosts to skip auto-join**: whether a host can turn auto-join off for their own calendar. On means each host opts in for themselves. Off means every host with ride-along access is joined, with no host opt-out. Either way, a host can still remove the Superhuman from a single meeting.
-6. **Meetings to join**: **External only** or **All meetings**. A meeting counts as external when at least one attendee is outside your company domains. External only leaves internal meetings, one-on-ones, and team calls alone.
-7. **Exclude domains**: meetings with an attendee from a listed domain are never joined.
-8. **Excluded title words**: meetings with a listed word in the title (for example `one-on-one`, `interview`, `performance review`) are never joined.
+1. **Set your company email domains.** In **Organization settings → Company info**, add every email domain your company uses (use **Add another domain** for more). External only depends on this list, so use your email domains, not just your website address.
+2. **Open Settings → Workspace → Ride-along** and select the Ride-Along Superhuman for the workspace.
+3. **Set the workspace default.** This applies to everyone without an individual setting, including people who join the workspace later.
+4. **Set individual overrides.** In **Individual overrides**, find a person and choose one of these:
 
-The two exclusion lists override everything else, including external only. They apply to everyone in the workspace, and a host cannot remove them.
+   | Setting | What it does |
+   | --- | --- |
+   | **Use default setting** | Follows the workspace default. |
+   | **On** | Auto-join is on for this person's qualifying meetings. |
+   | **Person chooses** | The person turns auto-join on or off in their own profile. It stays off until they opt in. |
+   | **Off** | Auto-join is off for this person. |
+
+   Check the **Calendar** column to see who still needs to connect. Setting someone to **On** doesn't connect their calendar, and auto-join can't add the Superhuman to meetings for someone with no connected calendar.
+5. **Set the meeting rules.** These apply to everyone in the workspace, whatever their individual setting:
+   - **Meetings to join:** **External only** or **All meetings**. A meeting is external when at least one attendee is outside your company email domains. External only leaves internal meetings, one-on-ones, and team calls alone.
+   - **Excluded domains:** meetings with an attendee from a listed domain are never joined.
+   - **Excluded title words:** meetings with a listed word in the title (for example `one-on-one`, `interview`, `performance review`) are never joined.
+   - **Ignored attendees:** people set aside when a meeting is classified as internal or external. See [Outside guests on internal meetings](#outside-guests-on-internal-meetings).
+
+Exclusions override every other rule, including External only, and a host can't remove them.
+
+{/* TODO (DOCS-23, Sabina Mamedova): confirm the exact label and location of the ignored attendees setting in the meeting rules (TECH-10456). */}
+
+### Outside guests on internal meetings
+
+A guest from a partner's or investor's domain makes an internal meeting count as external, so External only joins it. Don't add that domain to **Company info**, because those guests aren't your employees. Add them as ignored attendees instead.
+
+- An **ignored attendee** is set aside when the meeting is classified. If everyone else is internal, the meeting stays internal.
+- An **excluded attendee** keeps the Superhuman out of the whole meeting.
 
 ## What a host does
 
-1. **Connect a calendar** in **Profile → Scheduling and meetings**. Auto-join does nothing for a host who has not connected.
-2. **Choose whether to participate**, if the workspace allows it: turn auto-join on in your personal Scheduling and meetings settings to opt in, and off to opt out. If the workspace requires auto-join, this toggle is disabled.
-3. **Skip one meeting**: in **Upcoming meetings**, remove the Superhuman from that meeting. This is available whether or not you can turn auto-join off entirely.
+1. **Connect your calendar** in **Profile → Scheduling and meetings**. Google Calendar and Outlook are supported. Connecting your calendar doesn't opt you in.
+2. **Turn auto-join on, if your setting is Person chooses.** Use the toggle in the same place. If your admin set you to **On** or **Off**, the toggle is locked and your profile explains why.
+3. **Skip one meeting.** In **Upcoming meetings**, remove the Superhuman from that meeting. This doesn't change your personal setting.
 
 ## Why a meeting was not joined
 
-A skipped meeting looks the same as a failure from the host's side. Check, in order: all required settings are on (org, workspace, host toggle), the host's calendar is connected, the meeting was not excluded by domain or title word, the meeting is external when the workspace is set to external only, and the meeting was not created inside the 15-minute scan window.
+From a host's side, a skipped meeting looks the same as a failure. Check these in order:
+
+1. The host's effective setting: their individual override, or the workspace default if they have none.
+2. The host's calendar is connected.
+3. The meeting rules: an excluded domain or title word, or External only on a meeting where every attendee is inside your company domains.
+4. The meeting wasn't created shortly before it started. The calendar scan runs every 15 minutes, so a late meeting can be missed.
+
+If the Superhuman was scheduled but didn't enter the call, check admission on the meeting platform. See [Ride-along conferencing](/using/superhumans/ride-along/conferencing).
 
 ## Known limits
 
 - **The scan runs every 15 minutes**, so a meeting created shortly before it starts may be missed.
-- **One Superhuman per meeting.** When several hosts with auto-join are in the same meeting, one Superhuman joins, not one per host.
-- **Invite visibility.** If a host did not organize the meeting and cannot edit the invite, the Superhuman still joins but does not appear on the organizer's guest list.
-- **Removing then editing a meeting.** Removing the Superhuman in the Console and then editing the original calendar event can leave it booked, so it still joins. Do not rely on Console removal alone for a meeting that is later edited; confirm with Support before the meeting.
+- **One Superhuman per meeting.** When several hosts with auto-join are in the same meeting, one Superhuman joins.
+- **Invite visibility.** If a host can't edit an invite they didn't organize, the Superhuman still joins but doesn't appear on the organizer's guest list.
+- **Removing, then editing a meeting.** If you remove the Superhuman in the console and the calendar event is edited afterward, the Superhuman can stay booked and still join. For a meeting that changes after removal, confirm with 1mind Support before it starts.
 
-## Test before rollout
+{/* TODO (DOCS-23, Sabina Mamedova / Matt Kern): confirm current Production behavior for TECH-9358 (remove, then edit) and recurring events before changing the limit above. */}
 
-Create a timed test meeting with a supported conferencing link and allow at least one 15-minute scan before it starts. For external only, test one meeting with an outside attendee and one internal-only meeting; confirm the Superhuman joins the external one in Silent mode and skips the internal one. Also test removing the Superhuman from one upcoming meeting.
+## Test before you invite the rest of your team
 
-{/* TODO (DOCS-23, owed from Sabina Mamedova): confirm before publish:
-  - Whether to document today's controls now or wait for the granular-controls RFC (On / Person chooses / Off at workspace, team, and individual level), which is undecided and not shipped.
-  - Whether Outlook auto-join is on for every account (the release page shows Google live and Outlook ready, but the all-accounts state should be confirmed).
-  - The status of TECH-9358 (the remove-then-edit re-book issue). */}
+Use a host with a connected calendar, and leave time for at least one 15-minute scan before each test meeting starts. Test:
+
+- One qualifying external meeting. The Superhuman should join in Silent mode.
+- One internal meeting. It should be skipped.
+- A host whose individual setting is **Off**. Their meeting should be skipped.
+- Removing the Superhuman from one upcoming meeting.
+
+{/* TODO (DOCS-23, before publish): add screenshots of Individual overrides showing one person set to On with a connected calendar and one set to On without one. */}
 
 ## Related
 
