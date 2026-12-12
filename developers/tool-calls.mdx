@@ -64,8 +64,8 @@ server (customer-connector-service) via a JSON-RPC API.
 
 ### 3. Processor-based tool calls
 
-Processors are customer-specific implementations that handle tool calls for your
-account, enabling custom business logic and external API integrations.
+Processors are implementations specific to your account that handle tool calls,
+enabling custom business logic and external API integrations.
 
 1. Tool call arrives at customer-connector-service
 2. System identifies your processor from account configuration
@@ -157,7 +157,7 @@ the workflow completes in the background. Workflows are defined in account setti
 
 The tool-call system supports **local handlers** (fast, synchronous), **external
 tool servers** (custom integrations via JSON-RPC), **processors**
-(customer-specific business logic), and **Temporal workflows** (async, complex
+(business logic specific to your account), and **Temporal workflows** (async, complex
 operations), enabling real-time interactions, custom integrations, and reliable
 background processing. For implementation details or support, contact your
 technical representative.

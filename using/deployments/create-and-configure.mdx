@@ -3,6 +3,7 @@ title: "Create & configure a deployment"
 description: "Create a deployment in the 1mind Console and configure its appearance, content, privacy, tracking, and launcher, then test and promote to production."
 contentType: "how-to"
 status: "published"
+public: true
 ---
 
 A **deployment** is a configured instance of a Superhuman, same brain, knowledge,
@@ -28,34 +29,103 @@ In the Console, select the **Superhuman**, click **Deployments** → **Create Ne
 
 **About**
 
-- **Deployment name**: use a clear convention: `[Customer] [Use case] [Widget/Embed]` (e.g., "LaunchDarkly Website BDR Widget").
+- **Deployment name**: use a clear convention: `[Use case] [Widget/Embed]` (for example, "Website SDR Widget").
 - **Persona**: select the persona for this deployment.
 
 **Preferences**
 
-- **Allowed domains**: allowlist the domains this deployment can run on, or `*` for all.
+- **Allowed domains**: set these on the **Launch Settings** tab, under **Access**. Allow all domains, or list the specific domains this deployment can run on.
 - **Remember user**: remember returning users across sessions.
 - **Page context**: let the Superhuman know where the visitor is on the site.
 - **ZoomInfo enrichment**: toggle per your requirements.
 
 ## 3. Experience Builder, styling & content
 
+### Choose a layout
+
+**Experience Builder** opens on **Select a layout**. Layouts come in two groups:
+
+| Group | Layouts |
+| --- | --- |
+| **New launches** | AI Mode, Live Demo, Widget v2, Embedded v2 |
+| **Legacy (Limited support)** | Widget and Embedded, the previous designs |
+
+Legacy layouts get limited support for new features and interface updates.
+
+<Frame>
+  <img src="/images/deployments/layouts/01-select-a-layout.png" alt="Select a layout in Experience Builder, with the New launches and Legacy (Limited support) tabs" />
+</Frame>
+
+#### Widget v2 and Embedded v2
+
+With **Widget v2** or **Embedded v2**, the Superhuman changes shape during one conversation. Visitors move between views without losing the conversation or leaving your page.
+
+| View | What the visitor sees |
+| --- | --- |
+| **Expanded** | The Superhuman window centered over the page, with the chat beside it. The page behind it doesn't scroll. |
+| **Fullscreen** | The video fills the browser window. |
+| **Side-panel** or **Hover** | A side-panel on your right with the Superhuman video and the chat. The rest of your site stays usable. Slides, videos and the calendar the Superhuman shares open on the page next to the side-panel. |
+| **Picture-in-picture** | A small card with the video and the current reply. Visitors can drag it anywhere on the page. |
+
+<Frame>
+  <img src="/images/deployments/layouts/02-select-a-layout.png" alt="Side-panel view with a slide the Superhuman shared open on the page" />
+</Frame>
+
+Where the conversation starts depends on the layout:
+
+- **Widget v2:** the launcher sits on the page. When the conversation starts, it opens in Side-panel or Hover, whichever the deployment uses. Closing it returns to the launcher and keeps the conversation.
+- **Embedded v2:** the embed sits on the page. When the conversation starts, the embed is replaced with a short note that the conversation continues, and the Superhuman opens in Expanded view.
+
+<Frame>
+  <img src="/images/deployments/layouts/03-where-it-starts.png" alt="An Embedded v2 deployment on a page before the conversation starts" />
+</Frame>
+
+The experience never opens in Fullscreen on its own. Visitors choose Fullscreen themselves.
+
+Widget v2 deployments start from the **Pro** template (available in two sizes) or **Compact**.
+
+#### Turn it on
+
+1. Open the deployment in **Sandbox**, then open **Experience Builder** and select **Experience**.
+2. Under **Layout**, select the **New launches** tab, then **Widget v2** or **Embedded v2**.
+3. Widget only: choose the **Experience type**, **Side-panel** or **Hover** (see below).
+4. Check that **Allow layout switching during conversation** is on. It's on by default, and it lets visitors move between every view. If you turn it off, visitors stay in the layout the conversation starts in.
+5. **Save**, test on your staging site, then **Promote to Production**.
+
+#### Side-panel or Hover (widget only)
+
+A widget deployment uses one or the other.
+
+- **Side-panel:** your page resizes to make room for the side-panel, so nothing on the page is covered. Best for marketing sites, blogs and simple company sites.
+- **Hover:** the side-panel floats over your page, which stays full width. Best for web apps, dashboards, portals and sites with complex layouts. Test e-commerce sites first; they often need Hover.
+
+Choose **Hover** if your site has any of these, because Side-panel doesn't adjust them:
+
+- A menu that collapses into a hamburger menu at a set screen width. The browser window doesn't get narrower, so the menu doesn't switch.
+- Fixed elements that appear after the side-panel opens, such as late popups, headers that turn sticky on scroll, or cart and app drawers.
+- Page widths set by your site's own JavaScript.
+
+With Side-panel, a cookie banner can overlap the side-panel until the visitor dismisses it.
+
+<Warning>
+  Test on a staging site or a hidden test page before you promote to Production. Layout issues often show up only on a specific site.
+</Warning>
+
 <Tip>
-  Before styling, gather the customer's brand colors and fonts (from their site or
-  brand kit).
+  Have your brand colors and fonts ready before you style the deployment. Your website or brand kit has them.
 </Tip>
 
 **Layout**
 
 - **Display**: Embedded or Widget.
 - **Embedded landing layout**: Descriptive or Minimal.
-- **Widget template**: Full, Circular, Compact, In-Product, and more.
+- **Widget template**: choose **Pro** (available in two sizes) or **Compact** for a new deployment. Full, Circular and In-Product are retired; a deployment already on one keeps it, marked retired, until you save a different template.
 - **Widget size & positioning**: dimensions and placement (left/right).
 
 **Appearance**
 
 - **UI theme**: Dark or Light.
-- **Font**: 25+ options to match the brand.
+- **Font**: 25+ options to match your brand.
 - **Primary colors**: three values for gradient control.
 - **Custom border gradient**: to complement the palette.
 - **Brand Kit overrides (advanced):** surface background, panel background, AI chat bubble color, AI chat text color, outer glow.
@@ -68,11 +138,59 @@ In the Console, select the **Superhuman**, click **Deployments** → **Create Ne
 
 ## 4. Experience Builder, behavior
 
-- **Privacy policy**: enter your customer-specific privacy policy text (widget and/or in-experience/persistent disclaimer, with optional dismissal).
-- **Action buttons**: next steps the Superhuman offers mid-conversation (book a meeting, open a demo, send a download). Each deployment has its own set.
-- **Suggested topics**: conversation-starter chips that guide the conversation.
+- **Privacy policy**: enter your privacy policy text (widget and/or in-experience/persistent disclaimer, with optional dismissal).
+- **Smart actions**: the action buttons and suggested topics visitors see before and during a conversation. See [Smart actions](#smart-actions) below.
 - **Session settings**: display mode, inactivity/warning/idle timers (defaults are usually fine).
 - **Language & greeting**: off by default. Enable **Multilingual support** if needed (greeting must be Dynamic when on). **Greeting override** lets you replace the trained greeting (Static = exact phrase; Dynamic = instructions).
+
+### Smart actions
+
+Smart actions are the buttons and suggested topics a visitor sees before and during a conversation, such as a button to book a demo or a "What does your product do?" chip. Each deployment has its own set.
+
+| Item | What the visitor sees | What you set |
+| --- | --- | --- |
+| **Action button** | A button that runs an action, such as opening a link | Text, colors, placement, action type and URL |
+| **Suggested topic** | A chip the visitor taps to start talking about a topic | Text, placement, and a prompt for the Superhuman |
+
+<Frame>
+  <img src="/images/deployments/smart-actions/01-smart-actions.png" alt="Smart actions in the Experience Builder menu, with the Set up now button" />
+</Frame>
+
+**Open Smart actions**
+
+1. Open the deployment in **Sandbox**.
+2. Select the **Experience Builder** tab, then **Smart actions** under **Experience** in the left menu.
+3. Select **Set up now** for the first item, or **Add action** if items already exist.
+
+If the left menu shows separate **Action buttons** and **Suggested topics** entries and no **Smart actions**, the deployment uses the earlier setup and these steps don't apply.
+
+**Add an action button**
+
+1. Keep **Action button** selected and enter the label in **Action text** (24 characters max).
+2. Under **Button styling**, adjust the Base, Text and Outline colors if needed, then select **Next**.
+3. Choose the placement: **Before the conversation**, **In-conversation**, or both. Both are on by default.
+4. Set the **Action Type** (for example, Redirect), the **URL Source** (for example, Static URL) and the **Redirect URL**. Tick **Open in new tab** if needed.
+5. Select **Add action**.
+
+**Add a suggested topic**
+
+1. Select **Add action**, then **Suggested topics**, and enter the question in **Action text** (40 characters max). Select **Next**.
+2. Choose the placement: **Before the conversation**, **In-conversation**, or both.
+3. In **Prompt to the Superhuman**, write what it should cover when a visitor taps the topic. For example: "Explain what we do in two short sentences."
+4. Select **Add action**.
+
+**Manage items and limits**
+
+Drag items to reorder them, or switch an item off to keep it in the list without showing it. Items that are off don't count toward the limits.
+
+| Setting | Widget | Embedded |
+| --- | --- | --- |
+| Suggested topics before the conversation | 4 | 4 |
+| Action buttons before the conversation | 2 | 1 |
+| Suggested topics in the conversation | 4 | 4 |
+| Action buttons in the conversation | 2 | 2 |
+
+Adding an item doesn't save the deployment. Select **Save**, check the preview, test on your staging site, then **Promote to Production**. Nothing reaches visitors until you promote.
 
 ## 5. UTM tracking
 
@@ -81,9 +199,9 @@ In the Console, select the **Superhuman**, click **Deployments** → **Create Ne
 
 See [Deployment tracking](/using/deployments/tracking) for what each setting captures and how outbound tagging works.
 
-## 6. Launcher codes
+## 6. Launch Settings
 
-The **Launcher Codes** tab (auto-activates the deployment) gives you:
+The **Launch Settings** tab (auto-activates the deployment) gives you:
 
 - **Deployment code**: the unique identifier.
 - **Launcher script**: the JavaScript embed for your website (see [Website embed & script installation](/configuring/integrations/website-embed)).
@@ -98,14 +216,21 @@ behave as configured. Adjust in the relevant tab and re-test as needed.
 
 ## 8. Promote to production
 
-On the **Launcher Codes** tab, click **Promote to Production** to move from Sandbox
-to live.
+Select **Promote to Production** at the top right of the deployment to move it from
+Sandbox to live.
 
 <Warning>
   Promoting a deployment does **not** promote the Superhuman's Brain, that's a
   separate release. Production tabs are read-only; to iterate, edit in Sandbox,
   test, and promote again.
 </Warning>
+
+## 9. Review changes and history
+
+The deployment's **History** tab shows what's different between Sandbox and Production, and who changed what.
+
+- **Review changes** compares the current Sandbox with the current Production, section by section (Basics, Experience Builder, Context and Campaign Tracking), with when each was last published or updated. Turn on **Only view changes** to hide sections that match. When you're ready, select **Promote to Production** from here.
+- **Past changes** lists every saved change with the date and time, who made it, the environment, the sections changed and how many settings changed. Open an entry to see each setting's value before and after. Changes made by 1mind show as **System** or **1mind Support**.
 
 ## Related
 
