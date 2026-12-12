@@ -73,6 +73,15 @@ it once and it joins. If your organization restricts guest or external
 participants, those platform policies apply to the Superhuman too, confirm them
 with your meeting-platform admin before an important call.
 
+**Some Microsoft Teams organizations block meeting bots before the lobby.** When
+the meeting host's Teams organization has this restriction, the Superhuman can't
+reach the lobby at all. Admitting it manually or allowlisting its domain doesn't
+help, and 1mind can't override it. The host organization's IT admin has to ask
+Microsoft to remove the restriction. Before rollout, test the kinds of meetings
+your team usually joins, including meetings hosted by other organizations: a
+successful test in your own Teams organization doesn't guarantee access to
+another organization's meetings.
+
 ## Two ways to bring your Superhuman to a meeting
 
 ### Instant: paste a meeting link
@@ -102,6 +111,57 @@ to it, and:
 - **Reschedules and cancellations sync.** Move or cancel the event and the Superhuman moves or bows out with it.
 - **All-day events are not supported.** If an invite can't be scheduled (no link, unsupported link, past event), you get an email explaining why.
 
+## Use a friendly email alias on your own domain
+
+By default, invites reach the Superhuman's system address (for example `superhuman-a1b2c3@1mind.app`). You can display a friendly address on your own domain instead, such as `meetings@yourcompany.com`. This has two parts: you set up forwarding in your own email system, and you enter the friendly address in the console so it shows in the UI.
+
+<Note>
+The **Email alias** field is **display only**. It changes the address your team sees and copies; it does not route any mail. Setting the alias without configuring forwarding schedules nothing.
+</Note>
+
+### The two email fields
+
+In the console, open the deployment and go to **Email settings**. There are two fields:
+
+- **Superhuman email**: the read-only system address (the real inbox). Invites must ultimately reach this address. Each deployment has its own, and **Sandbox and Production have different addresses**. The Production address exists only after the Sandbox deployment is promoted to Production; until then, use the Sandbox address for testing.
+- **Email alias**: the friendly address you want shown in the UI. Display only.
+
+### Set up forwarding from your own domain
+
+1. Decide the address on your domain, for example `meetings@yourcompany.com`.
+2. In your email or domain admin (Google Workspace, Microsoft 365, and so on), create a forwarding rule, alias, or group that forwards **all** mail sent to that address to the **Superhuman email for the correct environment**.
+3. Make sure **external forwarding is allowed**. Many domains block forwarding to outside addresses by default, and this must be turned on.
+4. Send a test calendar invite to your address and confirm the meeting appears in the **Upcoming** tab within a minute or two.
+
+<Warning>
+Forward to the **exact** Superhuman email for the environment you are using. Forwarding to the wrong or an old address means the invite is never matched to the deployment: nothing is scheduled, and no error is shown.
+</Warning>
+
+### Option: route through a Google Group
+
+A Google Group is one way to forward mail to the Superhuman. The group acts as an alias: invites sent to the group address are forwarded to the Superhuman's system address.
+
+1. **Create the group** at [groups.google.com](https://groups.google.com/). Give it a name and address (for example `meetings@yourcompany.com`). Leave members empty at creation; the Superhuman's address is external and is added afterward.
+2. **Set privacy so invites can reach it.** Set **Who can post** to **Entire organization** (if it is too restrictive, invites will not reach the Superhuman), and **Who can join** to **Only invited users** (so no one self-adds and starts receiving every invite).
+3. **Enable external members.** In **Group settings → General**, set **Allow external members** to **ON** and save.
+4. **Add the Superhuman.** Under **People → Members → Add members**, enter the Superhuman's email, leave **Subscription** as **Each email**, check **Directly add members**, and add.
+5. **Test it.** Send an invite to the group address; the meeting should appear in the **Upcoming** tab within a minute or two.
+
+### Enter the alias in the console
+
+Once forwarding works, enter your domain address in the **Email alias** field under **Email settings** for that deployment and environment. Your team will then see and copy your address instead of the default `@1mind.app` one.
+
+Because Sandbox and Production use different system addresses, set up **two** forwards and aliases if you both test in Sandbox and run in Production:
+
+| Your alias | Forward to |
+| --- | --- |
+| `meetings@yourcompany.com` | Production Superhuman email |
+| `meetings-test@yourcompany.com` | Sandbox Superhuman email |
+
+<Tip>
+To have your Superhuman added to meetings automatically instead of inviting it each time, set up [ride-along auto-join](/configuring/integrations/ride-along-auto-join).
+</Tip>
+
 ## Engagement modes
 
 Each meeting has an engagement mode, set before the call and changeable at any
@@ -114,9 +174,8 @@ record.
 | **Standby** | Listens until activated by a wake word. Say its name to have it weigh in; it returns to listening afterward. Available on request for your workspace. |
 | **Active** | Actively participates, no wake words required. Jumps in on its own when it can add value. You can give it an opening introduction to deliver when it joins. |
 
-**Four ways to switch modes mid-call:** one click on the live meeting screen in
-the console; chat commands (`/active`, `/standby`, `/silent`); natural language in
-chat ("you can jump in now"); or wake words in Standby.
+**Three ways to switch modes mid-call:** one click on the live meeting screen in
+the console; chat commands (`/active`, `/standby`, `/silent`); or wake words in Standby.
 
 ## Brief it like you would a colleague
 
@@ -151,8 +210,15 @@ context with the voice brain. Host commands:
 | `/active` `/standby` `/silent` | Switches the engagement mode (hosts only, with a confirmation reply). |
 | `/message <note>` | Sends the Superhuman a private note it works into its next turn. |
 | `/urgent <note>` | Interrupts it immediately with your instruction. |
-| Plain language | Steer it conversationally ("wrap up this topic", "you can jump in now"). |
+| Plain language | Steer what it says conversationally ("wrap up this topic"). To change modes, use the slash commands, which work in any call language. |
 | Questions from attendees | Answered in chat when chat Q&A is on. On Zoom, hosts can also DM it privately. |
+
+**Where to type commands on each platform:**
+
+- **Zoom**: DM the Superhuman in the meeting chat for the most private option, or @mention it in the group chat, which everyone can see.
+- **Google Meet and Microsoft Teams**: use the main meeting chat, which everyone can see. You must be a host of the meeting in the console, and the message must start with the @mention of the Superhuman. A message with anything before the mention is ignored.
+
+**On a call in a language other than English**, switch modes with the slash commands (`/active`, `/standby`, `/silent`). A plain word such as "active", even after the Superhuman's @mention, may be answered as a question instead of switching modes.
 
 **Real-time instructions from the console.** The live meeting screen has an
 instruction box: **Act now** interrupts immediately; **Next turn** applies the next
@@ -178,6 +244,14 @@ top and three tabs:
 Plus role-aware visibility (members see their own meetings; admins see the
 workspace's; hosts see meetings they co-host), filters by host and date, and honest
 meeting outcomes (host-ended vs. removed vs. cancelled, with reasons for failed joins).
+
+### Add files to a meeting
+
+Give your Superhuman a file it doesn't already have, such as a one-pager or a slide a prospect asked about.
+
+- Add files to a meeting from **Upcoming** before it starts, or from **Live** during the call. Mark each file presentable, so the Superhuman can show it, or non-presentable, so it can use what's in the file without showing it. You can preview a file right after you upload it.
+- Once a file finishes processing, the Superhuman can use it from its next turn.
+- Remove a file from the meeting the same way.
 
 ## Transparency: everyone knows it's an AI
 
@@ -229,9 +303,13 @@ meeting outcomes (host-ended vs. removed vs. cancelled, with reasons for failed 
 | Wrong password | The link's embedded passcode is missing or incorrect. Re-copy the full invite link including the passcode. |
 | Not speaking when expected | Check the engagement mode: Silent never speaks; Standby waits for its wake word. Switch to Active, or type `/active` in chat. |
 | No answers in the meeting chat | Chat Q&A may be off for this meeting or deployment. Flip the switch on the live meeting screen, or enable it when briefing. |
+| A chat command does nothing on Meet or Teams | Only hosts can send commands there, and the message must start with the @mention of the Superhuman. Check that the sender is a host in the console and that nothing comes before the mention. |
+| Can't reach the lobby of a Microsoft Teams meeting | The host's Teams organization may block meeting bots. Admitting or allowlisting the bot doesn't help. The host organization's IT admin needs to contact Microsoft. |
+| Camera looks soft or blurry on Microsoft Teams | Teams decides the video resolution it requests from the Superhuman, up to 1280 × 720, and can lower it during a call. There's no setting to override it. Use larger text and logos and thicker lines in on-camera visuals so they stay readable at small sizes. |
 
 ## Limits and fine print
 
+- Call length: the Superhuman can stay on a call for up to 120 minutes.
 - Session documents: up to 25 MB per file and 100 files per meeting.
 - Meeting chat replies respect platform message limits; longer answers arrive as a short series of messages.
 - Recurring series expand on daily, weekly, monthly, and yearly rules; sub-hourly recurrence and all-day events are not supported.
@@ -242,7 +320,7 @@ meeting outcomes (host-ended vs. removed vs. cancelled, with reasons for failed 
 
 ## Built for security review
 
-- **Compliance posture**: 1mind maintains SOC 2 compliance, aligns with GDPR and CCPA, encrypts data in transit and at rest, and undergoes regular penetration testing. Details and reports are available through the [Trust Center](https://trust.1mind.com/).
+- **Compliance posture**: 1mind holds SOC 2 Type 2, SOC 1, ISO 42001 and ISO 27001, supports GDPR and CCPA requirements, encrypts data in transit and at rest, and undergoes regular penetration testing. Details and reports are available through the [Trust Center](https://trust.1mind.com/).
 - **Nothing to install**: The Superhuman joins as a standard participant. No plugins, extensions, marketplace apps, or OAuth grants are required for anyone in the meeting.
 - **Authenticated media channels**: Real-time audio and screen streams flow over channels authenticated with per-session, expiring signed tokens. Event callbacks are signature-verified before they're trusted.
 - **Data minimization**: Meeting audio and video are processed in real time to participate, not to build an archive. Individual participant video is never stored; post-call data handling is governed by your data agreement with 1mind.

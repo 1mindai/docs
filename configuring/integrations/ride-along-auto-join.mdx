@@ -1,0 +1,101 @@
+---
+title: "Ride-along auto-join"
+description: "How admins set up ride-along auto-join for the workspace and for each person, and how hosts opt in or keep the Superhuman out of a meeting."
+contentType: "how-to"
+status: "published"
+---
+
+A ride-along Superhuman joins a call when it is on the meeting invite. Auto-join puts it there for you. Once a host connects their Google Calendar or Outlook calendar, the Superhuman is added to their eligible meetings and joins when each meeting starts, in Silent mode.
+
+Auto-join produces what a manual add produces: the Superhuman's email on the invite. Disclosure, recording, and consent are configured on the Superhuman, not here.
+
+Auto-join being available to your account doesn't turn it on or connect anyone's calendar. You choose who it applies to, and each host connects their own calendar.
+
+## Who sets what
+
+- **Workspace Admin or Super Admin** turns auto-join on for each Ride-Along Superhuman and sets its meeting rules, the default for members, and individual overrides.
+- **Each host** connects their own calendar, opts in when their setting allows it, and can remove the Superhuman from a single meeting. An admin can't connect a host's calendar for them.
+
+## Admin setup
+
+1. **Set your company email domains.** In **Settings → Organization → Company info**, add every email domain your company uses (use **Add another domain** for more). External only depends on this list, so use your email domains, not just your website address.
+2. **Open Settings → Workspace → Ride-along.** Each Ride-Along Superhuman in the workspace has its own section. Select the one you want to set up.
+3. **Turn on Auto-join meetings** for that Superhuman.
+4. **Choose Meetings to join:**
+   - **External only:** joins meetings with at least one attendee outside your company domains. Internal meetings, one-on-ones, and team calls are left alone.
+   - **All meetings:** joins every meeting on a connected calendar that the other rules allow.
+   - **Only join meetings organized by team members:** turn this on to skip meetings where your team members are invited but aren't the organizer.
+5. **Set Additional rules** (optional). These apply to everyone, including people with overrides:
+   - **Don't join if any attendee is from:** domains whose presence keeps the Superhuman out of the whole meeting.
+   - **Don't join if the title includes:** words that keep the Superhuman out. Not case-sensitive, and matched anywhere in the title (for example `one-on-one`, `interview`, `performance review`).
+   - **Don't count these attendees as external:** tools and partners who shouldn't make a meeting count as external. See [Outside guests on internal meetings](#outside-guests-on-internal-meetings).
+6. **Choose the Default auto-join** for members without an override:
+
+   | Default | What it does |
+   | --- | --- |
+   | **Always on** | Auto-join is on, and members can't turn it off. |
+   | **Always off** | Auto-join is off, and members can't turn it on. |
+   | **Member chooses** | Each member turns auto-join on or off for themselves. It stays off until they turn it on. |
+
+<Frame>
+  <img src="/images/integrations/ride-along-auto-join/meeting-rules.png" alt="Ride-along settings for one Superhuman: Auto-join meetings, Meetings to join, Additional rules and Default auto-join" />
+</Frame>
+
+7. **Set Individual overrides** where someone needs something different from the default. Find the person (you can filter by role, or use **Import CSV** to set many people at once) and choose:
+
+   | Setting | What it does |
+   | --- | --- |
+   | **Default** | Follows the workspace default. |
+   | **On** | Locked on. The person can't turn it off. |
+   | **Off** | Locked off. The person can't turn it on. |
+   | **Member chooses** | The person turns it on or off themselves. It stays off until they turn it on. |
+
+   The **Calendar** column shows who has connected a calendar. If people set to On have no calendar connected, a notice above the list counts them, and **Show them** lists who they are. Setting someone to On doesn't connect their calendar, and auto-join can't add the Superhuman to their meetings until they do.
+
+<Frame>
+  <img src="/images/integrations/ride-along-auto-join/individual-overrides.png" alt="Individual overrides list with the notice for people set to On who have no calendar connected, and the Auto-join and Calendar columns" />
+</Frame>
+
+### Outside guests on internal meetings
+
+A guest from a partner's domain, or a tool that joins your calls, makes an internal meeting count as external, so External only joins it. Don't add that domain to **Company info**, because those people aren't your employees. Add them under **Don't count these attendees as external** instead.
+
+- **Don't count these attendees as external** sets attendees aside when the meeting is classified. If everyone else is internal, the meeting stays internal.
+- **Don't join if any attendee is from** keeps the Superhuman out of the whole meeting.
+
+## What a host does
+
+1. **Connect your calendar** in **Settings → Personal → Scheduling & Meeting**, under **Calendar**. Google Calendar and Outlook are supported. Connecting your calendar doesn't opt you in.
+2. **Turn auto-join on, if your setting is Member chooses.** Under **Manage auto-join for Ride-along** on the same page, each Ride-Along Superhuman has its own toggle. If your admin locked your setting on or off, the toggle can't be changed and a note under it says why.
+3. **Skip one meeting.** In **Upcoming meetings**, remove the Superhuman from that meeting. This doesn't change your personal setting.
+
+## Why a meeting was not joined
+
+From a host's side, a skipped meeting looks the same as a failure. Check these in order:
+
+1. Auto-join meetings is on for that Superhuman.
+2. The host's setting: their individual override, or the workspace default if they have none.
+3. The host's calendar is connected.
+4. The meeting rules: External only on a meeting where every attendee is internal, a meeting the host didn't organize when **Only join meetings organized by team members** is on, or a match in Additional rules.
+5. The meeting wasn't created shortly before it started. The calendar scan runs every 15 minutes, so a late meeting can be missed.
+
+If the Superhuman was scheduled but didn't enter the call, check admission on the meeting platform. See [Ride-along conferencing](/using/superhumans/ride-along/conferencing).
+
+## Known limits
+
+- **The scan runs every 15 minutes**, so a meeting created shortly before it starts may be missed.
+- **One Superhuman per meeting.** When several hosts with auto-join are in the same meeting, one Superhuman joins.
+- **Invite visibility.** If a host can't edit an invite they didn't organize, the Superhuman still joins but doesn't appear on the organizer's guest list.
+
+## Test before you invite the rest of your team
+
+Use a host with a connected calendar, and leave time for at least one 15-minute scan before each test meeting starts. Test:
+
+- One eligible external meeting. The Superhuman should join in Silent mode.
+- One internal meeting. It should be skipped.
+- A host whose individual setting is **Off**. Their meeting should be skipped.
+- Removing the Superhuman from one upcoming meeting.
+
+## Related
+
+- [Ride-along conferencing](/using/superhumans/ride-along/conferencing) · [Connect your calendar](/configuring/integrations/calendars)
