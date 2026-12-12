@@ -50,11 +50,13 @@
               "using/superhumans/engagement",
               "using/superhumans/scorecard",
               "using/superhumans/signal-studio",
-              "using/superhumans/post-conversation-actions",
+              "using/superhumans/email-campaigns",
               {
                 "group": "Ride-Along",
                 "pages": [
-                  "using/superhumans/ride-along/conferencing"
+                  "using/superhumans/ride-along/conferencing",
+                  "configuring/integrations/ride-along-auto-join",
+                  "using/superhumans/ride-along/follow-up-drafts"
                 ]
               }
             ]
