@@ -182,7 +182,8 @@
             "pages": [
               "configuring/administration/overview",
               "configuring/administration/roles-and-permissions",
-              "configuring/administration/sso"
+              "configuring/administration/sso",
+              "configuring/administration/privacy-disclosures"
             ]
           },
           {
