@@ -66,6 +66,7 @@
             "pages": [
               "using/deployments/overview",
               "using/deployments/create-and-configure",
+              "using/deployments/tracking",
               "using/deployments/personas",
               "using/deployments/face-and-voice",
               "using/deployments/release-management"
