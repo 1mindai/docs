@@ -8,7 +8,7 @@ contentType: "how-to"
 
 This guide walks you through connecting Adobe Marketo Engage to 1mind. For what the integration reads and writes, see [Marketo: Inbound Website SDR](/configuring/integrations/marketo).
 
-1mind connects to Marketo through a **LaunchPoint custom service**. The service belongs to an **API-only user**, whose **API role** controls what 1mind can access. You'll create all three in Marketo, then enter the service's **Client ID**, **Client Secret**, and your instance's **token endpoint** in the 1mind Console. Sandbox and production are connected separately, and each keeps its own credentials.
+1mind connects to Marketo through a **LaunchPoint custom service**. The service belongs to an **API-only user**, whose **API role** controls what 1mind can access. You'll create all three in Marketo, then enter the service's **Client ID**, **Client Secret**, and your instance's **REST endpoint** in the 1mind Console. Sandbox and production are connected separately, and each keeps its own credentials.
 
 ## Before you begin
 
@@ -88,12 +88,12 @@ You need three values from Marketo:
 | --- | --- |
 | **Client ID** | **Admin → LaunchPoint**. Select the 1mind service and click **View Details**. |
 | **Client Secret** | Same location as the Client ID. |
-| **Token endpoint** | **Admin → Web Services**. In the **REST API** section, copy the **Identity** URL and add `/oauth/token` to the end. |
+| **REST endpoint** | **Admin → Web Services**. In the **REST API** section, copy the **Endpoint** URL and keep only the host: drop `/rest` from the end. |
 
 For example:
 
 ```text
-https://123-ABC-456.mktorest.com/
+https://123-abc-456.mktorest.com
 ```
 
 <Warning>
@@ -132,7 +132,7 @@ Your 1mind Customer Success Manager can walk you through this step.
 
     - **Connection name:** Keep `Marketo`, or enter a name that tells this connection apart from others.
     - **Environment:** Select **Sandbox** or **Production**, matching the Marketo instance the credentials came from.
-    - **Token host:** Paste the token endpoint from Step 4.
+    - **Token host:** Paste the REST endpoint from Step 4.
     - **Client ID:** Paste the Client ID from Step 4.
     - **Client secret:** Paste the Client Secret from Step 4.
 
@@ -160,7 +160,7 @@ Your 1mind Customer Success Manager can walk you through this step.
 </Steps>
 
 <Note>
-  To connect the second environment, open the Marketo connection under **Workspace → Integrations** and click **Connect Production** (or **Connect Sandbox**) on the other tile. Use the credentials and token endpoint from that Marketo instance.
+  To connect the second environment, open the Marketo connection under **Workspace → Integrations** and click **Connect Production** (or **Connect Sandbox**) on the other tile. Use the credentials and REST endpoint from that Marketo instance.
 </Note>
 
 ## Verifying the connection
@@ -189,7 +189,7 @@ After you disconnect, new conversations no longer sync to Marketo. Existing Pers
   </Accordion>
 
   <Accordion title="The credentials aren't accepted">
-    Confirm you copied the full Client ID and Client Secret from **View Details**, and that the token endpoint ends in `/identity/oauth/token`. Also confirm the environment you selected matches the Marketo instance the credentials came from.
+    Confirm you copied the full Client ID and Client Secret from **View Details**, and that **Token host** is the bare REST endpoint, such as `https://123-abc-456.mktorest.com`, with nothing after `.com`. Also confirm the environment you selected matches the Marketo instance the credentials came from.
   </Accordion>
 
   <Accordion title="The connection succeeds but 1mind can't read or write data">
@@ -197,7 +197,7 @@ After you disconnect, new conversations no longer sync to Marketo. Existing Pers
   </Accordion>
 
   <Accordion title="The wrong Marketo instance was connected">
-    Disconnect the environment in the 1mind Console, then reconnect with the credentials and token endpoint from the correct Marketo instance.
+    Disconnect the environment in the 1mind Console, then reconnect with the credentials and REST endpoint from the correct Marketo instance.
   </Accordion>
 
   <Accordion title="The connection was working and has stopped">
