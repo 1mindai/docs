@@ -44,7 +44,7 @@ Before you start, have this ready:
 
     In **Folder Path**, enter the Box folder you want to sync. Open the folder in Box and use its folder ID from the URL (the number after `/folder/`). All files under this path will be synced.
 
-    <Tip>The connector pulls in the folder you select **and any subfolders inside it**. Because you can configure only one folder, put everything you want in the Hub inside a single parent folder, organized into subfolders as needed.</Tip>
+    <Tip>The connector pulls in the folder you select **and any subfolders inside it**. Each connection syncs one folder, so put everything you want in the Hub inside a single parent folder, organized into subfolders as needed.</Tip>
 
     <Frame>
       <img src="/images/knowledge/box/03-folder-path.png" alt="Folder path" />
@@ -97,6 +97,18 @@ Before you start, have this ready:
 
   </Step>
 </Steps>
+## Remove synced content
+
+You can remove Box content from 1mind yourself in the Knowledge Hub. You do not need to open a support request, and removing content in 1mind never changes your files in Box. The integration has read access only.
+
+Choose the option that matches what you want:
+
+- **Remove specific documents, keep your source files.** Delete the documents in the Knowledge Hub. Your source files are untouched. A document you delete in the Hub stays deleted even if the source file is edited later, and a later sync of the same connection does not bring it back.
+- **Stop syncing new changes, keep what is already in.** Disconnect the source. Disconnecting stops future syncs and leaves the documents already ingested in place.
+- **Remove a document everywhere by removing the original.** Deleting the file at the source removes it from 1mind on the next sync. This is the only option that also loses your original, so use it last.
+
+To remove this source from one Superhuman without deleting it from the workspace, disable it for that Superhuman instead. A document you disable stays disabled when its source changes. See [Superhuman Knowledge](/configuring/knowledge/superhuman-knowledge) and the destructive actions in the [Knowledge overview](/configuring/knowledge/overview).
+
 ## Troubleshooting
 
 | What you're seeing | What to check |
@@ -107,6 +119,7 @@ Before you start, have this ready:
 | Some files from the folder are missing | Confirm they sit under the folder you configured (or one of its subfolders). Anything outside that parent folder won't be synced. |
 | Content isn't showing as presentable in conversation | Make sure **Presentable documents** was turned on before connecting. If it was added later, let a fresh sync run so new and updated files are processed. |
 | A large file never synced | Very large files can be slow to sync or may not import from cloud drives. Re-save as a PDF or split into smaller files, and flag persistent issues to your 1mind contact. |
+| A synced video shows as presentable, though Presentable documents is off | The video is in a folder named "Demo" (or one of your demo folders), and the connection syncs those videos as demo videos. Move the video out of that folder, then let the next sync run. Turning off **Sync videos in demo folders as demo videos** changes only videos whose file changes afterward. |
 
 ## FAQ
 
@@ -116,7 +129,7 @@ Files under the Box folder you specify, including everything in its subfolders.
 
 **How do I choose what gets synced?**
 
-You provide one folder, and the Hub syncs everything under it. Because you can configure only one folder, structure the content you want ingested inside a single parent folder.
+You provide one folder, and the Hub syncs everything under it. Each connection syncs one folder, so structure the content you want ingested inside a single parent folder.
 
 **Is content presentable?**
 
@@ -129,6 +142,14 @@ The first sync can take up to an hour or more depending on how much content is u
 **Where do the credentials come from, and are they safe?**
 
 There are no credentials to copy for Box. You authorize through Box's own secure sign-in window with your own account. 1mind never sees or stores your Box password.
+
+## Presentable files and demo videos
+
+The folders a file sits in can decide how it comes in from Box. With **Presentable documents** set to **Only files in these folders**, files in your presentable folders are presentable. Videos in your demo folders can come in as demo videos. A folder counts only when its whole name matches: a folder named "Demo" counts, while "Demo Guides" doesn't.
+
+Videos in a demo folder become demo videos only when **Sync videos in demo folders as demo videos** is on for this connection. It starts off on a new connection, and shows as on for connections saved before it existed. Demo videos are always presentable, and the Knowledge Hub has no Presentable switch for them.
+
+To stop a synced video from being presentable, move it out of the demo folder in Box, then let the next sync run. Turning the switch off changes an existing demo video only the next time the file changes in Box. For the full rules, see [Presentable files and demo videos](/configuring/knowledge/integrations/overview#presentable-files-and-demo-videos).
 
 ## Need help?
 

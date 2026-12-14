@@ -1,15 +1,15 @@
 ---
 title: "Personas"
-description: "Create, configure, assign, test, and safely maintain the reusable customer-facing identities that deployments use, appearance, voice, languages, and behavior."
+description: "Create, configure, assign, test, and safely maintain the reusable identities visitors see in your deployments, appearance, voice, languages, and behavior."
 contentType: "how-to"
 status: "published"
 ---
 
-A **Persona** is a reusable, workspace-level identity package. It controls the customer-facing elements of a deployed Superhuman: name, visual appearance, gender/pronouns, supported languages, primary and fallback voice per language, wake words, and interruption behavior.
+A **Persona** is a reusable, workspace-level identity package. It controls everything visitors see and hear from a deployed Superhuman: name, visual appearance, gender/pronouns, supported languages, primary and fallback voice per language, wake words, and interruption behavior.
 
 A Persona is not the Superhuman's Brain. The Superhuman supplies instructions, knowledge, skills, and tools; a **deployment** chooses which Persona the experience uses.
 
-<Note>The customer-facing name comes from the Persona. The name on Manage Superhumans is an internal console label, managed separately.</Note>
+<Note>The name visitors see comes from the Persona. The name on Manage Superhumans is an internal console label, managed separately.</Note>
 
 The core relationship: create and maintain Personas under **Workspace → Personas** → assign one on a Superhuman's Sandbox deployment (**Basics → About**) → save and test → promote the tested deployment.
 
@@ -22,7 +22,7 @@ The core relationship: create and maintain Personas under **Workspace → Person
 
 ### Identity details
 
-- **Persona Name** (required, up to 16 characters), the customer-facing name.
+- **Persona Name** (required, up to 16 characters), the name visitors see.
 - **Gender and pronouns**: Female/she, Male/he, or Neutral/they. Photoreal sets these automatically; Waveform and Custom Upload let you choose.
 - **What is this persona for?**: optional workspace-facing metadata (up to 200 characters) to distinguish similar Personas.
 - **Languages**: every language this Persona is approved to use. English is present by default.
@@ -66,7 +66,7 @@ The delete icon appears only when the Persona is used by no deployment. To remov
 
 ## Sandbox QA checklist
 
-Before Production, verify the customer-facing name; appearance on desktop and mobile; gender/pronouns; every required language and its primary and secondary voices; natural voice speed; wake-word reliability (if enabled); interruption behavior; the correct Persona selected in the deployment; and the correct Production experience after promotion.
+Before Production, verify the name visitors see; appearance on desktop and mobile; gender/pronouns; every required language and its primary and secondary voices; natural voice speed; wake-word reliability (if enabled); interruption behavior; the correct Persona selected in the deployment; and the correct Production experience after promotion.
 
 ## Troubleshooting
 
