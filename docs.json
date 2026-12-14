@@ -169,7 +169,13 @@
               "configuring/integrations/calendars",
               "configuring/integrations/microsoft-admin-approval",
               "configuring/integrations/round-robin-teams",
-              "configuring/integrations/marketo",
+              {
+                "group": "Marketo",
+                "pages": [
+                  "configuring/integrations/marketo",
+                  "configuring/integrations/marketo-connect"
+                ]
+              },
               "configuring/integrations/pardot",
               "configuring/integrations/eloqua",
               "configuring/integrations/chili-piper",
