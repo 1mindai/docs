@@ -22,7 +22,20 @@ Allow this one domain:
 
 This covers console sign-up and sign-in, the console itself, and your Superhumans.
 
-{/* TODO: blocked on Zohaib Arshad: does voice also need the Daily domains (daily.co, dailywebrtc.com, dailywebrtc.net) allowed, and does it need any WebRTC traffic (UDP or a TURN relay) beyond the domain list? Add a "Voice" item here once confirmed on a live call. */}
+### For voice
+
+Talking to a Superhuman by voice uses WebRTC through Daily, 1mind's real-time audio provider. Also allow:
+
+```text
+*.daily.co
+*.dailywebrtc.com
+*.dailywebrtc.net
+prod-ks.pluot.blue
+```
+
+Voice also needs Daily's STUN and TURN endpoints. Direct UDP gives the best audio. If UDP is blocked, audio falls back to TURN over TLS on TCP port 443. [Daily's networking guide](https://docs.daily.co/docs/guides/privacy-and-security/corporate-firewalls-nats-allowed-ip-list) lists the ports and IP ranges.
+
+{/* TODO (DOCS-54): Zohaib Arshad asked anamay.saxena (2026-12-14) to confirm production configuration and validate the full host list on a live production call. */}
 
 ### If you can't use a wildcard
 
@@ -47,7 +60,7 @@ Some security tools open allowed sites in a read-only or isolation mode. The pag
 
 If your users see a read-only notice or can't type on a 1mind page, ask your IT team to exempt `*.1mind.com` from browser isolation and read-only mode, not only add it to the allow list.
 
-{/* TODO: blocked on Zohaib Arshad: confirm whether SSL inspection or a secure web gateway breaks voice, and whether `*.1mind.com` (and the voice domains) should be exempt from SSL inspection. */}
+SSL inspection and secure web gateways can also break voice. Exempt `*.1mind.com` and the voice domains above from SSL inspection, as [Daily's networking guide](https://docs.daily.co/docs/guides/privacy-and-security/corporate-firewalls-nats-allowed-ip-list) describes.
 
 ## Allow the microphone on your website
 
