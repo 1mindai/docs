@@ -104,6 +104,22 @@ In your Salesforce org:
 
 Your 1mind contact can confirm on their end that API calls into your org are succeeding.
 
+## Revoke 1mind's access
+
+<Info>
+  **In review (DOCS-37).** This section is new and pending security review. Remove this banner before publishing.
+</Info>
+
+You can cut off 1mind's access from inside Salesforce, without contacting 1mind. Any one of these works on its own:
+
+- **Revoke the tokens.** In **Setup → Connected Apps OAuth Usage**, find the 1mind app and revoke its tokens.
+- **Block or uninstall the app.** Block the 1mind External Client App, or uninstall the **1mind Integration Client** package (see [Uninstalling](#uninstalling)).
+- **Freeze or deactivate the integration user** the connection runs as.
+
+It takes effect at once: 1mind's next API call fails. To audit activity, use **Setup → Login History** and **Connected Apps OAuth Usage**.
+
+Account Engagement (Pardot) uses the same app and integration user, so these steps cut off both.
+
 ## Uninstalling
 
 To remove the integration:
