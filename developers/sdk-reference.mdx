@@ -14,7 +14,7 @@ Access SDK methods via `window.onemind.v1.[methodName]` or directly
 
 ### `sendSessionContextEvent`
 
-Sends context events to the discourse widget.
+Sends context events to the widget.
 
 ```javascript
 await onemind.v1.sendSessionContextEvent({
@@ -70,14 +70,13 @@ clearInterval(intervalId);
 
 ### `setWidgetZIndex`
 
-Sets the z-index of the discourse widget.
+Sets the stacking order (z-index) of the widget before a conversation starts.
 
 ```javascript
-onemind.v1.setWidgetZIndex({ zIndex: 9999 })
+onemind.v1.setWidgetZIndex(9999)
 ```
 
-**Parameters**: `zIndex` must be a valid integer; the value is applied directly
-to the widget container.
+**Parameters**: a single integer, passed on its own and not inside an object. The value is applied directly to the widget container.
 
 **Response**: on success: `void`. On error: `Error: onemind: widget is not loaded yet`
 
@@ -85,18 +84,24 @@ to the widget container.
 
 ```javascript
 function openModal() {
-  onemind.v1.setWidgetZIndex({ zIndex: 99999 })
+  onemind.v1.setWidgetZIndex(99999)
   // ...open modal...
 }
 function closeModal() {
-  onemind.v1.setWidgetZIndex({ zIndex: 9999 })
+  onemind.v1.setWidgetZIndex(9999)
   // ...close modal...
 }
 ```
 
+**During a conversation**: once a conversation starts, the conversation (minimized included) is shown in the browser's top layer. Page z-index values and `setWidgetZIndex` don't apply to it until the conversation ends.
+
+To keep one of your own elements, such as a cookie banner, menu or modal, above an active conversation, open it as a browser popover (the `popover` attribute) or as a modal dialog (a `<dialog>` opened with `showModal()`). Top-layer elements stack in the order they open, so an element you open after the conversation starts appears above it.
+
+An element you open before the conversation starts ends up beneath it, so open it after the conversation starts.
+
 ### `startConversation`
 
-Programmatically starts a conversation with the discourse widget.
+Programmatically starts a conversation with the widget.
 
 ```javascript
 onemind.v1.startConversation()

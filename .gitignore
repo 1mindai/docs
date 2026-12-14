@@ -10,3 +10,7 @@ Thumbs.db
 node_modules/
 .mintlify/
 _import/
+
+# Stray local artifacts (not part of the docs site)
+/*.docx
+/*.pdf

@@ -50,11 +50,14 @@
               "using/superhumans/engagement",
               "using/superhumans/scorecard",
               "using/superhumans/signal-studio",
-              "using/superhumans/post-conversation-actions",
+              "using/superhumans/email-campaigns",
               {
                 "group": "Ride-Along",
                 "pages": [
-                  "using/superhumans/ride-along/conferencing"
+                  "using/superhumans/ride-along/conferencing",
+                  "using/superhumans/ride-along/remote",
+                  "configuring/integrations/ride-along-auto-join",
+                  "using/superhumans/ride-along/follow-up-drafts"
                 ]
               }
             ]
@@ -64,6 +67,7 @@
             "pages": [
               "using/deployments/overview",
               "using/deployments/create-and-configure",
+              "using/deployments/tracking",
               "using/deployments/personas",
               "using/deployments/face-and-voice",
               "using/deployments/release-management"
@@ -73,7 +77,8 @@
             "group": "Sub-Agents",
             "pages": [
               "using/sub-agents/overview",
-              "using/sub-agents/calendar-routing"
+              "using/sub-agents/calendar-routing",
+              "using/sub-agents/scheduling-links"
             ]
           },
           {
@@ -160,7 +165,10 @@
                   "configuring/integrations/hubspot-connection"
                 ]
               },
+              "configuring/integrations/calendar-routing-setup",
               "configuring/integrations/calendars",
+              "configuring/integrations/microsoft-admin-approval",
+              "configuring/integrations/round-robin-teams",
               {
                 "group": "Marketo",
                 "pages": [
@@ -181,7 +189,10 @@
             "group": "Administration",
             "pages": [
               "configuring/administration/overview",
-              "configuring/administration/sso"
+              "configuring/administration/roles-and-permissions",
+              "configuring/administration/sso",
+              "configuring/administration/privacy-disclosures",
+              "configuring/administration/pronunciations"
             ]
           },
           {

@@ -5,7 +5,7 @@ contentType: "how-to"
 status: "published"
 ---
 
-The Notion integration brings your Notion **pages and database entries**: including the images inside them, directly into the 1mind Knowledge Hub. Once connected, the pages you select sync into the Hub on a schedule, and any images in a page are processed so they can be shown in conversation. When a page changes in Notion, the Hub picks it up on the next sync, so you no longer have to export or re-upload knowledge content by hand.
+The Notion integration brings your Notion **pages and database entries** directly into the 1mind Knowledge Hub. Once connected, the pages you select sync into the Hub on a schedule. If you turn on **Presentable documents**, images in each page are processed so the page can be shown in conversation. When a page changes in Notion, the Hub picks it up on the next sync, so you no longer have to export or re-upload knowledge content by hand.
 
 This guide walks through connecting Notion step by step. The whole setup takes a few minutes; after that, the sync runs on its own.
 
@@ -36,7 +36,7 @@ Before you start, have this ready:
 
     If you want images in your pages to be processed and shown in conversation, turn on the **Presentable documents** toggle, this generates page images for in-conversation display. Then click **Connect Notion**.
 
-    <Tip>Turn on **Presentable documents** *before* you connect. It applies to new and updated documents and overrides per-document Presentable settings when a page syncs an update.</Tip>
+    <Warning>**Presentable documents** does more than process images. It marks every synced page **presentable**, which lets the Superhuman **show the full page** in conversation. If most of your pages are not meant to be shown, leave this **off**. When on, it applies to new and updated documents and overrides per-document Presentable settings on each sync; undoing it in bulk requires help from 1mind. 1mind can't process a page's images without making the whole page presentable.</Warning>
 
     <Frame>
       <img src="/images/knowledge/notion/02-presentable-toggle-and-connect.png" alt="Presentable toggle and connect" />
@@ -98,6 +98,18 @@ Before you start, have this ready:
 
   </Step>
 </Steps>
+## Remove synced content
+
+You can remove Notion content from 1mind yourself in the Knowledge Hub. You do not need to open a support request, and removing content in 1mind never changes anything in Notion. The integration has read access only.
+
+Choose the option that matches what you want:
+
+- **Remove specific documents, keep the originals.** Delete the documents in the Knowledge Hub. Nothing changes in Notion. A document you delete in the Hub stays deleted even if the page is edited later, and a later sync of the same connection does not bring it back.
+- **Stop syncing new changes, keep what is already in.** Disconnect the source. Disconnecting stops future syncs and leaves the documents already ingested in place.
+- **Remove a document everywhere by removing the original.** Deleting the page in Notion removes it from 1mind on the next sync. This is the only option that also loses your original, so use it last.
+
+To remove this source from one Superhuman without deleting it from the workspace, disable it for that Superhuman instead. A document you disable stays disabled when its source changes. See [Superhuman Knowledge](/configuring/knowledge/superhuman-knowledge) and the destructive actions in the [Knowledge overview](/configuring/knowledge/overview).
+
 ## Troubleshooting
 
 | What you're seeing | What to check |
