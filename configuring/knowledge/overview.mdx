@@ -8,6 +8,8 @@ public: true
 
 **Knowledge Hub** is the workspace-level library for the content your Superhumans can use. Use it to add and organize sources, inspect versions, and control which Superhumans can access each document.
 
+<Note>Asset links (such as a document download) are signed and expire about an hour after they are generated. A link you copied earlier returns Access Denied once it expires; refresh the page or reopen the asset to get a working one. See [Troubleshooting](/configuring/troubleshooting).</Note>
+
 The related **Superhuman Knowledge** page is scoped to one Superhuman. Knowledge Hub owns the shared source; Superhuman Knowledge is where you review and change a Superhuman's access to it. One Knowledge Hub document can be reused instead of uploaded separately for every Superhuman.
 
 <Note>
@@ -35,6 +37,21 @@ Supported formats and limits:
 | Video | MP4, MOV, MKV, AVI, WEBM, M4V | 500 MB, up to 30 minutes |
 
 Do not rename a file extension to bypass a limit.
+
+### Upload a video as a demo
+
+A video works as a demo only if **Demo video** is ticked when you upload it. A video uploaded without it is stored as an ordinary presentable video, and your Superhumans don't use it as a demo.
+
+A demo video joins your Superhuman's list of demos, with a summary and trigger phrases. Once your Superhuman's changes are published, it can start the video as a demo in a conversation. An ordinary presentable video can only be shown. A demo video also has a **Loop video** option.
+
+1. In Knowledge Hub, select **Add knowledge → File upload** and choose the video file.
+2. Mark the video **Presentable**. The **Demo video** option appears only on a video file marked Presentable.
+3. Tick **Demo video**. It starts unticked.
+4. Finish the upload.
+
+#### Fix a video that was uploaded without Demo video
+
+An existing upload can't be changed into a demo. Upload the video again with **Demo video** ticked. Once the new upload has finished processing, delete the original. Disabling it only removes it from one Superhuman. See [Destructive actions](#destructive-actions).
 
 ### Add from URL
 
