@@ -24,22 +24,24 @@ Both are entirely opt-in and customer-controlled. With neither enabled, the Supe
 
 ## Consent model
 
-<Info>
-  **In review (DOCS-20).** This section is updated and pending review. Remove this banner before publishing.
-</Info>
+Set this per deployment in **Experience Builder → Consent settings**. Tracking cookies are on only while remember-user or ZoomInfo enrichment is enabled. Turn both off and the launcher writes no tracking cookies at all.
 
-The launcher reads the visitor's consent from your consent manager (CMP). It recognizes consent signals from OneTrust, Cookiebot and Google consent mode. Your data-privacy team controls how 1mind's cookies are classified (Functional/Required vs. Non-essential) within your CMP.
+Turn on **Require consent** to have the launcher wait for a consent signal before it writes tracking cookies. The widget itself always loads and works, with or without consent. A visitor who doesn't consent can still talk to the Superhuman. The conversation just isn't kept between visits.
 
-If a visitor declines cookies, there are two graceful paths:
+The launcher detects consent in two ways, and either one is enough:
 
-- The Superhuman runs in **limited-memory mode** (no cross-session persistence), or
-- The widget **waits for the CMP consent signal** before initializing.
+- **A consent manager (CMP) event.** OneTrust, Cookiebot, CookieYes and Google Tag Manager are picked up automatically. Any other consent manager can dispatch the `onemind-consent-granted` event.
+- **A consent cookie.** Only if you name one in **Cookie name**. **Max poll seconds** sets how long the launcher watches for it. A later consent event still counts.
+
+If neither arrives, no tracking cookies are written. If a visitor later withdraws consent, the tracking cookie is cleared and the session stops being kept between visits. The conversation in progress isn't interrupted.
+
+**Marketing categories** lists which consent categories count as marketing. It applies to custom OneTrust group names and the `onemind-consent-updated` event. OneTrust's standard C0002 and C0004 groups always count. Cookiebot, CookieYes and Google Tag Manager report consent in their own format.
+
+Your data-privacy team decides how 1mind's cookies are classified (Functional/Required vs. Non-essential) in your consent manager.
 
 ### Recommended setup with a consent manager
 
-Load the launcher as a normal deferred script, not as a tag your consent manager controls, and turn on **Require consent**. The launcher then loads for every visitor and waits for the consent signal itself before it sets any cookie, such as `om_user_token` for remember-user. If you use a consent manager, turn on Require consent.
-
-{/* TODO: blocked on Alex Quin. Where is Require consent set (deployment Launch Settings, or another screen), and what is the exact label? */}
+Load the launcher as a normal deferred script, not as a tag your consent manager controls, and turn on **Require consent**. The widget then loads for every visitor, and the launcher waits for the consent signal itself before it sets any tracking cookie, such as `om_user_token` for remember-user.
 
 ### If your consent manager blocks the launcher script
 
