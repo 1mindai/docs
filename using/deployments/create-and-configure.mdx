@@ -195,7 +195,9 @@ Adding an item doesn't save the deployment. Select **Save**, check the preview, 
 ## 5. UTM tracking
 
 - **Campaign** and **placement** tracking parameters if you use UTMs; preview the reporting filters to confirm.
-- **Outbound link tracking**: a per-deployment toggle that appends a unique deployment identifier to every outbound link the Superhuman shares (solves multi-team attribution when several deployments share one Superhuman).
+- **Outbound link tracking**: tags the links you choose (all outbound links, or a list) with a parameter and value you set, so your analytics can tell which deployment sent a visitor.
+
+See [Deployment tracking](/using/deployments/tracking) for what each setting captures and how outbound tagging works.
 
 ## 6. Launch Settings
 
@@ -222,6 +224,13 @@ Sandbox to live.
   separate release. Production tabs are read-only; to iterate, edit in Sandbox,
   test, and promote again.
 </Warning>
+
+## 9. Review changes and history
+
+The deployment's **History** tab shows what's different between Sandbox and Production, and who changed what.
+
+- **Review changes** compares the current Sandbox with the current Production, section by section (Basics, Experience Builder, Context and Campaign Tracking), with when each was last published or updated. Turn on **Only view changes** to hide sections that match. When you're ready, select **Promote to Production** from here.
+- **Past changes** lists every saved change with the date and time, who made it, the environment, the sections changed and how many settings changed. Open an entry to see each setting's value before and after. Changes made by 1mind show as **System** or **1mind Support**.
 
 ## Related
 

@@ -1,0 +1,283 @@
+---
+title: "Email campaigns"
+description: "Everything you need to set up, test and launch 1mind email campaigns: inbound follow-up for website leads and outbound outreach to a lead list, sent from inboxes you own."
+contentType: "how-to"
+status: "published"
+---
+
+This guide lists everything needed before you can test and launch 1mind email campaigns. Some steps are handled by your 1mind Services team, some by your workspace admin, and some by each person whose inbox will send emails.
+
+## Campaign types
+
+1mind Email uses your Superhuman's knowledge to write personalized emails, follow up with leads who go quiet, and answer their replies until they book a meeting. Every email sends from an inbox you own. There are two types of campaigns:
+
+| Campaign type | Who gets emailed | Status |
+| --- | --- | --- |
+| **Inbound meeting abandoned** | Leads who talk to your website Superhuman (or fill out its form), share an email address and leave without booking a meeting. Only leads qualified under your [Signal Studio](/using/superhumans/signal-studio) definition are enrolled. | Generally available |
+| **Outbound to a target list** | Leads on a CSV or Excel list you upload, such as event attendees, stalled opportunities or target accounts, along with any context you have about them. | Beta |
+
+Both campaign types share the same setup: connected inboxes, routing, exclusion rules, Send checks, booking links, draft mode or auto-send, and the simulator. Steps that apply to only one type are marked.
+
+## At a glance
+
+| Step | Owner | Required? |
+| --- | --- | --- |
+| 1. Confirm the Workspace Admin role, and enable outbound | Workspace admin, with your 1mind CSM | Required |
+| 2. Invite sending reps to the workspace | Workspace admin | Required if sending from rep inboxes |
+| 3. Choose how emails are sent: One user or Routing workflow | Workspace admin | Required |
+| 4. Connect each sending inbox in 1mind | Each sender (plus a Microsoft 365 admin, if your tenant requires approval) | Required |
+| 5. Connect calendar and meeting providers in 1mind | Each sender | Required if using 1mind booking links |
+| 6. Set working hours and time zone | Each sender | Required |
+| 7. Set up booking links (1mind or third-party) | Your 1mind Services team, then workspace admin | Required |
+| 8. Define routing: who each email is sent from, with fallback teams | Workspace admin, shared with your 1mind Services team | Required for Routing workflow |
+| 9. Define exclusion rules | Workspace admin, shared with your 1mind Services team | Recommended (Routing workflow) |
+| 10. Set up Send checks | Workspace admin | Optional, recommended |
+| 11. Build the routing workflow and run Test routing | Your 1mind Services team, with the workspace admin | Required for Routing workflow |
+| 12. Choose draft mode or auto-send | Workspace admin | Required |
+| 13. Prepare and upload your lead list (outbound only) | Workspace admin | Required for outbound |
+| 14. Simulate, then publish | Workspace admin | Required |
+
+## 1. Confirm access
+
+- Email campaigns are available to anyone with the **Workspace Admin** role, who can see the **Email** tab in the 1mind console. Confirm that whoever manages campaigns has this role.
+- Outbound campaigns are in beta. Ask your 1mind CSM to enable them for your account.
+
+## 2. Workspace admin: invite sending reps
+
+The workspace admin invites every rep who will send emails (for example AEs or SDRs) to the 1mind workspace with the `Viewer` role. Each rep then completes steps 4 to 6 below.
+
+If you'll send every email from **One user** instead (see step 3), such as a dedicated Superhuman inbox, invite only the person who will connect and monitor that inbox.
+
+## 3. Choose how emails are sent: One user or Routing workflow
+
+Every email sends from an inbox you own, on your own domain. 1mind never creates sending domains or inboxes. In the campaign's **Sending** step, choose:
+
+| Option | How it works | Good to know |
+| --- | --- | --- |
+| **Routing workflow** (recommended) | A routing workflow, built with your 1mind Services team (steps 8 and 11), picks the right person for each lead, usually their account executive or SDR. Emails send from that person's own Gmail or Microsoft 365 inbox. | Replies land with the rep who'll take the meeting, and the booking link goes to the right person. Each connected inbox adds daily sending capacity. |
+| **One user** | Every email sends from one person's inbox, such as a dedicated Superhuman inbox you create and connect. No routing workflow is needed. | The whole campaign is limited to that one inbox's daily sending limit, instead of the combined capacity of a group of reps. For higher-volume outbound campaigns this can be limiting, because emails take longer to reach everyone on the list. Someone on your team should monitor the inbox. |
+
+## 4. Each sender: connect email
+
+1. In the 1mind console, open **Profile** at the bottom of the left sidebar, then the **Email** tab.
+2. Click **Connect Gmail** or **Connect Outlook**.
+
+<Warning>
+**Outlook customers:** depending on your Microsoft 365 settings, the first connection in your organization may need approval from a Microsoft 365 admin. Once it's approved, other reps can connect their inboxes without another approval. Check with your Microsoft admin before reps start.
+</Warning>
+
+Connecting an inbox asks for these permissions, all of which are required: Gmail `gmail.modify` and `gmail.send`; Microsoft 365 `User.Read`, `Mail.ReadWrite` and `Mail.Send`.
+
+## 5. Each sender: connect calendar and meeting provider
+
+*Required if you'll use 1mind booking links (step 7).*
+
+In your profile, open the **Scheduling & Meeting** tab and connect:
+
+- **Calendar:** Microsoft Outlook or Google Calendar.
+- **Meetings:** Microsoft Teams or Google Meet (may connect automatically from the calendar connection), or **Zoom**.
+
+See [Calendar integration](/configuring/integrations/calendars) for the full steps.
+
+## 6. Each sender: set working hours and time zone
+
+Working hours decide **when** 1mind sends emails on a sender's behalf. 1mind sends first emails and follow-ups only during that sender's working hours, in their local time zone, which protects your domain reputation and deliverability. Each sender can customize their working hours in their profile. Replies to a lead can go out at any time.
+
+- **Inbound follow-up:** the first email goes out after the send delay you choose (immediately, or after 5, 15 or 60 minutes). If a lead comes in outside the sender's working hours, for example on a weekend, 1mind queues the email and sends it at the beginning of the sender's next working day.
+- **Outbound:** once you publish, first emails go out the same business day if the sender is still within their working hours. Otherwise, they go out at the next available working hour, which could be the next business day.
+- **Daily sending limit:** each connected inbox has a daily limit. Your admin sets the maximum per inbox, up to 150 emails a day, and each sender can lower their own limit under **Profile → Email**. When a sender reaches it, the remaining emails are queued for the beginning of that sender's next working day, and so on until everyone is reached. Weekends and public holidays are skipped for first emails and follow-ups, and new inboxes warm up gradually.
+- Confirm each sender's **time zone** is set correctly, or emails will go out at the wrong local time.
+
+For outbound campaigns, the campaign shows an estimated completion date before you publish. To reach a large list faster, add more sending reps.
+
+## 7. Booking links and calls to action
+
+Each email thread includes a link the lead can use to book a meeting. You choose the booking link in the campaign setup flow:
+
+- **1mind Scheduling.** Each email includes a booking link for the sending rep, so the lead can book a meeting straight from the email. Meetings booked this way appear on the thread in the unified inbox. To set this up:
+  1. Your **1mind Services** team enables Calendar and Scheduling for your workspace admin. Skip this if it's already set up.
+  2. The **workspace admin** opens the **Calendar and Scheduling** tab in 1mind and creates a meeting event type, such as "30-minute discovery."
+- **External.** Use one booking link for the whole campaign, such as [Chili Piper](/configuring/integrations/chili-piper), [LeanData BookIt](/configuring/integrations/leandata-bookit), Calendly or another scheduling tool, or each rep's personal booking link. Your own routing decides who the lead books with. External bookings don't appear in 1mind automatically: use **Mark booked** on the thread to log one, or set up a Send check (step 10) to stop follow-ups once a lead books.
+
+You can also add a **Talk to Superhuman** call to action: a link back to your website so the lead can continue the conversation with your Superhuman.
+
+## 8. Define routing: who each email is sent from
+
+*Required for Routing workflow.*
+
+Your routing workflow decides who each email is sent from. Your 1mind Services team builds it with you, based on any owner field in your CRM, for example:
+
+- The account owner or AE
+- The SDR assigned to the lead
+- Any other owner or custom field you use
+
+If the owner isn't available or hasn't connected their inbox, 1mind can **fall back** and round-robin the email to a rep on a team defined in 1mind. Depending on campaign settings, that rep is the one the email is sent or drafted from.
+
+To set this up, the **workspace admin creates one or more teams** that match your business logic, for example Enterprise, Mid-Market and Commercial.
+
+The routing workflow uses these teams to pick a fallback sender when an owner doesn't exist in the CRM. If no sender is available for a lead, 1mind holds the lead and tries again. If no sender can be assigned within 7 days, the lead leaves the campaign.
+
+## 9. Define exclusion rules
+
+*Recommended. Requires a Routing workflow.*
+
+Exclusion rules decide which leads should **not** be enrolled in a 1mind campaign at all. Your 1mind Services team builds them into your routing workflow, which checks each lead before it's emailed. A lead the workflow excludes isn't enrolled.
+
+For example, 1mind can look the lead up in Salesforce, HubSpot or Marketo and exclude them if:
+
+- They're already in an email campaign or sequence run from another tool
+- They're an existing customer
+- They have an open opportunity
+- They've unsubscribed from your marketing emails
+- Any other field or status you choose
+
+This lets 1mind fit into your existing tech stack without a lead being emailed by two systems.
+
+<Note>
+**Action required: define your exclusion rules.** Before your 1mind Services team builds your routing workflow, decide which leads should **not** be enrolled and share these rules with them. Make each rule specific, for example: "Exclude any lead whose Salesforce record is a member of an active campaign."
+
+Questions to think about:
+
+- Which lead sources, segments or statuses should be excluded?
+- Which CRM fields or values mark a lead as off-limits?
+</Note>
+
+## 10. Define Send checks (suppression)
+
+*Optional, recommended.*
+
+Send checks are rules a lead must keep meeting for 1mind to keep emailing them. You set them up yourself in the campaign's **Send checks** step, by choosing a Send check workflow or using **Create from a prompt**. 1mind runs them before every email it sends on its own: the first email and each follow-up. If a lead fails a Send check, 1mind stops emailing them.
+
+Use Send checks for things that can change after a lead is enrolled, for example:
+
+- The lead has unsubscribed in your CRM or marketing tool
+- The lead already has a meeting booked that 1mind didn't know about, for example through Chili Piper or a rep's own calendar
+- The lead's status or owner changed in your CRM
+
+Send checks never block replies. If a lead responds, for example with a question, 1mind still follows your campaign settings: it replies on the rep's behalf in auto-send, or drafts the response for the rep in draft mode.
+
+<Tip>
+**Exclusion rules or Send checks?** Exclusion rules decide who enters a campaign. Send checks decide whether 1mind should keep emailing someone who's already in it. Share your exclusion rules with your 1mind Services team, who builds them into your routing workflow. You can set up Send checks yourself, and your 1mind Services team can help.
+</Tip>
+
+## 11. Routing workflow and Test routing
+
+*Only for Routing workflow. Campaigns that send from One user don't need a workflow.*
+
+You can **start simulating emails right away** in campaign setup. However, **a campaign that uses Routing workflow can't go live until the workflow is in place.** Your 1mind Services team builds this workflow with you, using your routing (step 8) and exclusion rules (step 9).
+
+- One routing workflow can be reused across campaigns.
+- Before go-live, run **Test routing** in the campaign's Sending step: enter a lead's email address or pick from the suggested leads, and confirm each resolves to the expected sender.
+
+## 12. Choose draft mode or auto-send
+
+Every campaign runs in one of two modes, chosen in campaign settings:
+
+| | Draft mode | Auto-send |
+| --- | --- | --- |
+| What 1mind does | Drafts every outreach, follow-up and response on the sender's behalf. | Sends every outreach, follow-up and response automatically from the sender's inbox. |
+| What the sender does | Reviews, edits and sends each draft from their own mailbox (drafts are also visible in the 1mind console). | Nothing for most emails. When 1mind isn't confident about how to respond to a lead's reply, it flags it for review before it goes out. Flagged replies appear under **Email → Inbox → Needs review**, which Workspace Admins can open. There's no notification, so check it regularly. |
+| Best for | Teams building trust in AI-written email, or reps who want final say. | Teams ready for hands-off, around-the-clock follow-up. |
+
+Each rep can also choose draft only for themselves in their own preferences. If they do, 1mind drafts that rep's emails even when the campaign is set to auto-send; the rep's preference wins.
+
+We recommend starting in draft mode and moving to auto-send once your team trusts the output. In draft mode, remind reps to check their drafts folder: drafts left unsent are the most common reason emails don't go out.
+
+## 13. Outbound only: prepare and upload your lead list
+
+Admins create outbound campaigns in the 1mind console under **Email → Campaigns**, by selecting **New campaign** and choosing **Outbound to a target list**.
+
+### Preparing your list
+
+- Upload a CSV or Excel (.xlsx) file, up to 10 MB or 10,000 rows. A downloadable sample template shows the format.
+- One lead per row, with headers in the first row. Email is the only required column; first name, last name, company and title help.
+- Keep any column that helps personalize the email, such as "Pain Points" or "Recent Activity," and name it for what it holds.
+- To email a lead in another language, add a **Language** column. 1mind writes that lead's emails in the language you set; otherwise, outbound emails are in English.
+- You'll confirm that your organization is permitted to email the people on the list.
+
+### Mapping and validation
+
+1mind maps your columns automatically and leaves out IDs, internal CRM fields and mostly empty columns, with a reason for each. You can change any mapping. 1mind then checks every lead and shows how many are reachable. Leads that won't be emailed are grouped by reason, and you can download each group:
+
+| Reason | What happens |
+| --- | --- |
+| Invalid or missing email address | Not emailed. |
+| Duplicate email address | Merged into one, keeping the row with the most context. |
+| Opted out of your emails (unsubscribed, replied asking to stop, or marked an email as spam) | Not emailed, permanently. |
+| Bounced before | Not emailed. |
+| Role or shared inbox (for example info@ or sales@) | Not emailed. Outbound only emails named people. |
+| Personal email address (for example Gmail or Yahoo) | Not emailed by default. To include them, turn on **Also email personal addresses (e.g. Gmail, Yahoo) found in this list**. Disposable addresses are never emailed. |
+| Already in another active campaign | Not emailed in this campaign. A lead is in one active campaign at a time. To include them, remove them from the other campaign and re-check leads. |
+| No sender available | Not emailed until a sender is available. Have the sending reps connect their inboxes, then re-check leads. |
+
+Leads missing a name or company are still emailed, with a more general email. Some leads can also be skipped after they pass validation, for example if they match an exclusion rule, were contacted too recently, or fail a Send check. The live campaign shows each skipped lead with its reason.
+
+### Adding leads later
+
+You can upload another file to a live or paused campaign. The new leads are mapped and checked the same way, then added, up to 10,000 leads per campaign in total, including your original list. Leads already in the campaign are skipped. A live campaign's existing list can't be replaced or edited.
+
+### Campaign priority
+
+If several outbound campaigns share the same senders, drag campaigns into order to choose which campaign's first emails go out first when an inbox reaches its daily limit. Follow-ups aren't affected.
+
+## 14. Simulate, then publish
+
+Configure the rest of the campaign, then simulate before going live:
+
+- **Goal and template:** choose a goal preset or write your own, then pick a template (Storytelling, Direct or Question-led, where AI writes the personal lines) or paste exact copy for the first email. Follow-ups and replies are always written by 1mind.
+- **Cadence:** up to 5 follow-ups, with the spacing you choose. Follow-ups only go out while the lead stays quiet.
+- **Exit criteria:** a thread ends when the lead books a meeting, unsubscribes or marks an email as spam, the email bounces, the lead sends an out-of-office reply, the lead fails a Send check, a rep or admin removes or takes over the lead, the campaign is archived, or the last follow-up goes out with no reply.
+- **Simulate:** play out full two-way threads: reply as the lead however you like and see how 1mind responds and follows up, using real leads (recent website leads for inbound, or leads from your list for outbound), with nothing sent. Simulate with leads who have rich context to see the best case, and with sparse ones to see the fallback.
+- **Publish:** a campaign starts sending as soon as it's published; scheduling a later start isn't supported. You can pause, resume or archive a campaign at any time. Pausing stops new emails; replies are still handled.
+
+## What 1mind handles automatically
+
+- **Unsubscribes:** every email has an unsubscribe link, and replies asking to stop count as opt-outs. Opt-outs and hard bounces are never emailed again by any campaign in your workspace.
+- **One campaign at a time:** a lead is in one active campaign (inbound or outbound) at a time.
+- **Rep takeover:** if a rep replies on the campaign thread with their own email, the lead leaves the campaign so the rep can take it from there. Sending a 1mind draft doesn't count, and emails outside the thread don't affect the campaign. A rep or admin can also take over or remove a lead at any time.
+- **Safety pauses:** an outbound campaign pauses itself if bounces spike or most leads can't be routed to a sender. Admins get an email when this happens, and resume the campaign manually once the issue is fixed.
+- **Language:** inbound emails use the language of the lead's most recent conversation with your Superhuman. Outbound emails are in English, unless your lead list includes a Language column, in which case 1mind writes each lead's emails in that language. Replies follow the language the lead writes in.
+
+## CRM updates
+
+1mind doesn't write email conversation summaries to your CRM. Email threads have no clear end and can run back and forth for months.
+
+If you use a Routing workflow, your 1mind Services team can add a custom step to it that updates a CRM field, for example to show the lead is part of a 1mind campaign or to write back the assigned owner. This is a custom setup rather than a standard feature; tell your 1mind Services team which field you'd like updated.
+
+1mind also doesn't write emails to your CRM or marketing automation platform as activities. Emails appear in your CRM if the sender's inbox is already connected to it.
+
+## Email performance reporting
+
+Once your first campaign is live, the **Email Performance** overview shows sent, replies, emailed contacts and meetings booked, per Superhuman and per campaign. The unified inbox shows every thread, and admins can remove a contact from a campaign or unsubscribe them. Outbound campaigns also show a live coverage view with each lead's status (queued, contacted, in conversation, booked, exited or skipped, with reasons) and the estimated completion date.
+
+## Readiness checklist
+
+**Everyone**
+
+- Whoever manages campaigns has the Workspace Admin role and can see the Email tab
+- (Outbound only) Your 1mind CSM has enabled outbound for your account
+- Sending option chosen: Routing workflow (rep inboxes) or One user (for example a dedicated Superhuman inbox)
+- All senders are invited to the workspace
+- (Outlook only) Microsoft 365 admin approval obtained, if your tenant requires it
+- Every sender has connected their email
+- Every sender has set their working hours and the correct time zone
+- Booking link chosen: 1mind Scheduling (calendar connected and at least one meeting event type created) or External (a campaign link such as Chili Piper, LeanData BookIt or Calendly, or each rep's personal link)
+- (Routing workflow only) Teams are created for fallback routing
+- (Routing workflow only) Exclusion rules are documented and shared with your 1mind Services team
+- Send checks set up in the campaign (recommended)
+- CRM field to update is identified (optional)
+- (Routing workflow only) Your 1mind Services team has built the routing workflow, and Test routing resolves leads to the right senders
+- Draft mode or auto-send chosen for each campaign
+- Simulations reviewed and approved for go-live
+
+**Outbound campaigns**
+
+- Lead list prepared, with clearly named context columns, a Language column if needed, and permission to email everyone on it
+- List uploaded, columns mapped and validation reviewed
+- Estimated completion date reviewed, and more senders added if needed
+
+## Related
+
+- [Signal Studio](/using/superhumans/signal-studio)
+- [Calendar integration](/configuring/integrations/calendars)
+- [Scheduling links](/using/sub-agents/scheduling-links)
