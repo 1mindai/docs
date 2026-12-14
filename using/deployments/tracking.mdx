@@ -1,0 +1,113 @@
+---
+title: "Deployment tracking"
+description: "Capture campaign, placement, cookie and local storage values into conversations, and tag the links your Superhuman shares so your own analytics can attribute what happens next."
+contentType: "reference"
+status: "published"
+---
+
+A deployment's **Tracking** tab controls two different things:
+
+- **Data coming into 1mind.** **Campaign**, **Placement**, **Cookie** and **Local storage** read a value that already exists on the visitor's page or browser and attach it to the conversation.
+- **Tracking going out of 1mind.** **Outbound link** adds a parameter to the links your Superhuman shares, so your own analytics can attribute the visit or conversion that follows.
+
+## Choose the right setting
+
+Start with one question: where does the value live before the conversation starts?
+
+| Setting | Direction | Where the value comes from | What you enter | Example |
+| --- | --- | --- | --- | --- |
+| **Campaign** | Into 1mind | The page URL's query string | Parameter name | `utm_source` captures `google` |
+| **Placement** | Into 1mind | A variable your launcher passes to say where the Superhuman is running | Variable name | `placement_id` captures `pricing-page` |
+| **Cookie** | Into 1mind | A cookie your site or tools already set | Cookie name | `visitor_id` captures `abc123` |
+| **Local storage** | Into 1mind | A key your site or tools already saved in the browser's local storage | Key name | `customer_id` captures `12345` |
+| **Outbound link** | Out of 1mind | 1mind adds it to links the Superhuman shares | Parameter, value and which links | `?dep=pricing-assistant` |
+
+<Note>
+  For Campaign, Placement, Cookie and Local storage, you enter the **name** to read, never a value. The value differs for each visitor and is read automatically when the conversation starts.
+</Note>
+
+## Data coming into 1mind
+
+Values captured by these four settings become session context for the conversation. You can then:
+
+- filter and analyze conversations in 1mind reporting;
+- personalize or route the conversation using the value;
+- pass the value into workflows and connected systems, such as HubSpot or Salesforce, where those mappings are set up.
+
+### Campaign
+
+Reads selected query-string parameters from the visitor's page and saves their values with the conversation. Use it to see which source or campaign drove a conversation, meeting or qualified lead.
+
+Enter the parameter name, such as `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, or your own name like `campaign_id`.
+
+A visitor who arrives at `https://example.com/pricing?utm_source=google&utm_campaign=fall_launch` carries `utm_source = google` and `utm_campaign = fall_launch` into the conversation, as long as both names are configured.
+
+### Placement
+
+Identifies where the Superhuman was launched from, when one deployment runs in more than one place, such as a pricing page, a product page and a help center.
+
+Enter the variable name your launcher passes, such as `placement_id` or `page_section`. Your site supplies the value for each location, such as `pricing-page` or `docs-widget`. Enter the name, not those values.
+
+### Cookie
+
+Reads selected cookies already present in the visitor's browser, such as a visitor ID or a marketing platform token.
+
+- The cookie must exist and be readable on the domain where the Superhuman runs.
+- Capture only data that your own consent and privacy setup allows.
+
+### Local storage
+
+Reads selected keys your site, or a tool on it, has already saved in the browser's local storage, such as `customer_id`, `account_id`, or company details written by an enrichment tool.
+
+If a key holds a large JSON object and you need individual fields from it, extra mapping may be needed. Your 1mind contact can help confirm the output you need.
+
+## Tracking going out of 1mind: Outbound link
+
+Outbound link tracking adds a parameter to the links your Superhuman shares, so your own analytics, CRM or purchase reporting can see that a visit came from this deployment. For example, `https://example.com/buy` becomes `https://example.com/buy?dep=pricing-assistant`.
+
+1mind doesn't report on outbound clicks itself. The parameter is read by your own analytics, such as HubSpot or Google Analytics, after the visitor follows the link.
+
+### What you set
+
+- **Parameter name.** Defaults to `dep`.
+- **Value.** A fixed value, or a value captured by this deployment's **Campaign** or **Placement** tracking. Cookie and Local storage values can't be used here.
+- **Which links.** All outbound links, or only specific links.
+
+### What gets tagged
+
+- Links the Superhuman shares in the conversation.
+- URL action buttons. They get the same tracking as shared links.
+- Only links to other sites. Links on the site where the Superhuman runs aren't tagged.
+
+### How specific links match
+
+When you tag only specific links, a link is tagged only if its domain and path exactly match an entry on your list.
+
+- The query string, protocol, `#` fragment, `www.` and a trailing slash don't affect the match.
+- There's no prefix or wildcard matching. `example.com/pricing` doesn't cover `example.com/pricing/enterprise`.
+- The path is case-sensitive.
+- With **Specific links** selected and an empty list, nothing is tagged.
+
+### Things to know
+
+- **Tracking replaces a value already on the link.** If a covered link already has the same parameter, such as a value typed into an action button's Redirect URL, tracking replaces it when the link is clicked, without a warning. Don't type the tracking parameter into links or buttons that tracking covers.
+- **One address carries one value.** A covered address gets the same value wherever it appears. To count a button separately, point it at an address that isn't on your list and put its own value on that address.
+- **Typed values are cleaned up when saved.** A value is lowercased and keeps only letters, digits and hyphens. For example, `Pricing_Page_Q4` is saved as `pricingpageq4`. Expect that form in your reports.
+- **Inbound and outbound are separate.** Campaign tracking records where the visitor came from. Outbound link tracking labels where they go next.
+
+- **Set your own value.** If you leave **Value** blank, 1mind fills one in for you. Type your own value so you can recognize this deployment's clicks in your reports.
+
+## Set up and check tracking
+
+1. Decide what you want to answer, such as which campaign drives meetings or which page placement performs best.
+2. Find where the value lives before the conversation starts: the URL, the launcher, a cookie, local storage, or nowhere yet.
+3. On the deployment's **Tracking** tab, enter the name or key, not a sample value.
+4. Start a test conversation with a known value present.
+5. Confirm the value appears with the conversation and in reporting.
+6. If the value should reach HubSpot, Salesforce or another system, check that field mapping separately.
+7. For attribution after the visitor leaves, set up **Outbound link** and follow a shared link to confirm the parameter is on it.
+
+## Related
+
+- [Create & configure a deployment](/using/deployments/create-and-configure)
+- [Website embed & script installation](/configuring/integrations/website-embed)

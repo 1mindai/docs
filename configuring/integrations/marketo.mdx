@@ -1,146 +1,303 @@
 ---
-title: "Marketo Integration"
-description: "How the 1mind Superhuman reads from and writes to Marketo to personalize conversations, qualify leads, and enrich nurture."
+title: "Marketo: Inbound Website SDR"
+description: "How 1mind connects your Inbound Website SDR to Adobe Marketo Engage, what data flows in each direction, and the decisions you'll make with 1mind."
+sidebarTitle: "Marketo (Inbound Website SDR)"
+icon: "plug"
 contentType: "reference"
 status: "published"
 public: true
 ---
 
-## Introduction
+The 1mind Marketo integration connects your Inbound Website SDR to Adobe Marketo Engage at three points in every conversation: before it starts, while it's happening, and after it ends. What the Superhuman learns lands on the Person record and in the Person's activity log, where your Smart Lists, Smart Campaigns, and scoring programs can act on it.
 
-The 1mind Superhuman acts as an always-on online BDR and Sales Engineer
-(MEDDPICC / BANT / SPICED). This guide details its integration with **Marketo**:
-using your Person data and activity history, it personalizes engagement, identifies
-high-intent leads, and routes them to sales, or adds them to nurture, with
-summarized and detailed insights.
+<Info>
+  1mind Services builds each integration with your team, based on the data you want captured, your business rules, and how your Marketo instance is configured.
+</Info>
 
-## Integration approach
+## Decisions you'll make
 
-- **Intelligent pre-processing (read):** access Person data and summarized activity so conversations are informed from the first interaction, optimized for speed.
-- **Actionable post-processing (write):** update Marketo records with qualification details, engagement signals, conversation summaries, and full transcript.
-- **Accelerated workflow enhancement:** integrate with your existing programs and sales processes, route qualified leads to sales or into Smart Campaigns for nurture.
+Your answers to these questions are captured in the field mapping worksheet and shape how your integration is built.
 
-### What pre-processing reads
+| Decision | Where it's covered |
+| --- | --- |
+| Which Marketo fields the Superhuman can reference in conversation | [Deciding what the Superhuman says](#deciding-what-the-superhuman-says) |
+| Which form questions the Superhuman asks in conversation | [Collecting form information in conversation](#collecting-form-information-in-conversation) |
+| Whether conversation data lives on Person fields, a custom activity, a custom object, or a program | [Where conversation data lives](#where-conversation-data-lives) |
+| Which conversation fields to capture | [Recommended fields](#recommended-fields) |
+| How existing Person data is treated | [Creating and updating Persons](#creating-and-updating-persons) |
+| Whether Marketo or your CRM creates new people first | [Creating and updating Persons](#creating-and-updating-persons) |
 
-- **Person/Lead:** `GET /rest/v1/lead/{id}.json`, `GET /rest/v1/leads.json` (batch by email/filter). Fields: name, email, job title, company, industry, lead score, acquisition program, and custom scoring fields.
-- **Activity insights (summarized):** use custom aggregated fields (`Recent_Web_Activity__c`, `Aggregated_Email_Engagement_Score__c`, `Last_Content_Topic__c`, `Recent_Program_Memberships__c`, `Intent_Activity_Score__c`) populated via Smart Campaigns, batch workflows, or Data Value Change triggers, instead of querying raw activity records.
-- **Program membership:** `GET /rest/v1/leads/{leadId}/programs.json` to detect content engagement, event attendance, and webinar registrations.
+## Requirements
 
-### What post-processing writes
+- A Marketo **Admin**, to create the API role, API-only user, and LaunchPoint service.
+- Admin access to your 1mind workspace.
+- A Marketo **sandbox** instance, if you have one (recommended). 1mind connects to your sandbox first, then to production once testing is complete.
+- Your **web development team**, to place the Superhuman on your site.
 
-- 1mind-derived insights, qualification metadata, conversation summaries, full transcript
-- API: `POST /rest/v1/leads.json` with `action=createOrUpdate`, including custom fields
-- Optional: custom objects, full conversation URLs, structured summaries
+### Permissions
 
-## Part 1: Use cases
+1mind connects through a LaunchPoint custom service owned by an API-only user. The user's API role needs these permissions:
+
+| Permission | Required | Purpose |
+| --- | --- | --- |
+| Read-Only Person | Yes | Recognize known visitors and personalize the conversation |
+| Read-Write Person | Yes | Create and update Persons with conversation outcomes, and associate Munchkin cookies with Persons |
+| Read-Only Activity | Optional | Required only if recent activity (such as email clicks or web visits) is brought into the conversation |
+| Read-Write Activity | Optional | Required only if conversations are logged as a 1mind custom activity |
+| Read-Write Custom Object | Optional | Required only if conversations are stored on a 1mind custom object |
+| Read-Write Assets | Optional | Required only if Persons are added to a 1mind program |
+
+See [Connect Marketo](/configuring/integrations/marketo-connect) for setup steps.
+
+## How the integration works
+
+| Phase | When | What 1mind does with Marketo |
+| --- | --- | --- |
+| **Before the conversation** | The visitor has landed on your site but hasn't started talking | Captures the web session (Munchkin cookie, UTMs, URL values, form values) and looks up the visitor in Marketo |
+| **During the conversation** | The visitor and the Superhuman are talking | Looks up visitors who identify themselves and collects the information your forms would normally capture |
+| **After the conversation** | The conversation has ended | Writes conversation data back to Marketo (Person fields, and optionally a 1mind custom activity, custom object record, or program membership) and associates the visitor's Munchkin cookie with the Person |
+
+## Deployment types
+
+Where the Superhuman lives on your site determines what it knows at the start of a conversation. Integration work carries over between deployment types, so many teams deploy more than one.
+
+- **Widget:** Floats in the corner of your pages as the visitor scrolls. You choose which pages it appears on.
+- **Embedded:** Lives on a dedicated landing page. Well suited to campaigns that drive traffic to a single page.
+- **Behind the form:** Appears after a visitor submits one of your Marketo forms, typically on the thank-you page. The submitted values are passed to the Superhuman, so the conversation starts with context about who the visitor is.
+
+## Before the conversation
+
+### What 1mind can capture
+
+- **Munchkin tracking cookie (`_mkto_trk`):** If the visitor's Munchkin cookie is associated with a known Person, for example because they submitted a Marketo form or clicked a tracked Marketo email, 1mind can look up the Person and read the fields you approve.
+- **UTMs and URL values:** Campaign, source, medium, and other values in the page URL. These are written back after the conversation for attribution.
+- **Other session values:** Anything else your site stores in the session, such as first-party cookies or data from de-anonymization tools like 6sense.
+- **Form values (behind-the-form only):** The fields the visitor just submitted on your Marketo form.
+
+<Note>
+  A Munchkin cookie identifies a visitor only after Marketo has associated it with a Person. Anonymous cookies return no Person, and the conversation starts anonymously. If the visitor shares their email during the conversation, 1mind associates the cookie afterward. See [Associating the Munchkin cookie](#associating-the-munchkin-cookie).
+</Note>
+
+### Deciding what the Superhuman says
+
+Knowing something about a visitor doesn't mean the Superhuman should mention it. For example, if the Munchkin cookie returns a first name, should the Superhuman greet the visitor by name before they've introduced themselves?
+
+You make this decision **field by field**. For each value, choose whether the Superhuman can reference it in conversation, or use it only in the background and write it back to Marketo afterward.
+
+<Tip>
+  Start conservative and expand over time as you see how visitors respond.
+</Tip>
+
+### How 1mind treats identity
+
+- A visitor is treated as a known Person when 1mind has a trusted identifier: a Munchkin cookie associated with a Person, a Marketo Person ID passed by your site, or an email address passed by your site or provided during the conversation.
+- 1mind assigns each visitor a 1mind visitor ID, which can be written to Marketo to link repeat conversations. The visitor ID is never used on its own to identify a person.
+- Without a trusted identifier, the conversation starts anonymously.
+- When an anonymous visitor shares their email during the conversation, 1mind associates their Munchkin cookie with the Person, so they're recognized on future visits.
+
+## During the conversation
+
+While the visitor is talking with the Superhuman, 1mind can interact with Marketo in two ways.
+
+### Identifying visitors mid-conversation
+
+If 1mind couldn't identify the visitor from the Munchkin cookie before the conversation, it can try again once the visitor shares their email address. 1mind searches Marketo for a matching Person and, if one exists, brings the approved Person details (and recent activity, if enabled) into the Superhuman's context.
+
+The Superhuman can then tailor the rest of the conversation, following the same field-by-field rules you set in [Deciding what the Superhuman says](#deciding-what-the-superhuman-says). If no matching Person is found, the conversation continues and the visitor's details are written to Marketo after the conversation, based on your create and update rules.
+
+### Collecting form information in conversation
+
+Instead of a form, the Superhuman can ask the questions your Marketo form would normally ask, such as name, company, or role. The answers are written to the Person fields you choose after the conversation, and your Smart Campaigns can trigger from those field values.
+
+## After the conversation
+
+When the conversation ends, 1mind writes what it learned back to Marketo. You decide where that data lives, which fields to capture, and how existing data is handled.
+
+### Where conversation data lives
+
+| Option | Benefits | Considerations |
+| --- | --- | --- |
+| **Person fields** | Simple to set up, easy to use in Smart Lists, scoring, and CRM sync | Holds only the most recent conversation. Each new conversation replaces the previous values. |
+| **1mind Conversation custom activity** | One activity per conversation on the Person's activity log, preserving full history. Can trigger Smart Campaigns directly. | The custom activity type must be created and approved in Marketo. |
+| **1mind Conversation custom object** | One record per conversation, linked to the Person, preserving full history in a structured, queryable form. Usable in Smart List filters. | Requires Marketo custom objects in your subscription. The object must be created and approved in Marketo. |
+| **Program membership** | Adds the Person to a program with a progression status, such as Engaged or Meeting Booked. Fits your existing program reporting and attribution. | Records that a conversation happened and its outcome, not the conversation details. Pair it with fields or an activity. |
+
+Many teams combine options: a few key Person fields for segmentation, scoring, and CRM sync, full detail on a custom activity or custom object, and program membership for attribution. 1mind Services can review your Marketo instance with you to determine the best fit, and can help create the custom activity or custom object.
+
+### Recommended fields
+
+All fields are optional, but **we strongly recommend creating dedicated fields to capture conversation data**. Without them, conversation data has nowhere to land in Marketo, and sellers would need to read full transcripts to understand each conversation.
+
+The most valuable fields are the conversation summary, key topics discussed, and pain points. 1mind can also derive other information that matters to your team, such as competitors mentioned, timeline, budget, or suggested follow-up questions for the seller. Create a field for it in Marketo, and 1mind Services will include it in the integration.
+
+Answers the visitor gives in conversation, such as the questions your demo-request form would normally ask, are written to the Person fields you choose.
+
+The tables below are a suggested starting point. Your final field list is confirmed in the field mapping worksheet.
+
+<Note>
+  Marketo generates each custom field's **API name** from its field name. Record the API names, not the display names, in your field mapping worksheet.
+</Note>
+
+**Person fields**
+
+Each field holds data from the most recent conversation.
+
+| Field | Type | Contents |
+| --- | --- | --- |
+| 1mind Visitor ID | String | 1mind visitor ID |
+| 1mind Last Conversation ID | String | ID of the most recent conversation |
+| 1mind Last Conversation Date | Datetime | When the most recent conversation ended |
+| 1mind Conversation Signal | String | Conversation Signal, such as Qualified, Nurture, Disqualified, Support, or No Outcome |
+| 1mind Meeting Booked | Boolean | True only when the scheduler confirms a booking |
+| 1mind Last Transcript | Text Area | Full transcript of the most recent conversation |
+| 1mind Last Summary | Text Area | Short summary for sellers |
+| 1mind Last Pain Points | Text Area | Pain points the visitor described |
+| Custom fields | Any | Any additional information you want derived from the conversation |
+
+The Conversation Signal reflects the outcome of the conversation. For example, **Qualified** means the visitor met your qualification criteria during the conversation.
+
+**1mind Conversation custom activity (optional)**
+
+One activity per conversation, logged on the Person.
+
+| Attribute | Type | Contents |
+| --- | --- | --- |
+| Conversation ID (primary attribute) | String | Conversation ID |
+| Visitor ID | String | 1mind visitor ID |
+| Conversation Signal | String | Same values as the Person field |
+| Summary | Text | Short summary for sellers |
+| Transcript URL | String | Link to the full conversation transcript |
+| Product Interest, Pain Points, Objections, Next Action | Text | Captured only from what the visitor said |
+| Meeting Booked | Boolean | True only when the scheduler confirms a booking |
+| Source URL, UTM Campaign | String | Page and campaign where the conversation started |
+
+### Creating and updating Persons
+
+1mind matches visitors to existing Persons by email address. You define how 1mind handles existing Persons, **field by field**:
+
+- **Fill empty fields only:** Common for standard fields such as first name, last name, and company.
+- **Overwrite with what the visitor said:** Useful for fields that go out of date, such as job title.
+- **Conditional rules:** Rules can reference other Marketo fields. For example, if a Person is flagged as a partner, leave their fields unchanged and log the conversation only as a 1mind custom activity.
+
+Visitors who share an email address can be created as new Persons if you allow it.
+
+If Marketo syncs with Salesforce or another CRM, decide which system creates new people first. This prevents duplicate records and keeps your routing intact.
+
+| If | Then 1mind |
+| --- | --- |
+| Marketo owns lead creation | Writes the Person (and the custom activity, if used) directly to Marketo. Your Marketo-to-CRM sync creates the Lead or Contact in your CRM. |
+| Your CRM owns lead creation and assignment | Writes to the CRM first. Your existing sync brings the person into Marketo, and 1mind does not also create the Person in Marketo. |
+
+### Associating the Munchkin cookie
+
+Many visitors arrive with a Munchkin cookie that isn't linked to anyone yet, because they've never filled out a Marketo form or clicked a tracked Marketo email. When one of these visitors shares their email address during the conversation, 1mind links their cookie to the Person after the conversation:
+
+1. 1mind finds the matching Person by email address, or creates a new Person if your rules allow it.
+2. 1mind associates the visitor's `_mkto_trk` cookie with that Person, the same way a Marketo form fill would.
+
+Associating the cookie gives you:
+
+- **Earlier web history:** Marketo attributes the visitor's previous anonymous page visits on your site to the Person, so their activity log shows what they browsed before the conversation.
+- **Ongoing tracking:** Future visits from that browser are logged on the Person, so your web-activity triggers and scoring apply.
+- **Recognition on return visits:** The next time the visitor comes back, 1mind identifies them from the cookie before the conversation starts.
+
+<Note>
+  Cookie association uses the Read-Write Person permission, and it only applies to visitors whose browser has a Munchkin cookie, which requires Munchkin tracking on the page where the Superhuman runs. A cookie is associated only when the visitor shares an email address. 1mind never links a cookie to a Person based on its own visitor ID alone.
+</Note>
+
+1mind does not change lead score, lead status, lifecycle stage, or owner, or add Persons to programs, unless you request it. Your Smart Campaigns continue to handle scoring, routing, alerts, and nurture.
+
+## Using 1mind data in Marketo
+
+Because conversation data is stored in standard Marketo fields and activities, you can use it anywhere Marketo supports filters and triggers:
+
+- **Smart Campaigns:** For example, when the 1mind Conversation Signal changes to Qualified, send a sales alert and sync the Person to your CRM. When it's Nurture and the Person is marketable, add them to a nurture program. When it's Support, route to your support team and skip sales alerts.
+- **Scoring:** Add score in your existing scoring programs when a Person has a 1mind conversation or books a meeting.
+- **Smart Lists:** Build lists of Persons who spoke with the Superhuman, booked a meeting, or asked about a specific product.
+- **Reporting:** Report on conversations, Conversation Signals, and meetings by program, campaign, or source page.
+
+<Tip>
+  If you use the custom activity, trigger Smart Campaigns from it rather than from Person field changes. The activity carries the full details of that specific conversation.
+</Tip>
+
+## How the integration is built
+
+<Steps>
+  <Step title="Integrations session">
+    1mind Services walks your team through the three conversation phases, confirms your deployment types, and shares a field mapping worksheet.
+  </Step>
+  <Step title="Field mapping worksheet">
+    Your team completes the worksheet, typically within a week. It's the source of truth for both teams and covers which Marketo fields 1mind reads, what the Superhuman can reference in conversation, which form questions it asks, which fields 1mind writes after the conversation, and your update rules. Use Marketo API names, not display names.
+  </Step>
+  <Step title="Marketo fields and connection">
+    Your team creates the Marketo fields (and, optionally, the custom activity), then connects your sandbox and production instances from the 1mind Console. See [Connect Marketo](/configuring/integrations/marketo-connect).
+  </Step>
+  <Step title="Sandbox page">
+    Your web development team places the Superhuman on a sandbox page using the launcher scripts 1mind provides.
+  </Step>
+  <Step title="Build">
+    1mind Services builds the integration.
+  </Step>
+  <Step title="Test and go live">
+    Both teams test the conversation experience and Marketo data in sandbox, iterate as needed, then connect production.
+  </Step>
+</Steps>
+
+## Disconnecting Marketo
+
+To stop syncing, go to **Workspace → Integrations** in the 1mind Console, open the Marketo connection, and select **Disconnect**.
+
+To remove 1mind's access in Marketo entirely, deactivate or delete the 1mind custom service under **Admin → LaunchPoint**, and deactivate the 1mind API-only user.
+
+After you disconnect, new conversations no longer sync to Marketo. Existing Person field values and 1mind activities remain in Marketo.
+
+## FAQs and troubleshooting
 
 <AccordionGroup>
-  <Accordion title="1. On-demand product exploration & feature deep dive">
-    Superhuman engages as a Sales Engineer, presenting slides/specs on demand.
-    **Reads** `marketoContactId`, `Previous_Product_Interest__c`,
-    `Is_Existing_Customer__c` (optionally `GET /activities.json` for recent visits).
-    **Writes** `1mind_Product_Interest_Detail__c`,
-    `1mind_Technical_Questions_Asked__c`, `1mind_Pricing_Discussion_Level__c`,
-    `1mind_Proposed_Use_Cases__c`, `1mind_Summary__c`, `1mind_Top_Topics__c`,
-    `Full_Transcript__c`.
+  <Accordion title="Will my sellers need to read the full transcript?">
+    No. The recommended fields, such as the summary, key topics, and pain points, give sellers the highlights at a glance. If those fields sync to your CRM, sellers see them there too. The full transcript is available when they need more detail.
   </Accordion>
-  <Accordion title="2. On-demand content presentation & instant qualification">
-    Superhuman presents whitepapers/case studies interactively. **Reads** Person
-    fields, `Recent_Content_Topic__c`, `Content_Engagement_Score__c`, content
-    programs. **Writes** `1mind_Content_Consumed_Via_Agent__c`,
-    `1mind_Content_Areas_of_Interest__c`, `1mind_Content_Related_Pains__c`,
-    `1mind_Summary__c`, `1mind_Top_Topics__c`, `Full_Transcript__c`.
+
+  <Accordion title="Will the Superhuman greet visitors by name?">
+    Only if you allow it. You choose field by field which Marketo values the Superhuman can reference. All other values are used only in the background and written back to Marketo.
   </Accordion>
-  <Accordion title="3. Hyper-personalized engagements from email campaigns">
-    Superhuman greets by name and references recent campaign interest. **Reads**
-    lead score, recent campaign ID, `Last_Email_Click_Topic__c` (via
-    `GET /leads.json` by email). **Writes** `1mind_Campaign_Engagement_Depth__c`,
-    `1mind_Email_Content_Follow_Up_Topic__c`, `1mind_Summary__c`,
-    `1mind_Top_Topics__c`, `Full_Transcript__c`.
+
+  <Accordion title="Why didn't the Munchkin cookie identify a known visitor?">
+    Marketo only associates a Munchkin cookie with a Person after an identifying event, such as a form fill or a click on a tracked Marketo email. Visitors on a new device or browser, or who cleared their cookies, appear anonymous until they identify themselves. Once they share their email with the Superhuman, 1mind associates that browser's cookie with the Person, so they're recognized on their next visit.
   </Accordion>
-  <Accordion title="4. Re-engaging stalled opportunities & warming cold leads">
-    Superhuman re-engages with context. **Reads** `marketoContactId`, Opportunity
-    ID, `Last_Activity_Date`, `Current_Sales_Stage__c`, `Prior_Objections__c`.
-    **Writes** `1mind_Re_Engagement_Reason__c`,
-    `1mind_Previous_Objections_Addressed__c`, `1mind_New_Competitive_Insights__c`,
-    `1mind_Summary__c`, `1mind_Top_Topics__c`, `Full_Transcript__c`.
+
+  <Accordion title="Can the conversation replace a short form?">
+    Yes. If your form asks only a few questions, the Superhuman can collect the answers in conversation and write them to Person fields afterward. Smart Campaigns triggered by **Fills Out Form** won't fire, so trigger them from the 1mind fields or custom activity instead.
   </Accordion>
-  <Accordion title="5. Intelligent event follow-up & post-webinar qualification">
-    Superhuman follows up with attendees and can re-present webinar content.
-    **Reads** `marketoContactId`, webinar/event attended status
-    (`GET /leads/{leadId}/programs.json` or `Last_Webinar_Attended__c`). **Writes**
-    `1mind_Webinar_Key_Takeaways__c`, `1mind_Follow_Up_Content_Interest__c`,
-    `1mind_Summary__c`, `1mind_Top_Topics__c`, `Full_Transcript__c`.
+
+  <Accordion title="Why wasn't a Person created or updated after a conversation?">
+    Confirm that the visitor provided a trusted identifier. Anonymous visitors who never share an email address don't create or update a Person. If they did, review your create and update rules, and check whether your organization uses CRM-first routing, in which case the person reaches Marketo through your CRM sync.
+  </Accordion>
+
+  <Accordion title="Why am I seeing duplicate Persons?">
+    This usually happens when both 1mind and a CRM sync create the same person. Review which system creates people first under [Creating and updating Persons](#creating-and-updating-persons).
+  </Accordion>
+
+  <Accordion title="Why didn't my Smart Campaign run?">
+    Compare the campaign's triggers and filters to the exact values 1mind writes, including capitalization. Also confirm the campaign is active and that the Person meets its qualification rules (for example, "each person can run through the flow once").
+  </Accordion>
+
+  <Accordion title="Why aren't 1mind custom activities appearing?">
+    This applies only if you use the custom activity. Confirm that the custom activity type is approved in Marketo and that the API role includes the Read-Write Activity permission.
+  </Accordion>
+
+  <Accordion title="The integration was working and has stopped.">
+    The LaunchPoint service may have been deleted, the API-only user deactivated, or the API role's permissions changed. Your instance may also have reached its daily API limit. Contact 1mind Services to investigate.
   </Accordion>
 </AccordionGroup>
 
-## Part 2: Technical integration
+For help, contact 1mind Services with your Munchkin ID, the conversation ID, and the approximate time of the conversation.
 
-### Access & authentication
+---
 
-Recommended: a **Marketo Custom Service with OAuth 2.0 (Client Credentials
-Grant)**: created in **Admin → LaunchPoint**, token endpoint
-`/identity/oauth/token` with `client_id` and `client_secret`. Least-privilege
-scope:
+## Marketo resources
 
-- **Read (pre-processing):** Read Activities, Read Leads, Read Programs
-- **Write (post-processing):** Create/Update Leads, Create/Update Custom Objects
-
-### Data flow
-
-**Pre-processing, user identification (critical):** your web infrastructure must
-pass `marketoContactId` or `email` (from cookie, local storage, or web session) to
-the launcher, these are inputs to the Marketo Lead API. Without it, the Superhuman
-engages anonymously. **Fallback:** if a third-party vendor (ZoomInfo, 6sense)
-de-anonymizes the visitor and email is available, 1mind attempts Get Lead by Email.
-Retrieval focuses on minimal, recent data (last 1–2 email clicks, recent page
-visits, company/title/leadScore) for a fast payload; data is injected into the
-session in real time.
-
-**Post-processing, Person custom fields.** Provision these on the Marketo Person record:
-
-| Field | Type / example values |
-| --- | --- |
-| `1mind_Qualification_Status__c` | Qualification status |
-| `1mind_Budget_Identified__c` | Text / Currency |
-| `1mind_Authority_Identified__c` | Text |
-| `1mind_Need_Pain_Points__c` | Long Text |
-| `1mind_Timeline_Identified__c` | Text |
-| `1mind_Impact_Discussed__c` | Long Text |
-| `1mind_Decision_Criteria__c` | Long Text |
-| `1mind_Champion_Identified__c` | Text |
-| `1mind_Competition_Discussed__c` | Text |
-| `1mind_Product_Interest__c` | Text |
-| `1mind_Next_Steps_Proposed__c` | Text |
-| `1mind_Engagement_Duration_Seconds__c` | Number |
-| `1mind_Conversation_Topics__c` | e.g., "Pricing", "Features", "Integration", "Support" |
-| `1mind_Explicit_Opt_in_Preferences__c` | Checkbox / Text |
-
-**Custom object (`1mind_Superhuman_Interaction__c`)** for richer derived insight:
-
-| Field | Type / example values |
-| --- | --- |
-| `Derived_Urgency_Indicator__c` | High, Medium, Low, None |
-| `Derived_Key_Themes_Discussed__c` | Top 3–5 themes (e.g., "Scalability Needs", "Integration Challenges", "Cost Concerns") |
-| `Derived_Specific_Objections_Raised__c` | Long Text |
-| `Derived_Competitive_Mentions__c` | Competitors named by the prospect |
-| `Derived_Ideal_Customer_Profile_Fit__c` | Score / Rating |
-| `Derived_Opportunity_Expansion_Signals__c` | Long Text |
-| `Derived_Follow_Up_Call_Guidance__c` | Long Text |
-| `Derived_Resources_Presented_Detail__c` | Long Text |
-| `Derived_Action_Proposed_By_Agent__c` | e.g., "Schedule Demo", "Connect with AE", "Provide Custom Quote" |
-| `1mind_Summary__c` | Long Text |
-| `1mind_Top_Topics__c` | Long Text |
-| `Full_Transcript__c` | Long Text (~30K min) |
-
-### Objects & fields
-
-- **Objects:** Person (core), Activity (history), Program (attribution), optional Custom Object (derived insight).
-- **Read:** `id, firstName, lastName, email, company, title, industry, leadScore, lastActivityDate`, CRM sync IDs, and recent activities (page visits, email clicks, form fillouts, content downloads).
-- **Write:** the `1mind_` Person fields above and the custom-object fields.
-
-### Workflow, reporting, and environment
-
-- **Workflow:** setting `1mind_Qualification_Status__c = "1QL"` (or a high-intent derived field) triggers your existing Marketo Flow Steps, owner assignment (synced to CRM), AE/BDR task creation, and alert emails. Relies on your Marketo–CRM sync to push `1mind_` fields to the CRM.
-- **Reporting:** track `1mind_Qualification_Status__c` conversions and lead-score changes in Marketo; conversion-to-Opportunity in CRM; and raw 1mind data (JSON/CSV to S3/warehouse) for bespoke dashboards (engagements, conversion rates, avg engagement time, top topics, objections, competitive mentions, BDR/SDR time saved).
-- **Environment:** request Sandbox/Production access, define testing scenarios (known vs. anonymous, qualified vs. unqualified), phased deployment, and collaborate with Marketo/Web/CRM/Data Engineering teams.
+- [Create a custom service for use with the REST API](https://experienceleague.adobe.com/docs/marketo/using/product-docs/administration/additional-integrations/create-a-custom-service-for-use-with-rest-api.html)
+- [REST API authentication](https://experienceleague.adobe.com/en/docs/marketo-developer/marketo/rest/authentication)
+- [Custom services](https://experienceleague.adobe.com/en/docs/marketo-developer/marketo/rest/custom-services)
+- [Leads API](https://experienceleague.adobe.com/en/docs/marketo-developer/marketo/rest/lead-database/leads)
