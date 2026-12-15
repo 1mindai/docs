@@ -16,14 +16,21 @@ Every deployment has two states: **Sandbox** (safe editing; changes isolated) an
 
 <Note>Rule of thumb: same role + same knowledge base = one Superhuman, add a deployment. If either differs, create a new Superhuman.</Note>
 
+<Info>
+  **In review (DOCS-61).** Sections 1, 2, 6, 7, 8 and the FAQ are updated to match the console and are pending review. Remove this banner before publishing.
+</Info>
+
 ## Prerequisites
 
-- Access to your 1mind Console (`app.1mind.com`) with permission to create/manage deployments.
-- The Superhuman already created (its Brain and knowledge configured).
+- **The right role.** Workspace Admins and Superhuman Managers can create and edit deployments. See [Roles and permissions](/configuring/administration/roles-and-permissions).
+- **A Superhuman that's set up**, with its Brain and knowledge configured.
+- **Your brand kit (recommended).** Set your theme, colors and fonts once in **Settings → Workspace → Brand Kit**. New deployments start from it, and you can override it per deployment.
 
 ## 1. Create the deployment
 
-In the Console, select the **Superhuman**, click **Deployments** → **Create New Deployment**.
+In the Console, select the **Superhuman**, make sure **Sandbox** is selected in the top bar, open **Deployments**, and select **Create deployment**.
+
+To start from an existing setup instead, open that deployment's menu on its card and select **Duplicate deployment**. Duplicating works well for an event, campaign or seasonal message: your main deployment stays as it is, the copy keeps its settings, and its conversations can be filtered separately in reporting.
 
 ## 2. Basics tab
 
@@ -31,13 +38,20 @@ In the Console, select the **Superhuman**, click **Deployments** → **Create Ne
 
 - **Deployment name**: use a clear convention: `[Use case] [Widget/Embed]` (for example, "Website SDR Widget").
 - **Persona**: select the persona for this deployment.
+- **Customer page URL** (optional): the page on your website where this Superhuman is embedded. Campaign emails link their "Talk to" button there instead of to the hosted page.
 
 **Preferences**
 
-- **Allowed domains**: set these on the **Launch Settings** tab, under **Access**. Allow all domains, or list the specific domains this deployment can run on.
-- **Remember user**: remember returning users across sessions.
-- **Page context**: let the Superhuman know where the visitor is on the site.
-- **ZoomInfo enrichment**: toggle per your requirements.
+- **Page context**: the Superhuman uses the context of the page the visitor is on.
+- **Interactive landing page**: visitors see an updated landing page with an interactive Superhuman window, a **Click to talk** prompt, and a refreshed content layout.
+- **Testing mode**: while on, Members and Viewers see this Sandbox version instead of Production, and can rate each response.
+- **Let visitors change voice speed**: shows a **Speed** button in the call toolbar, for voices that support it.
+- **Require an access code for the preview link**: the preview link only works with its access code added. Launcher scripts already on your site aren't affected.
+- **Auto-start on form load** (Beta): visitors skip the welcome screen and **Begin** button, and the session starts at once. Test it thoroughly before you turn it on in production.
+
+{/* TODO (DOCS-61, reviewer): Remember user and ZoomInfo enrichment no longer appear in a deployment's customer-visible settings (console, 2026-12-14). Confirm where a customer turns Remember user on now, or whether 1mind sets it. */}
+
+Allowed domains are set on the **Launch Settings** tab. See [section 6](#6-launch-settings).
 
 ## 3. Experience Builder, styling & content
 
@@ -201,15 +215,24 @@ See [Deployment tracking](/using/deployments/tracking) for what each setting cap
 
 ## 6. Launch Settings
 
-The **Launch Settings** tab (auto-activates the deployment) gives you:
+The **Launch Settings** tab has two parts.
+
+**Access** controls where the deployment runs:
+
+- **Allowed domains**: choose **Allow all domains**, or **Specific domains only** and list every domain where it may run, including staging and preview sites. Even if the script is embedded elsewhere, it won't load on a domain outside this list.
+- **Pages**: once a domain is allowed, choose where the widget appears. Add pages to **Show only on these pages**, or to **Never show on these pages**, which takes priority. Leave both empty to show it on every page. Use `*` to match anything, such as `/products/*`.
+
+We recommend loading the launcher script on every page of your site, for example through your tag manager, and controlling placement here. Then you can change where the Superhuman appears without asking your web team to move code.
+
+**Launcher Code** gives you:
 
 - **Deployment code**: the unique identifier.
-- **Launcher script**: the JavaScript embed for your website (see [Website embed & script installation](/configuring/integrations/website-embed)).
-- **Testing link**: a live preview URL, no HTML test page needed.
+- **Launcher script**: the script address for your website, in the form `https://launcher.1mind.com/deployment-<code>` (see [Website embed & script installation](/configuring/integrations/website-embed)).
+- **Preview**: a live preview of the deployment, no test page needed.
 
 ## 7. Test
 
-Open the **Testing link** and verify: branding (colors, fonts, theme), widget
+Select **Preview** at the top of the deployment, or on its card, and verify: branding (colors, fonts, theme), widget
 template/position, privacy policy shows your name (not "1mind"), chat works and
 history is enabled, welcome message displays, and action buttons/suggested topics
 behave as configured. Adjust in the relevant tab and re-test as needed.
@@ -217,7 +240,9 @@ behave as configured. Adjust in the relevant tab and re-test as needed.
 ## 8. Promote to production
 
 Select **Promote to Production** at the top right of the deployment to move it from
-Sandbox to live.
+Sandbox to live. It takes effect immediately.
+
+To check what you're about to publish first, select **Review changes** on the deployment's card. It compares Sandbox with Production and has its own **Promote to Production** button. See [section 9](#9-review-changes-and-history).
 
 <Warning>
   Promoting a deployment does **not** promote the Superhuman's Brain, that's a
@@ -231,6 +256,18 @@ The deployment's **History** tab shows what's different between Sandbox and Prod
 
 - **Review changes** compares the current Sandbox with the current Production, section by section (Basics, Experience Builder, Context and Campaign Tracking), with when each was last published or updated. Turn on **Only view changes** to hide sections that match. When you're ready, select **Promote to Production** from here.
 - **Past changes** lists every saved change with the date and time, who made it, the environment, the sections changed and how many settings changed. Open an entry to see each setting's value before and after. Changes made by 1mind show as **System** or **1mind Support**.
+
+## FAQ
+
+**I can't see Deployments in the Console.** You need the Workspace Admin or Superhuman Manager role. Ask your Workspace Admin for access, then reload the page.
+
+**My changes aren't on my website.** Check that you promoted them to Production. Sandbox changes show only in the preview.
+
+**The launcher loads but the Superhuman doesn't start.** The domain is usually missing from **Allowed domains**. Check the exact domain in your browser, add it under **Launch Settings → Access**, and reload.
+
+**The Superhuman doesn't appear on a page.** Check that the page isn't excluded under **Launch Settings → Access → Pages**, and that the launcher script loads on it.
+
+**Can a deployment change my Superhuman's personality?** No. A deployment changes presentation and adds context, such as an event or campaign. For a different role, personality or knowledge, create a new Superhuman.
 
 ## Related
 
