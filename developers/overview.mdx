@@ -52,4 +52,14 @@ Extract conversation and attribution data into your own analytics stack.
   **In review (DOCS-57).** This section is new and pending security and engineering review. Remove this banner before publishing.
 </Info>
 
-1mind doesn't offer an export of agent traces or OpenTelemetry data. To bring conversation data into your own tools, use the [Data API](/developers/data-api/overview) or the conversation export in the console. To ask for a capability you don't see, contact your 1mind representative.
+You can take conversation and performance data out of 1mind three ways:
+
+| Export | Where | What you get |
+| --- | --- | --- |
+| Conversations | Console: **Engagement → Conversations → Export**, as **CSV** or **JSON** | The conversations that match the table's current date range, search and filters. CSV suits spreadsheets; JSON keeps nested and multi-line content intact. Find earlier files under **Recent exports**. |
+| Analytics | Console: the download on a Superhuman's **Analytics** page | An XLSX file of daily aggregate metrics for one Superhuman, up to 90 days. No transcripts. See [Analytics](/using/superhumans/analytics#export). |
+| Data API | [Data API](/developers/data-api/overview) | Report data in batches, as JSON from a paginated request or as a CSV export, for loading into your data warehouse. |
+
+Most roles can export the conversations they're allowed to see. [Roles and permissions](/configuring/administration/roles-and-permissions) lists which ones.
+
+1mind doesn't offer an export of agent traces or OpenTelemetry data. To ask for a capability you don't see, contact your 1mind representative.
