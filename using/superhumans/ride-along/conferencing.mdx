@@ -171,11 +171,13 @@ record.
 | Mode | Behavior |
 | --- | --- |
 | **Silent** (default) | Won't speak at all. Still listens, watches shared screens, and can answer in the meeting chat if chat Q&A is on. The safest setting. |
-| **Standby** | Listens until activated by a wake word. Say its name to have it weigh in; it returns to listening afterward. Available on request for your workspace. |
+| **Standby** | Listens until activated by a wake word. Say its name to have it weigh in; it returns to listening afterward. Only available when Standby is turned on for your workspace. Ask your 1mind CSM. |
 | **Active** | Actively participates, no wake words required. Jumps in on its own when it can add value. You can give it an opening introduction to deliver when it joins. |
 
+{/* TODO (DOCS-45, Sabina Mamedova and Ginger Shaker): Nigel's Standby now tells when it's spoken to rather than about, stays in for follow-ups, and goes quiet on "take a back seat" (#team-gtm-sales, 2026-12-14). Do customer Superhumans with Standby get the same turn-taking? If yes, replace the wake-word description in the table with that behavior. */}
+
 **Three ways to switch modes mid-call:** one click on the live meeting screen in
-the console; chat commands (`/active`, `/standby`, `/silent`); or wake words in Standby.
+the console; chat commands (`/active`, `/standby`, `/silent`); or wake words in Standby, if it's turned on for your workspace.
 
 ## Brief it like you would a colleague
 
@@ -207,7 +209,7 @@ context with the voice brain. Host commands:
 
 | In the chat | What happens |
 | --- | --- |
-| `/active` `/standby` `/silent` | Switches the engagement mode (hosts only, with a confirmation reply). |
+| `/active` `/standby` `/silent` | Switches the engagement mode (hosts only, with a confirmation reply). `/standby` works only when Standby is turned on for your workspace. |
 | `/message <note>` | Sends the Superhuman a private note it works into its next turn. |
 | `/urgent <note>` | Interrupts it immediately with your instruction. |
 | Plain language | Steer what it says conversationally ("wrap up this topic"). To change modes, use the slash commands, which work in any call language. |
@@ -283,7 +285,7 @@ Give your Superhuman a file it doesn't already have, such as a one-pager or a sl
     pick the language, and add co-hosts.
   </Step>
   <Step title="Run the call your way">
-    Observe in Silent, wake it by name in Standby, or let it participate in Active.
+    Observe in Silent, let it participate in Active, or, if Standby is turned on for your workspace, wake it by name in Standby.
     Steer it live through the console, the meeting chat, or the [1mind Remote](/using/superhumans/ride-along/remote).
   </Step>
   <Step title="Review afterwards">
