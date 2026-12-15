@@ -192,7 +192,7 @@ Admins create outbound campaigns in the 1mind console under **Email → Campaign
 - Upload a CSV or Excel (.xlsx) file, up to 10 MB or 10,000 rows. A downloadable sample template shows the format.
 - One lead per row, with headers in the first row. Email is the only required column; first name, last name, company and title help.
 - Keep any column that helps personalize the email, such as "Pain Points" or "Recent Activity," and name it for what it holds.
-- To email a lead in another language, add a **Language** column. 1mind writes that lead's emails in the language you set; otherwise, outbound emails are in English.
+- **Language (optional):** add a **Language** column to have 1mind write each lead's emails in the language on their row. One list can mix languages, for example Spanish, Portuguese and German leads. Use a language name (Spanish, Português) or a code (es, pt-BR). 1mind detects the column when you upload, and you can change it under **Map columns**. Leads with a blank or unrecognized language get emails in English.
 - You'll confirm that your organization is permitted to email the people on the list.
 
 ### Mapping and validation
@@ -236,7 +236,7 @@ Configure the rest of the campaign, then simulate before going live:
 - **One campaign at a time:** a lead is in one active campaign (inbound or outbound) at a time.
 - **Rep takeover:** if a rep replies on the campaign thread with their own email, the lead leaves the campaign so the rep can take it from there. Sending a 1mind draft doesn't count, and emails outside the thread don't affect the campaign. A rep or admin can also take over or remove a lead at any time.
 - **Safety pauses:** an outbound campaign pauses itself if bounces spike or most leads can't be routed to a sender. Admins get an email when this happens, and resume the campaign manually once the issue is fixed.
-- **Language:** inbound emails use the language of the lead's most recent conversation with your Superhuman. Outbound emails are in English, unless your lead list includes a Language column, in which case 1mind writes each lead's emails in that language. Replies follow the language the lead writes in.
+- **Language:** inbound emails use the language of the lead's most recent conversation with your Superhuman. Outbound emails are in English, unless your lead list includes a Language column, in which case 1mind writes each lead's emails in the language on their row (see [Preparing your list](#preparing-your-list)). Replies follow the language the lead writes in.
 
 ## CRM updates
 
