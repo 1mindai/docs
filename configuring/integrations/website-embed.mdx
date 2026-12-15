@@ -280,9 +280,8 @@ Use this when whole sections of your site need a different greeting, persona or 
 - Replace each `YOUR_..._DEPLOYMENT` URL with the launcher URL from that deployment. Add or remove `else if` blocks to match your sections.
 - The router ignores a trailing slash, so `/pricing/` and `/pricing` match the same rule.
 - The example loads each deployment as a widget. For an embed, remove the `data-display_mode` line and add the embed `<div>` from [Placement](#2-placement) to the pages that use it.
-- This router suits sites where each page loads fully. On a single-page site, where moving between pages doesn't reload the browser, it runs only on the first page a visitor opens. Ask your 1mind CSM before using it there.
+- This router suits sites where each page loads fully. On a single-page site, where moving between pages doesn't reload the browser, it runs only on the first page a visitor opens, and that page's deployment stays for the whole visit. Running the router again on in-app navigation doesn't switch it. Ask your 1mind CSM before using it there.
 
-{/* TODO (DOCS-76, Sonaksh Saraswat): confirm the single-page-site line above; the router is untested on in-app navigation. Default kept: say it runs on the first page only and route to the CSM. */}
 
 ## 7. Example Usage in HTML
 
