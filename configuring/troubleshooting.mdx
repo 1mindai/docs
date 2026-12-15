@@ -25,7 +25,7 @@ Use this reference when something in the portal is missing, unavailable, out of 
 
 ## Superhumans, Personas, and voices
 
-- **The customer-facing name is wrong**: the Manage Superhumans name is an internal label; the deployment's selected Persona supplies the customer-facing name. Confirm the Persona in **Basics → About**.
+- **The name visitors see is wrong**: the Manage Superhumans name is an internal label; the deployment's selected Persona supplies the name visitors see. Confirm the Persona in **Basics → About**.
 - **The Persona I need is not available in a deployment**: Personas are workspace-scoped; confirm it exists in **Personas** before recreating a similarly named one.
 - **A language selector is unavailable**: the selector is unavailable when the Persona supports only one language; add and configure the language and its voices on the Persona.
 - **Static greeting is unavailable**: multilingual support requires a deployment greeting override in **Dynamic** mode.
@@ -35,6 +35,7 @@ Use this reference when something in the portal is missing, unavailable, out of 
 - **A document is stuck or unavailable**: check processing status and any error in Knowledge Hub; a source must finish processing before it is reliably enabled or referenced. Do not repeatedly delete and recreate it.
 - **A workspace source is not available to a Superhuman**: ingestion and Superhuman access are separate steps; use **Add from Knowledge Hub**, then publish the Knowledge component and test.
 - **A refreshed document is not in Production**: refresh updates the draft source, not a frozen release; include Knowledge in a new Sandbox release, test, and promote.
+- **A copied asset link returns Access Denied (403)**: asset links are signed and expire about an hour after they are generated, so a link you copied earlier stops working. To get a working link, refresh the page or reopen the asset in the Console. Assets in a conversation transcript keep working while the transcript is open in the Console; a link copied out of it expires the same way.
 
 ## Deployments and previews
 

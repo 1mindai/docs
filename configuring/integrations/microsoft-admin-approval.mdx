@@ -1,0 +1,43 @@
+---
+title: "Microsoft admin approval"
+description: "The one-time approval some Microsoft tenants require before reps can connect Outlook, and the permissions it grants."
+contentType: "how-to"
+status: "published"
+---
+
+Some Microsoft tenants do not let users approve third-party apps for themselves. In those tenants, the first rep to connect Outlook sends an approval request for the **1mind Scheduling** app to the company's Microsoft admin, and every rep's connection waits on that one approval.
+
+This is a Microsoft tenant setting, **not** an SSO problem.
+
+## What the rep sees
+
+When the rep connects Outlook in **Profile → Scheduling and meetings**, Microsoft may show an access-request message instead of completing the connection. Whether the rep sees a **request-approval button** depends on the tenant: if the admin has enabled Microsoft's admin-consent workflow, the rep submits the request with that button and it routes to the company's Microsoft admin. If that workflow is not enabled, there is no button, and the rep contacts their IT team directly. Either way, the rep cannot approve it themselves.
+
+## How the Microsoft admin approves
+
+A Microsoft admin approves once for the whole tenant:
+
+1. Open the **Entra admin center**.
+2. Go to **Enterprise applications → Admin consent requests**.
+3. Approve the request for the **1mind Scheduling** app.
+
+After that, every rep in the tenant can connect Outlook.
+
+An admin can clear this up front by connecting their own calendar first, which triggers and lets them approve the request before reps hit it.
+
+<Note>
+An admin cannot connect calendars on a rep's behalf. Connections are per rep. Some Microsoft tenants simply need this one-time approval before reps can connect.
+</Note>
+
+## Permissions the connection requests
+
+Customer IT and security teams often ask which Microsoft permissions the connection requests. The connection requests these Microsoft Graph permissions:
+
+- **Calendars.ReadWrite**: read and write the rep's calendar to check availability and create events
+- **User.Read**: read the rep's basic profile
+- **offline_access**: keep the connection active without re-signing in
+- **OnlineMeetings.ReadWrite**: create Teams meetings for scheduled calls (required when the app calls `POST /me/onlineMeetings`)
+
+## Related
+
+- [Connect your calendar](/configuring/integrations/calendars)
