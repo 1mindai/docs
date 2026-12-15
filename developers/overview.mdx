@@ -60,6 +60,12 @@ You can take conversation and performance data out of 1mind three ways:
 | Analytics | Console: the download on a Superhuman's **Analytics** page | An XLSX file of daily aggregate metrics for one Superhuman, up to 90 days. No transcripts. See [Analytics](/using/superhumans/analytics#export). |
 | Data API | [Data API](/developers/data-api/overview) | Report data in batches, as JSON from a paginated request or as a CSV export, for loading into your data warehouse. |
 
+When you export conversations, you choose which columns to include:
+
+- **Conversation:** Session ID, Date, AI Persona Name, Superhuman ID, Outcome, Status, Engagement Turns, Engagement Duration, Insights, Transcript
+- **Contact:** First Name, Last Name, Email, Company, Role
+- **Meeting:** Meeting Title, Meeting Organizer, Meeting Host(s), Participants, Invited to Meeting
+
 Most roles can export the conversations they're allowed to see. [Roles and permissions](/configuring/administration/roles-and-permissions) lists which ones.
 
 1mind doesn't offer an export of agent traces or OpenTelemetry data. To ask for a capability you don't see, contact your 1mind representative.
