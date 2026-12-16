@@ -4,7 +4,6 @@ description: "Bring your Ride-Along Superhuman into live calls on Zoom, Google M
 contentType: "reference"
 status: "published"
 availability: "Live (multilingual calls in beta)"
-public: true
 ---
 
 The 1mind Ride-Along Superhuman is an AI sales engineer that joins your live calls
@@ -174,8 +173,8 @@ record.
 | **Standby** | Listens until activated by a wake word. Say its name to have it weigh in; it returns to listening afterward. Available on request for your workspace. |
 | **Active** | Actively participates, no wake words required. Jumps in on its own when it can add value. You can give it an opening introduction to deliver when it joins. |
 
-**Three ways to switch modes mid-call:** one click on the live meeting screen in
-the console; chat commands (`/active`, `/standby`, `/silent`); or wake words in Standby.
+**Four ways to switch modes mid-call:** one click on the live meeting screen in
+the console; the [1mind Remote](/using/superhumans/ride-along/remote); chat commands (`/active`, `/standby`, `/silent`); or wake words in Standby. On Teams and Meet, start a chat command with the Superhuman's @mention, for example `@<Superhuman name> /active`.
 
 ## Brief it like you would a colleague
 
@@ -301,7 +300,7 @@ Give your Superhuman a file it doesn't already have, such as a one-pager or a sl
 | Meeting locked | The host locked the meeting. Ask them to unlock it, then use Rejoin. |
 | Sign-in or registration required | The meeting requires authenticated/registered participants. Loosen that for this meeting, or use a guest-allowed link. |
 | Wrong password | The link's embedded passcode is missing or incorrect. Re-copy the full invite link including the passcode. |
-| Not speaking when expected | Check the engagement mode: Silent never speaks; Standby waits for its wake word. Switch to Active, or type `/active` in chat. |
+| Not speaking when expected | Check the engagement mode: Silent never speaks; Standby waits for its wake word. Switch to Active in the console or the 1mind Remote, or send `/active` in chat. On Teams and Meet, start the message with the Superhuman's @mention (`@<Superhuman name> /active`); without it, the command is ignored with no reply. |
 | No answers in the meeting chat | Chat Q&A may be off for this meeting or deployment. Flip the switch on the live meeting screen, or enable it when briefing. |
 | A chat command does nothing on Meet or Teams | Only hosts can send commands there, and the message must start with the @mention of the Superhuman. Check that the sender is a host in the console and that nothing comes before the mention. |
 | Can't reach the lobby of a Microsoft Teams meeting | The host's Teams organization may block meeting bots. Admitting or allowlisting the bot doesn't help. The host organization's IT admin needs to contact Microsoft. |
