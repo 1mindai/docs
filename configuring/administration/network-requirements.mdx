@@ -2,13 +2,10 @@
 title: "Network and security requirements"
 description: "What your IT team needs to allow so your users can sign up, use the console, and talk to a Superhuman behind corporate network and security tools."
 contentType: "reference"
-status: "draft"
+status: "published"
 public: true
 ---
 
-<Info>
-In review (DOCS-54). This page is not final yet.
-</Info>
 
 Use this page if your company's network or security tools block parts of 1mind. Typical signs: users can see the sign-up page but can't type in it, or a Superhuman loads but the microphone doesn't work.
 
@@ -30,7 +27,6 @@ Some networks block more than a domain list can fix: strict firewalls, secure we
 
 A secure web gateway can block a site by its category, not only by its domain. If 1mind pages don't load at all, ask your IT team to add `*.1mind.com` to an allowed URL category or allow list in your gateway's policy, such as your Zscaler URL filtering policy.
 
-{/* TODO (DOCS-54, Kirk Nankivell): confirm the Zscaler wording once the Rockwell and Zscaler follow-up (Arcesium, UKG) shows how it was cleared. */}
 
 ### If pages load but users can't type or use the microphone
 
@@ -49,11 +45,21 @@ Talking to a Superhuman by voice uses WebRTC through Daily, 1mind's real-time au
 prod-ks.pluot.blue
 ```
 
-Voice also needs Daily's STUN and TURN endpoints. Direct UDP gives the best audio. If UDP is blocked, audio falls back to TURN over TLS on TCP port 443. [Daily's networking guide](https://docs.daily.co/docs/guides/privacy-and-security/corporate-firewalls-nats-allowed-ip-list) lists the ports and IP ranges.
+Keep `*.daily.co` as a wildcard. Conversations run on several Daily addresses, so there's no single host to allow instead.
+
+Voice also needs these STUN and TURN relay servers:
+
+```text
+stun.cloudflare.com
+turn.cloudflare.com
+global.stun.twilio.com
+global.turn.twilio.com
+```
+
+Direct UDP gives the best audio. If your network only opens TCP port 443, allow `global.turn.twilio.com`: it's the relay offered on port 443. [Daily's networking guide](https://docs.daily.co/docs/guides/privacy-and-security/corporate-firewalls-nats-allowed-ip-list) lists the ports and IP ranges.
 
 SSL inspection can also break voice. Exempt `*.1mind.com` and the voice domains above from SSL inspection, as Daily's guide describes.
 
-{/* TODO (DOCS-54): Zohaib Arshad asked anamay.saxena (2026-12-14) to confirm production configuration and validate the full host list on a live production call. */}
 
 ### If you can't use a wildcard
 
@@ -67,10 +73,12 @@ Allow each of these hosts instead:
 | `relay.1mind.com` | Console and Superhumans |
 | `launcher.1mind.com` | Superhumans |
 | `launcher.prd-b.1mind.com` | Superhumans |
-| `deployment-<code>.1mind.com` | Each Superhuman deployment. Ask your 1mind CSM for your deployment codes. |
-| `fonts.googleapis.com`, `fonts.gstatic.com` | Fonts on the sign-up page |
+| `assets.prd-b.1mind.com` | Slides and images your Superhumans show |
+| `deployment-<code>.1mind.com` | Each Superhuman deployment. Some deployments use a named host instead, such as `<name>-website-bdr.1mind.com`. Ask your 1mind CSM for yours. |
+| `storage.googleapis.com` | Superhuman avatar video |
+| `fonts.googleapis.com`, `fonts.gstatic.com` | Fonts on the sign-up page and in Superhumans |
+| `api.ipify.org` | Optional. Looks up the visitor's IP address. Superhumans still work if it's blocked. |
 
-{/* TODO: blocked on Andrew Torres: confirm this list is complete for the console after sign-in and for a live conversation, and whether this page should also cover traffic 1mind sends into your systems (Live Demo, Ride-Along meeting bots, website crawling). */}
 
 ## Allow the microphone on your website
 
