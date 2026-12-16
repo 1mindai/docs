@@ -1,6 +1,6 @@
 ---
 title: "Scheduling links and the meetings dashboard"
-description: "How reps and admins share booking links outside a conversation, and what the meetings dashboard shows."
+description: "How reps and admins share booking links outside a conversation, embed a routed link on your website, and read the meetings dashboard."
 contentType: "how-to"
 status: "published"
 ---
@@ -16,6 +16,104 @@ Each rep has a personal link for each meeting type. A rep copies theirs from the
 A team link books across the team through round-robin: the prospect is offered the next rep in the queue.
 
 Team-link bookings and Superhuman bookings share **one round-robin queue** per team, so a booking from either source affects the order for both. See [Manage a round-robin team](/configuring/integrations/round-robin-teams).
+
+## Routed links
+
+A routed link checks your routing rules before it shows a calendar. The visitor gives their email, or your site passes it in from your own form. 1mind then applies your rules, such as account owner, company size, customer status, or excluded domains from your CRM. The visitor either sees the right rep's live availability, or the link ends without a booking. Your 1mind Services team builds the routing behind each routed link, and each run is visible in the 1mind Console.
+
+Routed links live on `book.1mind.com`. Ask your 1mind team for your link and for how to pass the visitor's email from your form.
+
+## Embed a routed link on your website
+
+You can embed a routed link in an iframe on your own site, for example in a modal that opens after a visitor submits your demo form. The visitor stays on your site the whole time, and your page decides what happens when the booking page reports an outcome.
+
+<Note>
+Booking page events fire from routed link embeds. Confirmation events for embedded personal and team links are planned. Check with your 1mind team that events are enabled for your account before you build against them.
+</Note>
+
+### 1. Allow your website's domains
+
+The booking page only loads inside an iframe on sites you allow.
+
+1. In the 1mind Console, open **Settings → Organization → Company info → Email domains**.
+2. Add the exact hostname of each page that hosts the iframe, such as `example.com` or `www.example.com`. Leave out `https://`, ports, paths, and wildcards.
+3. Select **Save changes**, then reload your page and confirm the booking page loads.
+
+Each hostname is matched separately. `example.com` and `www.example.com` count as two entries, and so does each staging or preview subdomain.
+
+### 2. Listen for booking events
+
+The booking page sends a browser `postMessage` event to your page when it reaches an outcome.
+
+| Event | When it fires | Includes |
+| --- | --- | --- |
+| `1mind.booking.confirmed` | The meeting is booked. | `bookingId` |
+| `1mind.routing.not_routed` | Routing finished without a match, for example the visitor doesn't qualify or no rep is available. | `requestId`, `reason` |
+| `1mind.routing.failed` | Something went wrong during routing. | `requestId`, `reason`, `retryable` |
+
+When you add the listener:
+
+- Register it before the iframe loads.
+- Accept a message only when `event.origin` is `https://book.1mind.com` and `event.source` is your iframe's `contentWindow`.
+- Use `bookingId` to avoid handling the same booking twice. A routing retry can reuse the same `requestId`.
+
+```html
+<div id="booking-modal" hidden>
+  <iframe id="booking-frame" title="Book a meeting"></iframe>
+</div>
+
+<script>
+  const BOOKING_ORIGIN = 'https://book.1mind.com';
+  const modal = document.getElementById('booking-modal');
+  const frame = document.getElementById('booking-frame');
+  const handledBookings = new Set();
+
+  // Register the listener before the iframe loads.
+  window.addEventListener('message', (event) => {
+    if (event.origin !== BOOKING_ORIGIN) return;
+    if (event.source !== frame.contentWindow) return;
+
+    const data = event.data || {};
+    switch (data.type) {
+      case '1mind.booking.confirmed':
+        if (handledBookings.has(data.bookingId)) return;
+        handledBookings.add(data.bookingId);
+        closeBooking();
+        break;
+      case '1mind.routing.not_routed':
+      case '1mind.routing.failed':
+        closeBooking();
+        break;
+    }
+  });
+
+  // Call this when you want to show the calendar, for example after your form submits.
+  function openBooking(routedLinkUrl) {
+    modal.hidden = false;
+    frame.src = routedLinkUrl;
+  }
+
+  function closeBooking() {
+    modal.hidden = true;
+    frame.src = 'about:blank';
+  }
+</script>
+```
+
+### 3. Decide what the visitor sees
+
+- **Booked:** close the modal and show your own confirmation or thank-you page.
+- **Not routed or failed:** close the modal without a message, so the visitor sees your normal thank-you page and your usual follow-up takes over.
+
+### 4. Test before go-live
+
+Test on a staging or preview hostname so your live site isn't affected. Add that hostname to your allowed domains first. Then submit a test visitor for each path and confirm your page receives the matching event:
+
+- A visitor who qualifies and books.
+- A visitor who doesn't qualify.
+- A visitor who qualifies but has no available rep.
+
+Your 1mind Services team can give you test emails for each path.
 
 ## The meetings dashboard
 
@@ -36,4 +134,4 @@ Admins read the dashboard to see what routing produced, without a Support data p
 
 ## Related
 
-- [Manage a round-robin team](/configuring/integrations/round-robin-teams) · [Calendar & Routing](/using/sub-agents/calendar-routing)
+- [Manage a round-robin team](/configuring/integrations/round-robin-teams) · [Calendar & Routing](/using/sub-agents/calendar-routing) · [Set up calendar routing](/configuring/integrations/calendar-routing-setup)
