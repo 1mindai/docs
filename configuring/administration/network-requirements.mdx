@@ -1,0 +1,119 @@
+---
+title: "Network and security requirements"
+description: "What your IT team needs to allow so your users can sign up, use the console, and talk to a Superhuman behind corporate network and security tools."
+contentType: "reference"
+status: "published"
+public: true
+---
+
+
+Use this page if your company's network or security tools block parts of 1mind. Typical signs: users can see the sign-up page but can't type in it, or a Superhuman loads but the microphone doesn't work.
+
+## What to allow
+
+Allow this one domain:
+
+```text
+*.1mind.com
+```
+
+This covers console sign-up and sign-in, the console itself, and your Superhumans. Most companies need only this.
+
+## If your network restricts traffic
+
+Some networks block more than a domain list can fix: strict firewalls, secure web gateways such as Zscaler, browser isolation and SSL inspection. If users still can't sign up, use the console or talk to a Superhuman after you allow `*.1mind.com`, give your IT team the details below.
+
+### If 1mind doesn't load at all
+
+A secure web gateway can block a site by its category, not only by its domain. If 1mind pages don't load at all, ask your IT team to add `*.1mind.com` to an allowed URL category or allow list in your gateway's policy, such as your Zscaler URL filtering policy.
+
+
+### If pages load but users can't type or use the microphone
+
+Some security tools open allowed sites in a read-only or isolation mode. The page loads, but users can't type, sign up or use the microphone. Zscaler's read-only isolation is one example.
+
+Ask your IT team to exempt `*.1mind.com` from browser isolation and read-only mode, not only add it to the allow list.
+
+### If voice doesn't connect
+
+Talking to a Superhuman by voice uses WebRTC through Daily, 1mind's real-time audio provider. On a network that restricts real-time traffic, also allow:
+
+```text
+*.daily.co
+*.dailywebrtc.com
+*.dailywebrtc.net
+prod-ks.pluot.blue
+```
+
+Keep `*.daily.co` as a wildcard. Conversations run on several Daily addresses, so there's no single host to allow instead.
+
+Voice also needs these STUN and TURN relay servers:
+
+```text
+stun.cloudflare.com
+turn.cloudflare.com
+global.stun.twilio.com
+global.turn.twilio.com
+```
+
+Direct UDP gives the best audio. If your network only opens TCP port 443, allow `global.turn.twilio.com`: it's the relay offered on port 443. [Daily's networking guide](https://docs.daily.co/docs/guides/privacy-and-security/corporate-firewalls-nats-allowed-ip-list) lists the ports and IP ranges.
+
+SSL inspection can also break voice. Exempt `*.1mind.com` and the voice domains above from SSL inspection, as Daily's guide describes.
+
+
+### If you can't use a wildcard
+
+Allow each of these hosts instead:
+
+| Host | Used for |
+| --- | --- |
+| `app.1mind.com` | Console sign-up, sign-in and the console |
+| `auth.1mind.com` | Sign-up and sign-in |
+| `interaction.prd-b.1mind.com` | Console and Superhumans |
+| `relay.1mind.com` | Console and Superhumans |
+| `launcher.1mind.com` | Superhumans |
+| `launcher.prd-b.1mind.com` | Superhumans |
+| `assets.prd-b.1mind.com` | Slides and images your Superhumans show |
+| `deployment-<code>.1mind.com` | Each Superhuman deployment. Some deployments use a named host instead, such as `<name>-website-bdr.1mind.com`. Ask your 1mind CSM for yours. |
+| `storage.googleapis.com` | Superhuman avatar video |
+| `fonts.googleapis.com`, `fonts.gstatic.com` | Fonts on the sign-up page and in Superhumans |
+| `api.ipify.org` | Optional. Looks up the visitor's IP address. Superhumans still work if it's blocked. |
+
+
+## Allow the microphone on your website
+
+If a Superhuman runs on your own website, your site must also allow the microphone. Many sites turn it off by default with a `Permissions-Policy` header. When that happens, visitors see **"This website blocks microphone access. You can keep chatting by typing."**
+
+Set the `microphone` value in your header to allow 1mind:
+
+```text
+microphone=(self "https://*.1mind.com")
+```
+
+For the full steps, see [Microphone blocked by your website's Permissions-Policy header](/configuring/integrations/website-embed#microphone-blocked-by-your-websites-permissions-policy-header).
+
+## Limit where a Superhuman can run
+
+This works in the other direction: it controls which of your sites a Superhuman deployment runs on.
+
+1. Open the deployment and go to the **Launch Settings** tab.
+2. Under **Access**, find **Allowed domains**.
+3. Allow all domains, or list the specific domains this deployment can run on.
+
+The launcher only runs on the domains you allow. Add every host you use, and use exact domains where possible.
+
+## Check whether your network is the cause
+
+1. Open the same 1mind page on a network outside your company's controls, such as a phone hotspot or a home network, on a device without your company's security software.
+2. If it works there but not on your company network, a network or security tool is blocking it. Send your IT team this page.
+3. If it fails everywhere, contact your 1mind CSM.
+
+## Security questions
+
+For security reviews, compliance reports and other questions from your IT or security team, see the [1mind Trust Center](https://trust.1mind.com/).
+
+## Related
+
+- [SSO configuration](/configuring/administration/sso)
+- [Website embed & script installation](/configuring/integrations/website-embed)
+- [Making your page iframe-able](/configuring/integrations/iframe-embedding)

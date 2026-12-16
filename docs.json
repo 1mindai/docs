@@ -50,12 +50,14 @@
               "using/superhumans/engagement",
               "using/superhumans/scorecard",
               "using/superhumans/signal-studio",
-              "using/superhumans/post-conversation-actions",
+              "using/superhumans/email-campaigns",
               {
                 "group": "Ride-Along",
                 "pages": [
                   "using/superhumans/ride-along/conferencing",
-                  "configuring/integrations/ride-along-auto-join"
+                  "using/superhumans/ride-along/remote",
+                  "configuring/integrations/ride-along-auto-join",
+                  "using/superhumans/ride-along/follow-up-drafts"
                 ]
               }
             ]
@@ -65,6 +67,7 @@
             "pages": [
               "using/deployments/overview",
               "using/deployments/create-and-configure",
+              "using/deployments/tracking",
               "using/deployments/personas",
               "using/deployments/face-and-voice",
               "using/deployments/release-management"
@@ -166,7 +169,13 @@
               "configuring/integrations/calendars",
               "configuring/integrations/microsoft-admin-approval",
               "configuring/integrations/round-robin-teams",
-              "configuring/integrations/marketo",
+              {
+                "group": "Marketo",
+                "pages": [
+                  "configuring/integrations/marketo",
+                  "configuring/integrations/marketo-connect"
+                ]
+              },
               "configuring/integrations/pardot",
               "configuring/integrations/eloqua",
               "configuring/integrations/chili-piper",
@@ -180,7 +189,11 @@
             "group": "Administration",
             "pages": [
               "configuring/administration/overview",
-              "configuring/administration/sso"
+              "configuring/administration/roles-and-permissions",
+              "configuring/administration/sso",
+              "configuring/administration/network-requirements",
+              "configuring/administration/privacy-disclosures",
+              "configuring/administration/pronunciations"
             ]
           },
           {
