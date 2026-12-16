@@ -1,0 +1,45 @@
+---
+title: "Page awareness"
+description: "Change a widget's welcome on specific pages of your site from a single deployment: rotating titles, teaser pop-up, CTA copy, topics, and a per-page minimized state."
+contentType: "how-to"
+status: "published"
+---
+
+Page awareness lets one deployment, running on every page of your site, greet visitors differently on the pages that matter. You add an override for a page's URL, and the widget uses it whenever a visitor lands on that page. Everything else stays the same across the site: the Superhuman, its knowledge, and its analytics. Because it's one deployment everywhere, a visitor's conversation carries over as they move between pages.
+
+Use page awareness instead of adding a second deployment to a page, which a single page can't carry. See [Giving different pages a different experience](/configuring/integrations/website-embed#giving-different-pages-a-different-experience).
+
+## What you can change per page
+
+Each page override can set:
+
+| Field | What it changes |
+| --- | --- |
+| **Widget content** | Up to 3 rotating titles that cycle automatically. Separate them with `\|\|`. Up to 60 characters. |
+| **Stay minimized on this page** | Starts the widget minimized on this page. |
+| **Teaser pop-up** | The pop-up message shown with the widget on this page. Up to 100 characters. |
+| **Primary CTA copy** | The text on the main call-to-action button. Up to 26 characters. |
+| **Topics on this page** | Pick up to 3 of the deployment's topics to show on this page. With none picked, the page shows the deployment's topics. |
+| **Secondary CTA copy** | Choose a copy variant for the secondary button. |
+
+Any field you leave blank uses the deployment's own setting, so override only what should differ.
+
+Overrides are set per language. Use **Configure in supported languages** to switch languages and give each one its own copy for the same page.
+
+## Set up a page override
+
+1. In the console, open your Superhuman's **Deployments**, select the deployment, and choose **Edit in sandbox**.
+2. Go to **Experience Builder → Page awareness**.
+3. Add an override and enter the **Page URL**, the exact address of the page, such as `https://example.com/pricing`.
+4. Fill in the fields you want to change for that page.
+5. Check the result in the preview, then use **Promote to Production** in the deployment editor. It takes effect immediately.
+
+The URL is saved in canonical form: lowercase, with no query string and no trailing slash. An override applies only to that exact page, not to pages under it.
+
+<Note>
+**Stay minimized on this page** is different from **Stay minimized across pages** in the Experience section. The per-page switch starts the widget minimized on one page. The cross-page setting keeps it minimized everywhere once a visitor minimizes it on any page.
+</Note>
+
+## When page awareness doesn't fit
+
+Page awareness changes the widget's welcome, not the Superhuman's behavior. If pages need different setups, such as an embed on one page and a widget on another, or a different persona or flow per section, use a separate deployment for those pages. See [Giving different pages a different experience](/configuring/integrations/website-embed#giving-different-pages-a-different-experience).
