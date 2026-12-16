@@ -1,6 +1,6 @@
 ---
 title: "Scheduling links and the meetings dashboard"
-description: "How reps and admins share booking links outside a conversation, and what the meetings dashboard shows."
+description: "How reps and admins share booking links outside a conversation, connect a website form to a routed link, and read the meetings dashboard."
 contentType: "how-to"
 status: "published"
 ---
@@ -16,6 +16,246 @@ Each rep has a personal link for each meeting type. A rep copies theirs from the
 A team link books across the team through round-robin: the prospect is offered the next rep in the queue.
 
 Team-link bookings and Superhuman bookings share **one round-robin queue** per team, so a booking from either source affects the order for both. See [Manage a round-robin team](/configuring/integrations/round-robin-teams).
+
+## Routed links
+
+A routed link is one public booking link that runs your routing workflow for every visitor. It lives on `book.1mind.com`, for example `https://book.1mind.com/enterprise-demo`. Your workflow checks your rules, such as account owner, company size, or customer status in your CRM, then shows the right rep's real availability or ends without offering a meeting. A visitor doesn't need to talk to a Superhuman first.
+
+## Connect your website form to a routed link
+
+This section is for RevOps admins and web developers adding 1mind booking to an existing website form, so a qualified visitor can book with the right rep as soon as they submit it.
+
+**How it works**
+
+1. A visitor submits your form.
+2. Your website opens your routed link with the visitor's form details.
+3. Your workflow decides whether to offer a meeting, and with which rep.
+4. The visitor books a time, or your website shows your own thank-you page.
+
+You keep your existing form.
+
+### Before you start
+
+Confirm each of these first:
+
+- Your reps have accepted their invitations, connected their calendar and meeting provider, and set their working hours and time zone.
+- Your meeting type is published, and any round-robin teams are set up.
+- Your routing workflow is built and **released to Production**. Publishing it alone isn't enough.
+- Every workflow branch that doesn't offer a meeting returns `not_routed` with a supported reason: `not_qualified`, `no_eligible_host`, `missing_expected_fields`, or `workflow_declined`. Otherwise, visitors who don't qualify see an error.
+
+If anything is missing, see [Set up calendar routing](/configuring/integrations/calendar-routing-setup) or ask your 1mind Services team.
+
+### Step 1: Create your routed link
+
+You need a routed link before you can add booking to your website. Create one per use case, such as your demo request form. If you already have one for this form, confirm its workflow and meeting type, then go to Step 2.
+
+| Setting | What it does |
+| --- | --- |
+| **Name** | Identifies the link in 1mind, such as "Website demo requests". |
+| **Link URL** | The end of the public address. `enterprise-demo` creates `https://book.1mind.com/enterprise-demo`. **You can't change this later.** |
+| **Published workflow** | Decides who is offered a meeting, and with which rep. |
+| **Meeting type** | Sets what visitors book, such as a 45-minute demo. |
+
+1. In your workspace, open **Scheduling & Meetings → Links → Routed Links**.
+2. Select **New routed link**.
+3. Enter the name and Link URL, then choose your workflow and meeting type.
+4. Select **Create link**.
+
+<Warning>
+**Copy link** adds your own email to the address for testing. Delete `?email=…` from the end before you give the link to your web developer.
+</Warning>
+
+### Step 2: Choose how visitors reach the booking page
+
+| Option | What the visitor sees | What it takes |
+| --- | --- | --- |
+| **Pop-up or embed** | Booking opens on your website, and you can show your own thank-you page when no meeting is offered. | Website approval (Step 4) and a short script. |
+| **Redirect** | Your form sends them to the booking page on `book.1mind.com`, which shows its own message when no meeting is offered. | A change to where your form goes after it's submitted. |
+
+Choose the pop-up or embed to keep visitors on your website. Choose the redirect for the simplest setup.
+
+### Step 3: Match your form fields to your workflow
+
+Your website passes form details by adding them to the end of the link:
+
+```txt
+https://book.1mind.com/enterprise-demo?email=ada%40example.com&company_size=500&region=EMEA
+```
+
+Agree on the field names with whoever built the workflow. For example:
+
+| Form field | Name in the link | Where the workflow reads it |
+| --- | --- | --- |
+| Business email | `email` | `input.visitor.email` |
+| Company size | `company_size` | `input.visitor.fields.company_size` |
+| Region | `region` | `input.visitor.fields.region` |
+
+- Name the email field exactly `email`, in lowercase. If it's missing, the booking page asks the visitor for it.
+- Field names must match exactly, including capital letters and underscores.
+- Send each field once. Combine multi-select answers into one value.
+- Send only what routing needs, and never include sensitive information. Web addresses can be saved in browser history and server logs.
+
+### Step 4: Approve your website
+
+**Who does this:** a Super Admin or 1mind Services. Skip this step if you chose the redirect.
+
+For security, an embedded booking page only loads on websites your organization has approved.
+
+1. Open **Settings** (bottom left of the console) **→ Organization → Company info** and find **Email domains**.
+2. Add the exact hostname of each page that will show the booking page.
+3. Select **Save changes**.
+
+| If your form is at | Add |
+| --- | --- |
+| `https://example.com/contact` | `example.com` |
+| `https://www.example.com/demo` | `www.example.com` |
+| `https://forms.example.com/demo` | `forms.example.com` |
+| `https://staging.example.com/demo` | `staging.example.com` |
+
+- **Each hostname is separate.** Approving `example.com` doesn't approve `www.example.com` or any other subdomain.
+- Enter only the hostname. Leave out `https://`, page paths, ports, and wildcards such as `*.example.com`.
+- Your page must use `https`.
+- Add only domains your organization owns. 1mind also uses this list to recognize your own people in meetings.
+
+### Step 5: Add booking to your website
+
+**Who does this:** your web developer.
+
+Follow the option you chose in Step 2. In both cases, save the form to your CRM or marketing platform as you do today, then open the booking page.
+
+#### Option A: Pop-up or embed
+
+The booking page loads in an iframe and sends your page a browser message when something happens. Your page listens for these events and decides what to do next.
+
+| Event | What it means | What your page should do |
+| --- | --- | --- |
+| `1mind.booking.confirmed` | A meeting was booked. Includes `bookingId`. | Record the conversion. Leave the confirmation visible, or show your own. |
+| `1mind.routing.not_routed` | Your workflow decided not to offer a meeting. Includes `requestId` and `reason`. | Close the pop-up and show your thank-you page. |
+| `1mind.routing.failed` | Something went wrong. Includes `requestId`, `reason`, and `retryable`. | Close the pop-up, show a fallback message, and log the `requestId`. |
+
+Add this example to the page with your form:
+
+```html
+<dialog id="booking-dialog">
+  <button type="button" id="booking-close">Close</button>
+  <iframe id="booking-frame" title="Book a meeting"
+          style="width: 100%; height: 700px; border: 0;"></iframe>
+</dialog>
+
+<script>
+  const BOOKING_ORIGIN = 'https://book.1mind.com';
+  const BOOKING_LINK = BOOKING_ORIGIN + '/enterprise-demo';
+
+  const dialog = document.getElementById('booking-dialog');
+  const frame = document.getElementById('booking-frame');
+  const confirmedBookings = new Set();
+
+  document.getElementById('booking-close')
+    .addEventListener('click', () => dialog.close());
+
+  // Start listening before the booking page loads.
+  window.addEventListener('message', (event) => {
+    if (event.origin !== BOOKING_ORIGIN) return;
+    if (event.source !== frame.contentWindow) return;
+
+    const message = event.data;
+
+    if (message?.type === '1mind.booking.confirmed') {
+      if (confirmedBookings.has(message.bookingId)) return;
+      confirmedBookings.add(message.bookingId);
+      trackBooking(message.bookingId);
+    }
+
+    if (message?.type === '1mind.routing.not_routed') {
+      dialog.close();
+      showThankYouPage();
+    }
+
+    if (message?.type === '1mind.routing.failed') {
+      dialog.close();
+      console.warn('1mind routing failed', message.requestId, message.reason);
+      showFallbackMessage();
+    }
+  });
+
+  // Call this after your form has been submitted successfully.
+  function openBooking(formValues) {
+    const url = new URL(BOOKING_LINK);
+    url.searchParams.set('email', formValues.email);
+    url.searchParams.set('company_size', formValues.companySize);
+    frame.src = url.toString();
+    dialog.showModal();
+  }
+
+  // Replace these with your own page actions.
+  function trackBooking(bookingId) {}
+  function showThankYouPage() {}
+  function showFallbackMessage() {}
+</script>
+```
+
+**What to change**
+
+1. Replace `/enterprise-demo` with your Link URL.
+2. Replace the fields in `openBooking` with the ones you agreed on in Step 3.
+3. Call `openBooking(...)` when your form is submitted successfully. The pop-up won't open without this.
+4. Fill in the three functions at the bottom with your own tracking, thank-you page, and fallback message.
+
+**Good to know**
+
+- Keep the close button. The booking page doesn't include one.
+- Keep both security checks at the top of the listener. They confirm the message came from your booking page.
+- If your site has a Content Security Policy, allow `https://book.1mind.com` in `frame-src`.
+- The booking page may briefly show its own message before your page closes the pop-up.
+- Use these events for page behavior and web analytics. Treat the booking in 1mind as the official record.
+
+#### Option B: Redirect
+
+Send the visitor to the link after your form is submitted successfully:
+
+```javascript
+function goToBooking(formValues) {
+  const url = new URL('https://book.1mind.com/enterprise-demo');
+  url.searchParams.set('email', formValues.email);
+  url.searchParams.set('company_size', formValues.companySize);
+  window.location.assign(url.toString());
+}
+```
+
+If your form tool lets you add field values to its redirect address, you can use that setting instead of code. The events in Option A aren't available with a redirect.
+
+### Step 6: Test and launch
+
+Submit your real form with test emails you control. Booking a time creates a real meeting on the rep's calendar, so cancel test meetings afterward.
+
+- A visitor who qualifies sees the expected rep's available times.
+- When the first-choice rep has no open times, the visitor sees someone from your fallback team.
+- A visitor who doesn't qualify sees no calendar.
+- A test booking appears on the rep's calendar with a video link.
+- The form submission still reaches your CRM or marketing platform.
+
+For a pop-up or embed, also check:
+
+- The booking page loads on every approved website, including staging.
+- A visitor who doesn't qualify reaches your own thank-you page.
+- A booking is recorded once in your analytics.
+- Your fallback message works. Your developer can simulate a failure.
+- The pop-up can be closed and works on mobile.
+
+### Troubleshooting
+
+| What you see | What to check |
+| --- | --- |
+| Your workflow isn't listed when you create the link | Release it to Production. |
+| The pop-up doesn't open | Confirm your form calls `openBooking(...)` after it's submitted. |
+| The booking page is blank or blocked | Check that the exact hostname is approved (Step 4), including `www`. Then check your site's Content Security Policy. |
+| The booking page asks for an email that was already entered | Check that the link includes `email`, in lowercase, with a value. |
+| Visitors are routed as if a form field were missing | Compare the field name in the link with the name in the workflow. They must match exactly. |
+| Visitors who don't qualify see an error | Check that the workflow branch returns `not_routed` with a supported reason. |
+| The pop-up stays open when no meeting is offered | Confirm your page is listening for `1mind.routing.not_routed` before the booking page loads. |
+| The link is unavailable | Check that the link is switched on and the address is correct. |
+
+When you contact 1mind Services, include the link, the time of the test, what you expected, and the reference ID shown on the error page or the `requestId` from your website.
 
 ## The meetings dashboard
 
@@ -36,4 +276,4 @@ Admins read the dashboard to see what routing produced, without a Support data p
 
 ## Related
 
-- [Manage a round-robin team](/configuring/integrations/round-robin-teams) · [Calendar & Routing](/using/sub-agents/calendar-routing)
+- [Manage a round-robin team](/configuring/integrations/round-robin-teams) · [Calendar & Routing](/using/sub-agents/calendar-routing) · [Set up calendar routing](/configuring/integrations/calendar-routing-setup)
