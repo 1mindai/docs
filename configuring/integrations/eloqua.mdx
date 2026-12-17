@@ -171,6 +171,20 @@ Confirm this decision in **Step 1** of the technical setup, before any credentia
   </Step>
 </Steps>
 
+### Revoke 1mind's access
+
+<Info>
+  **In review (DOCS-37).** This section is new and pending security review. Remove this banner before publishing.
+</Info>
+
+You can cut off 1mind's access from inside Eloqua, without contacting 1mind. Any one of these works on its own:
+
+- Disable the integration user, or remove its API access.
+- Delete the 1mind AppCloud app.
+- Regenerate the app's Client Secret.
+
+{/* TODO (DOCS-37, Pete Shum): how soon revocation takes effect (an access token already issued can last about 8 hours), and where an Eloqua admin audits 1mind's API activity. */}
+
 ## 3. The 1mind conversation lifecycle and where Eloqua is used
 
 Every 1mind deployment runs up to three kinds of workflows around a conversation; each can read from or write to connected systems.
