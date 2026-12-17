@@ -228,12 +228,14 @@ Configure the rest of the campaign, then simulate before going live:
 - **Cadence:** up to 5 follow-ups, with the spacing you choose. Follow-ups only go out while the lead stays quiet.
 - **Exit criteria:** a thread ends when the lead books a meeting, unsubscribes or marks an email as spam, the email bounces, the lead sends an out-of-office reply, the lead fails a Send check, a rep or admin removes or takes over the lead, the campaign is archived, or the last follow-up goes out with no reply.
 - **Simulate:** play out full two-way threads: reply as the lead however you like and see how 1mind responds and follows up, using real leads (recent website leads for inbound, or leads from your list for outbound), with nothing sent. Simulate with leads who have rich context to see the best case, and with sparse ones to see the fallback.
+- **Test inbound follow-up live:** use a website conversation that ends Qualified, from an email address that isn't already in the campaign. An address already in the campaign isn't enrolled again, so a repeat test from it produces no new first email.
 - **Publish:** a campaign starts sending as soon as it's published; scheduling a later start isn't supported. You can pause, resume or archive a campaign at any time. Pausing stops new emails; replies are still handled.
 
 ## What 1mind handles automatically
 
 - **Unsubscribes:** every email has an unsubscribe link, and replies asking to stop count as opt-outs. Opt-outs and hard bounces are never emailed again by any campaign in your workspace.
 - **One campaign at a time:** a lead is in one active campaign (inbound or outbound) at a time.
+- **No repeat enrollment in an inbound campaign:** a contact who already has an open thread in an inbound campaign isn't enrolled in it again. A new qualified conversation from the same address doesn't produce a new first email; the contact's existing thread carries on with its own follow-ups.
 - **Rep takeover:** if a rep replies on the campaign thread with their own email, the lead leaves the campaign so the rep can take it from there. Sending a 1mind draft doesn't count, and emails outside the thread don't affect the campaign. A rep or admin can also take over or remove a lead at any time.
 - **Safety pauses:** an outbound campaign pauses itself if bounces spike or most leads can't be routed to a sender. Admins get an email when this happens, and resume the campaign manually once the issue is fixed.
 - **Language:** inbound emails use the language of the lead's most recent conversation with your Superhuman. Outbound emails are in English, unless your lead list includes a Language column, in which case 1mind writes each lead's emails in the language on their row (see [Preparing your list](#preparing-your-list)). Replies follow the language the lead writes in.
