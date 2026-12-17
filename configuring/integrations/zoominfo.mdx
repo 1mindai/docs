@@ -1,0 +1,166 @@
+---
+title: "ZoomInfo company enrichment"
+description: "Use your own ZoomInfo IP-to-Company API to identify the company behind anonymous Superhuman visitors, during the conversation and on the conversation record."
+contentType: "how-to"
+status: "draft"
+---
+
+<Warning>
+  **Draft, pending review.** This page is in review and may change before it's published.
+</Warning>
+
+If your organization licenses ZoomInfo's API with IP-to-company enrichment, 1mind can use your ZoomInfo account to identify the company behind anonymous Superhuman visitors. The company is looked up when the session starts, so your Superhuman can use it in the conversation. It also stays on the conversation record, where post-processing workflows can sync it to your CRM or marketing automation platform.
+
+Connecting ZoomInfo is optional. Without it, 1mind identifies companies with [6sense enrichment](/configuring/integrations/6sense-enrichment), which is included at no extra cost and needs no setup.
+
+## Before you start
+
+Confirm two things with your ZoomInfo team:
+
+- **You license ZoomInfo's IP-to-Company API.** This is ZoomInfo API access to Company Enrich, with an IP address as the match input. The ZoomInfo apps installed in Salesforce or HubSpot don't provide this.
+- **You can create credentials for the ZoomInfo GTM API.** 1mind connects through the GTM API only. ZoomInfo is deprecating its legacy Enterprise API, including the WebSights IP endpoint.
+
+### What you need from ZoomInfo
+
+| Requirement | What it means | Who confirms |
+| --- | --- | --- |
+| ZoomInfo license with API access | A GTM.ai or Enterprise license that includes the ZoomInfo API | Your ZoomInfo account rep |
+| IP-to-company enrichment | Access to the Company Enrich endpoint with IP address as the match input, through the `api:data:company` scope | Your ZoomInfo account rep |
+| Developer Portal access | Needed to create the app that issues credentials to 1mind | Your ZoomInfo admin |
+| Available data credits | Each company ZoomInfo returns uses one credit from your ZoomInfo account | Your ZoomInfo admin |
+
+These ZoomInfo products don't qualify:
+
+- ZoomInfo apps installed in Salesforce or HubSpot that enrich accounts, contacts and leads
+- ZoomInfo user seats without API access
+- ZoomInfo website pixels or tags (this integration doesn't use one)
+- Legacy Enterprise API or WebSights credentials
+
+<Tip>
+  Not sure what your contract includes? Ask your ZoomInfo rep: "Does our contract include ZoomInfo GTM API access to Company Enrich, with IP address as a match input and the `api:data:company` scope?"
+</Tip>
+
+## How it works
+
+<Steps>
+  <Step title="A visitor starts a conversation">
+    1mind captures the visitor's IP address when the session starts.
+  </Step>
+  <Step title="1mind checks whether the company is already known">
+    If your site passes company details to the Superhuman, 1mind uses those and doesn't call ZoomInfo.
+  </Step>
+  <Step title="1mind asks ZoomInfo">
+    Otherwise, 1mind sends the IP address to ZoomInfo's Company Enrich endpoint with your credentials. If the IP address belongs to a company, ZoomInfo returns that company's profile.
+  </Step>
+  <Step title="The Superhuman uses the company in the conversation">
+    The company is passed to your Superhuman in [pre-processing](/developers/pre-post-processing), so it can tailor the conversation.
+  </Step>
+  <Step title="The company stays on the conversation record">
+    In post-processing, the company is available to workflows that sync conversations to your CRM or marketing automation platform.
+  </Step>
+</Steps>
+
+### Where company data comes from
+
+1mind uses the first source that identifies the company:
+
+| Order | Source | When it's used | What it identifies |
+| --- | --- | --- | --- |
+| 1 | Your site data | Your site passes company details to the Superhuman when it loads, for example from your CRM or marketing automation platform | Company, plus the person if passed |
+| 2 | Your ZoomInfo account | The company is still unknown when the session starts | Company only |
+| 3 | 6sense (included with 1mind) | ZoomInfo returns no company, unless you've opted out of 6sense | Company only |
+
+Visitors can also identify themselves by sharing their name, email or company during the conversation.
+
+ZoomInfo and 6sense work differently in one way that matters: ZoomInfo is looked up when the session starts, so the Superhuman can use the company during the conversation. 6sense runs as a daily batch, so its company data appears on the conversation record afterwards, typically within 24 hours.
+
+## Set up the connection
+
+| Step | What to do | Who |
+| --- | --- | --- |
+| 1. Confirm entitlement | Ask your ZoomInfo rep the question above. | Your ZoomInfo admin |
+| 2. Create a Standard app | Enterprise accounts: sign in to the ZoomInfo Developer Portal and select **Create App**. GTM.ai self-serve accounts: open the **Developer** tab and select **Create**. Name the app "1mind Superhuman". | Your ZoomInfo admin |
+| 3. Configure the app | Choose **Client Credentials Flow**. Select an integration user; ZoomInfo attributes all of 1mind's API activity to this user. Grant only the `api:data:company` scope. | Your ZoomInfo admin |
+| 4. Share the credentials | Send the Client ID and Client Secret to 1mind using the secure method your 1mind team provides. Don't send them by email or chat. | Your ZoomInfo admin |
+| 5. Turn it on in 1mind | Your 1mind Services team stores the credentials and turns on ZoomInfo enrichment in pre-processing for your Superhumans. | Your 1mind Services team |
+| 6. Validate | Hold a test conversation from your corporate network and confirm the company appears on the conversation record. | You and your 1mind Services team |
+| 7. Map fields (optional) | Map ZoomInfo company fields to CRM or marketing automation fields in your post-processing workflows. | Your RevOps team and your 1mind Services team |
+
+## Technical details for your ZoomInfo admin
+
+| Item | Value |
+| --- | --- |
+| API | ZoomInfo GTM API (Data API v1) |
+| Authentication | OAuth 2.0 Client Credentials (server to server, no user sign-in) |
+| Endpoint | Company Enrich (`/gtm/data/v1/companies/enrich`) |
+| Required scope | `api:data:company` |
+| Match input | IP address (IPv4), sent on its own |
+| Data returned | Company profile fields such as name, website, industry, employee count, revenue and location |
+| Data sent to ZoomInfo | The visitor's IP address only. No conversation content, names or email addresses. |
+| Direction | Read only. 1mind never writes data to ZoomInfo. |
+
+### Moving off the legacy Enterprise API
+
+ZoomInfo labels its Enterprise API as legacy and directs new development to the GTM API. ZoomInfo hasn't published a shutdown date, and 1mind connects through the GTM API only.
+
+| | Legacy Enterprise API | GTM API |
+| --- | --- | --- |
+| Authentication | Username and password, or a PKI key pair | OAuth 2.0 Client Credentials |
+| IP endpoint | WebSights (`/enrich/ip`) | Company Enrich with an IP address |
+| What you give 1mind | ZoomInfo username and password, or PKI client ID and private key | App Client ID and Client Secret |
+| IP versions | IPv4 and IPv6 | IPv4 |
+
+If you gave 1mind legacy ZoomInfo credentials, complete setup steps 2 to 4 to issue GTM API credentials. Once your 1mind team confirms the new connection works, you can retire the legacy credentials.
+
+## Credits and usage
+
+- **Credits come from your ZoomInfo account.** ZoomInfo charges one credit for each company it returns, except records already under management. No credit is used when there's no match or the request fails.
+- **Results are reused for 24 hours.** 1mind reuses the result for the same IP address for 24 hours instead of calling ZoomInfo again.
+- **Known companies are skipped.** 1mind doesn't call ZoomInfo when your site data has already identified the company.
+- **Rate limits follow your ZoomInfo plan.**
+- **Running out of credits doesn't stop conversations.** ZoomInfo stops returning companies, and conversations continue without ZoomInfo company data.
+
+## Data and security
+
+| Topic | Detail |
+| --- | --- |
+| Data sent to ZoomInfo | Only the visitor's IP address. Conversation content is never sent. |
+| Data flow | One way. 1mind reads company data from ZoomInfo and never writes back. |
+| Credentials | Encrypted at rest and used only by 1mind's servers, never in your website's code. |
+| Access control | You own the ZoomInfo app. Deleting it in ZoomInfo ends 1mind's access. |
+| Activity attribution | All requests are attributed to the integration user you select in ZoomInfo. |
+
+## Limitations
+
+- **Company only.** ZoomInfo identifies the company, not the person. A person is identified only if they share their details.
+- **Match rates vary.** IP lookup works best for visitors on a corporate network. Visitors on VPNs, mobile networks or home internet often don't resolve to a company.
+- **IPv6 visitors aren't matched.** The GTM API matches IPv4 addresses only.
+- **Company naming can differ.** If ZoomInfo names a company differently than your CRM does (a subsidiary and its parent, for example), the conversation may not match the account you expect.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="We use ZoomInfo in Salesforce or HubSpot. Can 1mind use that?">
+    No. Those apps enrich account, contact and lead records inside your CRM. This integration needs ZoomInfo's API with IP-to-company enrichment, which is licensed separately.
+  </Accordion>
+  <Accordion title="Do we need ZoomInfo for 1mind to identify companies?">
+    No. 1mind includes [6sense company enrichment](/configuring/integrations/6sense-enrichment) for anonymous sessions at no extra cost. Connecting your own ZoomInfo account is optional.
+  </Accordion>
+  <Accordion title="Can we use ZoomInfo and 6sense together?">
+    Yes. 1mind tries your ZoomInfo account first, and 6sense covers sessions ZoomInfo doesn't resolve, unless you've opted out of 6sense.
+  </Accordion>
+  <Accordion title="Do we need to add a ZoomInfo pixel or tag to our website?">
+    No. 1mind sends the IP address to ZoomInfo from its own servers.
+  </Accordion>
+  <Accordion title="What happens to legacy API credentials we gave 1mind?">
+    Replace them with GTM API credentials using setup steps 2 to 4, then retire the legacy credentials once your 1mind team confirms the new connection works.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+- [6sense enrichment, security & privacy](/configuring/integrations/6sense-enrichment)
+- [Pre & post processing](/developers/pre-post-processing)
+- [CRM, MAP & web visitor identification](/configuring/integrations/crm-map-setup)
+
+For setup or technical questions, contact your 1mind CSM.
