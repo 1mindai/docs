@@ -1,19 +1,32 @@
 ---
 title: "Analytics & attribution"
-description: "Performance, influence, and reporting for your Superhumans."
-contentType: "reference"
+description: "Where to find each kind of reporting in 1mind: Superhuman performance, conversations, answer quality, signals and qualification, campaign attribution, pipeline influence, and data export to your own tools."
+contentType: "explanation"
 status: "published"
 ---
 
-## Overview
+<Warning>
+  **Draft, pending review.** This page is in review and may change before it's published.
+</Warning>
 
-[What analytics and attribution 1mind provides, conversation performance,
-influenced pipeline vs. closed-won, account-level drill-down. Fill from product
-and confirm exact metrics.]
+1mind reports on your Superhumans at several levels, from aggregate funnels down to a single conversation, and out to your CRM and data warehouse. Each area has its own page. Use the table to find the one that answers your question.
 
-## Planned detail
+| Your question | Where to look | What it shows |
+| --- | --- | --- |
+| How is my Superhuman performing overall? | [Analytics](/using/superhumans/analytics) | The Performance Overview: engagement and conversion funnels, conversation duration, voice versus chat, and an XLSX export |
+| Who did my Superhuman talk to, and what happened? | [Engagement: Conversation Explorer](/using/superhumans/engagement) | Conversations and accounts, with search, filters, saved views, and CSV or JSON export |
+| How good were the answers? | [Scorecard](/using/superhumans/scorecard) | Evaluated conversations scored on Style, Accuracy, Safety, and Instructions, plus knowledge and instruction gaps |
+| What are visitors asking about, and did they qualify? | [Signal Studio](/using/superhumans/signal-studio) | The Topics and Pain Points that tag each conversation, and the four Qualification outcomes |
+| Which campaign or page did a conversation come from? | [Deployment tracking](/using/deployments/tracking) | Campaign, placement, cookie, and local storage values captured on each conversation, and parameters added to links your Superhuman shares |
+| What pipeline and revenue did my Superhuman influence? | [Influence attribution](/configuring/integrations/salesforce/influence-attribution) | Influenced pipeline and revenue at the Workspace and Account level, from Salesforce |
+| How do I get this data into my own warehouse or BI tool? | [1mind Data API](/developers/data-api/overview) | Programmatic access to your conversation and integration report data |
 
-- Conversation performance and scoring
-- Pipeline and revenue influence
-- Account overview
-- Reporting access (including AI-native / MCP access, where applicable)
+## How the views fit together
+
+- **Analytics** counts sessions and unique visitors. **Conversation Explorer** lists the individual records behind them. **Scorecard** covers the conversations it evaluated, and you can configure how many are sampled. Because each view counts a different population, their totals don't always match.
+- **Signal Studio** defines the Topics, Pain Points, and Qualification outcomes that appear in Conversation Explorer. Edits apply to conversations processed after the change.
+- **Deployment tracking** and **Influence attribution** connect conversations to your own marketing and sales data. Tracking attaches campaign context to each conversation and tags the links your Superhuman shares. Influence attribution matches conversations to your Salesforce accounts and opportunities.
+
+## Compare like with like
+
+Each view has its own scope controls: environment (Sandbox or Production), date range, and deployment, where the view offers them. When you compare numbers across views, set the same scope in each.
