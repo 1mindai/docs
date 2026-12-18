@@ -24,6 +24,8 @@ been rebuilt and expanded:
 - **Meeting chat Q&A**: Attendees ask questions in the meeting chat and get expert answers without interrupting the conversation.
 - **Multilingual calls (Beta)**: Pick the language for each meeting; disclosures and chat replies are translated automatically.
 - **CRM briefings**: Attach the Salesforce or HubSpot account, opportunity, and contacts so it walks in knowing the deal.
+- **Standby by voice**: Call on your Superhuman by name to bring it in, and tell it to take a back seat to take the conversation back, without touching the console or the Remote.
+- **Smoother demos and visuals**: Ask for a specific demo step, pause for questions, revisit or continue. While Active, it shows slides and demo steps that fit the discussion and clears them as the topic moves on.
 - **A richer console**: Upcoming, Live, and History tabs with live statuses, co-hosts, invitees, briefing sheets, and summaries.
 
 <Note>
@@ -35,7 +37,7 @@ been rebuilt and expanded:
 ## What the Ride-Along Superhuman does
 
 - **Expert backup on every call**: Precise answers on security, architecture, integrations, and product capabilities, delivered the moment the question is asked.
-- **A polite participant, not a wildcard**: By default it joins silently and speaks only when invited. Your team decides, per meeting and even mid-meeting, how forward it should be.
+- **A polite participant, not a wildcard**: It speaks only as much as you want. In Standby it follows the conversation quietly and answers when someone calls on it by name. Your team decides, per meeting and even mid-meeting, how forward it should be.
 - **Aware of the whole meeting**: It hears each speaker as a distinct voice, sees shared screens, reads the meeting chat, and carries the briefing you gave it.
 - **An active presenter when you want one**: It can share slides, play product videos, and walk through live web content, while you keep hold-and-stop controls in the console.
 
@@ -170,11 +172,22 @@ record.
 | Mode | Behavior |
 | --- | --- |
 | **Silent** (default) | Won't speak at all. Still listens, watches shared screens, and can answer in the meeting chat if chat Q&A is on. The safest setting. |
-| **Standby** | Listens until activated by a wake word. Say its name to have it weigh in; it returns to listening afterward. Available on request for your workspace. |
+| **Standby** | Follows the conversation quietly while you lead. Call on it by name and it answers, then stays Active for follow-up questions until you send it back to Standby. |
 | **Active** | Actively participates, no wake words required. Jumps in on its own when it can add value. You can give it an opening introduction to deliver when it joins. |
 
+### Run the call in Standby
+
+We recommend starting calls in Standby. You lead, and your Superhuman joins in when you ask:
+
+- **Call on it by name**: "[Name], can you explain how that integration works?" It answers and stays Active for follow-up questions and conversation.
+- **Take the conversation back**: "[Name], take a back seat" or "Thanks, I'll take it from here." It returns to Standby until someone calls on it by name again.
+
+Anyone on the call can do this, without switching modes in the console or the Remote. Simply mentioning your Superhuman in conversation doesn't bring it in. Use Silent when you want it to stay quiet even when someone addresses it directly.
+
+If Standby isn't in your list of modes, ask your 1mind CSM to turn it on for your account.
+
 **Four ways to switch modes mid-call:** one click on the live meeting screen in
-the console; the [1mind Remote](/using/superhumans/ride-along/remote); chat commands (`/active`, `/standby`, `/silent`); or wake words in Standby. On Teams and Meet, start a chat command with the Superhuman's @mention, for example `@<Superhuman name> /active`.
+the console; the [1mind Remote](/using/superhumans/ride-along/remote); chat commands (`/active`, `/standby`, `/silent`); or by voice in Standby. On Teams and Meet, start a chat command with the Superhuman's @mention, for example `@<Superhuman name> /active`.
 
 ## Brief it like you would a colleague
 
@@ -197,8 +210,19 @@ follows multi-person conversations naturally.
 can speak to exactly what's on screen right now.
 
 **It can present, too.** It can share slide decks, play product videos, and walk
-through live web content. From the console, the organizer keeps control: **Hold
-content** pins the current slide, and **Stop sharing** ends the share immediately.
+through live web content. In a demo, ask it to show a specific step, pause for
+questions, revisit something, or continue the walkthrough. While Active, it can
+show slides and demo steps that fit the discussion on its own, then clear or
+replace them as the topic changes. Ask it to keep something on screen while you
+explain. From the console, the organizer keeps control: **Hold content** pins the
+current slide, and **Stop sharing** ends the share immediately.
+
+**It keeps interruptions short.** Simple requests, such as changing modes,
+removing a visual, or posting an available link in the chat, happen without a
+spoken confirmation.
+
+**It tailors answers to the account.** Where account history and meeting context
+are available, it uses them in its answers.
 
 **The meeting chat is a second channel.** With chat Q&A enabled, attendees get
 expert answers in chat without interrupting the speaker. The chat brain shares full
@@ -282,7 +306,7 @@ Give your Superhuman a file it doesn't already have, such as a one-pager or a sl
     pick the language, and add co-hosts.
   </Step>
   <Step title="Run the call your way">
-    Observe in Silent, wake it by name in Standby, or let it participate in Active.
+    Start in Standby and call on it by name, keep it quiet in Silent, or let it participate in Active.
     Steer it live through the console, the meeting chat, or the [1mind Remote](/using/superhumans/ride-along/remote).
   </Step>
   <Step title="Review afterwards">
@@ -300,7 +324,7 @@ Give your Superhuman a file it doesn't already have, such as a one-pager or a sl
 | Meeting locked | The host locked the meeting. Ask them to unlock it, then use Rejoin. |
 | Sign-in or registration required | The meeting requires authenticated/registered participants. Loosen that for this meeting, or use a guest-allowed link. |
 | Wrong password | The link's embedded passcode is missing or incorrect. Re-copy the full invite link including the passcode. |
-| Not speaking when expected | Check the engagement mode: Silent never speaks; Standby waits for its wake word. Switch to Active in the console or the 1mind Remote, or send `/active` in chat. On Teams and Meet, start the message with the Superhuman's @mention (`@<Superhuman name> /active`); without it, the command is ignored with no reply. |
+| Not speaking when expected | Check the engagement mode: Silent never speaks; Standby speaks only when someone calls on it by name. Switch to Active in the console or the 1mind Remote, or send `/active` in chat. On Teams and Meet, start the message with the Superhuman's @mention (`@<Superhuman name> /active`); without it, the command is ignored with no reply. |
 | No answers in the meeting chat | Chat Q&A may be off for this meeting or deployment. Flip the switch on the live meeting screen, or enable it when briefing. |
 | A chat command does nothing on Meet or Teams | Only hosts can send commands there, and the message must start with the @mention of the Superhuman. Check that the sender is a host in the console and that nothing comes before the mention. |
 | Can't reach the lobby of a Microsoft Teams meeting | The host's Teams organization may block meeting bots. Admitting or allowlisting the bot doesn't help. The host organization's IT admin needs to contact Microsoft. |
