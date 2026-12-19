@@ -6,11 +6,17 @@ status: "published"
 public: true
 ---
 
+<Info>
+  **In review (DOCS-8).** This page is rewritten to match the redesigned Knowledge Hub and is pending Product review. Remove this banner before publishing.
+</Info>
+
 **Knowledge Hub** is the workspace-level library for the content your Superhumans can use. Use it to add and organize sources, inspect versions, and control which Superhumans can access each document.
 
 <Note>Asset links (such as a document download) are signed and expire about an hour after they are generated. A link you copied earlier returns Access Denied once it expires; refresh the page or reopen the asset to get a working one. See [Troubleshooting](/configuring/troubleshooting).</Note>
 
-The related **Superhuman Knowledge** page is scoped to one Superhuman. Knowledge Hub owns the shared source; Superhuman Knowledge is where you review and change a Superhuman's access to it. One Knowledge Hub document can be reused instead of uploaded separately for every Superhuman.
+One document in Knowledge Hub can be used by many Superhumans, so you upload it once and give it to each Superhuman that needs it.
+
+{/* TODO (DOCS-8, Priyank Chhipa): is the redesigned Knowledge Hub on for every customer? If yes, the separate Superhuman Knowledge page retires and this page covers both. */}
 
 <Note>
   Keep three layers separate when reviewing a change:
@@ -21,22 +27,32 @@ The related **Superhuman Knowledge** page is scoped to one Superhuman. Knowledge
   A successful upload or refresh does not publish a release. Enabling a document changes the draft, not a frozen snapshot.
 </Note>
 
+## Find your way around
+
+- **View as:** see the whole workspace's library, or one Superhuman's knowledge in its **Sandbox** or **Production**.
+- **Tabs:** **All**, **Presentable** and **Featured**.
+- **Columns:** **Document**, **Status**, and **Used by**, which shows the Superhumans using each document.
+- **Filters:** **Type**, **Status**, **Tags**, **Source** and **Presentable**.
+
 ## Add knowledge
 
-Open Knowledge Hub, select **Add document**, and choose the source type.
+Select **Add knowledge** and choose:
+
+- **File upload:** upload files from your computer.
+- **Add from link:** add one web page, a whole website, or a list of links.
+- **Sync documents:** connect a knowledge system such as Google Drive, SharePoint or Notion. This opens **Integrations**.
+- **Add from workspace** (in a Superhuman view): give this Superhuman a document that's already in the library, instead of uploading it again.
 
 ### Upload a file
 
-Supported formats and limits:
+| Content type | Limit |
+| --- | --- |
+| PDF, Word and Notes | 100 MB |
+| PowerPoint | 200 MB |
+| Images | 20 MB |
+| Video | 1.5 GB |
 
-| Content type | Formats | Limit |
-| --- | --- | --- |
-| Documents | TXT, MD, DOCX, PDF | 100 MB; PDFs up to 500 pages |
-| Presentations | PPT, PPTX | 100 MB, up to 200 slides |
-| Images | JPG, PNG, GIF, WEBP | 20 MB |
-| Video | MP4, MOV, MKV, AVI, WEBM, M4V | 500 MB, up to 30 minutes |
-
-Do not rename a file extension to bypass a limit.
+Do not rename a file extension to get around a limit.
 
 ### Upload a video as a demo
 
@@ -44,50 +60,91 @@ A video works as a demo only if **Demo video** is ticked when you upload it. A v
 
 A demo video joins your Superhuman's list of demos, with a summary and trigger phrases. Once your Superhuman's changes are published, it can start the video as a demo in a conversation. An ordinary presentable video can only be shown. A demo video also has a **Loop video** option.
 
-1. In Knowledge Hub, select **Add knowledge → File upload** and choose the video file.
+1. Select **Add knowledge → File upload** and choose the video file.
 2. Mark the video **Presentable**. The **Demo video** option appears only on a video file marked Presentable.
 3. Tick **Demo video**. It starts unticked.
 4. Finish the upload.
 
 #### Fix a video that was uploaded without Demo video
 
-An existing upload can't be changed into a demo. Upload the video again with **Demo video** ticked. Once the new upload has finished processing, delete the original. Disabling it only removes it from one Superhuman. See [Destructive actions](#destructive-actions).
+An existing upload can't be changed into a demo. Upload the video again with **Demo video** ticked. Once the new upload has finished processing, delete the original. Removing it from a Superhuman only takes it out of that Superhuman. See [Remove or delete a document](#remove-or-delete-a-document).
 
-### Add from URL
+### Add from link
 
-Choose the smallest mode that fits: **Single URL** for one known page, **URL List** for a defined CSV set, or **Website Crawl** to discover linked pages from a starting URL. Add tags, set Presentable as needed, and choose weekly or monthly auto-refresh when the content changes. New URL sources default to **Non-presentable** (a non-presentable page can still inform an answer). A website crawl defaults to a 1,000-page limit, supports up to 5,000 URLs, respects the site's robots rules, and can be narrowed by path prefix, depth, domains, subdomains, language, and exclusion patterns.
+- **Website link:** add this page only, or the entire website.
+- **Links list:** upload a CSV of links.
 
-### Add from an integration
+Set auto-refresh to weekly or monthly if the content changes, mark the pages presentable or non-presentable, and add tags. A non-presentable page can still inform an answer. Use **Add to Superhumans** to add the pages to each chosen Superhuman's Sandbox, unpublished. See [Website crawling](/configuring/knowledge/website-crawling) for crawl options.
 
-Choose **Add integrations** for a connected knowledge system. The catalog includes Google Drive, Box, Dropbox, SharePoint/OneDrive, Highspot, Salesforce, Confluence, and Notion; connector setup lives under **Integrations**. The first sync imports the source set; later syncs process changes on a cadence. A successful sync confirms ingestion, not release.
+### Sync documents
 
-## Processing status
+Connector setup lives under **Integrations**. See [Integrations](/configuring/knowledge/integrations/overview). The first sync imports the source set, and later syncs pick up changes. A successful sync means the content is in the library, not that it's live.
 
-Status describes ingestion health, not environment availability: **Pending/Processing** (underway), **Completed** (ready for workspace and draft use), **Partially Succeeded** (some items succeeded), **Failed** (retry or re-upload after fixing the source), **Cancelled**. A **Completed** status still does not mean the source is in a Sandbox or Production release.
+## Status
 
-## Control which Superhumans can use a document
+Status describes processing, not where a document is live:
 
-1. Open the document's row actions and select **Manage Superhumans**.
-2. Enable or disable it per Superhuman and review the Sandbox/Production usage indicators.
-3. Use **Go to Superhuman Knowledge** to continue in that Superhuman's knowledge page.
+- **Processing:** the document is being read.
+- **Ready:** the document can be given to Superhumans.
+- **Failed:** fix the source, then re-ingest or upload it again.
+- **Needs attention:** open the document to see what to fix.
+- **Cancelled:** processing was stopped.
 
-Enable/disable updates the Superhuman's editable draft. If a Sandbox or Production badge remains after you disable a source, that frozen release still contains the version, publish a new Sandbox release and promote it.
+A **Ready** document still isn't in a Sandbox or Production release until you publish it.
 
-## Versions and usage
+## Edit a document
 
-Open a document's version details to review status, knowledge-entry count, last-updated date, Superhuman usage (with Sandbox/Production indicators), download, and archived versions. Environment indicators are the safest way to confirm where a version is in use, do not infer Production availability from a document's mere presence in Knowledge Hub. Replacing content creates a new version and retains the earlier one; drafts using the source receive the new current version, while published snapshots stay frozen until you publish and promote again.
+Select **Edit** on a document's row to change:
 
-## Destructive actions
+- **Name.** The file extension is kept.
+- **Presentable** or **Non-presentable.**
+- **Tags.**
+- **Replace file.** Upload a new file to make a new version. Use this instead of deleting and uploading again, so the document keeps its place in every Superhuman that uses it.
+
+Superhumans using the document get the new version in their Sandbox draft. Published releases keep the version they had until you publish and promote again. To go back, use **Release Management**.
+
+## Give a document to a Superhuman
+
+1. On the document's row, select **Manage Superhumans**.
+2. Choose the Superhumans that should use it. It's added to each one's Sandbox, unpublished.
+3. Publish the Superhuman's knowledge to Sandbox, test it, then promote it in **Release Management**.
+
+The row menu also has **Re-ingest**, to process a document again, and **Download** in the workspace view.
+
+## Remove or delete a document
 
 <Warning>
-  Deletion removes content rather than hiding it from one Superhuman, and there is no self-service recycle bin. Reverting a Superhuman release does **not** restore a deleted Knowledge Hub source.
+  Deleting removes the document from Knowledge Hub, not just from one Superhuman, and there's no recycle bin. Reverting a Superhuman release doesn't restore a deleted document.
 </Warning>
 
-To remove a source from only one Superhuman, **disable** its access instead of deleting. Before any deletion, download anything you may need and review every Sandbox and Production usage indicator. Deleting a website-crawl parent can remove its child pages; deleting the only version is effectively a document deletion. If recovery is required, contact support promptly.
+- **To take a document away from one Superhuman:** in **View as**, choose that Superhuman's **Sandbox**, then select **Remove from Sandbox** on the document's row. Publish and promote to take it out of Production.
+- **To delete it everywhere:** download anything you may need, check **Used by**, then select **Delete** on the document's row and confirm.
 
-## From source to Superhuman (recommended flow)
+{/* TODO (DOCS-8, Priyank Chhipa): confirm from Caitlin Stone's guide: deleting removes the document from every Superhuman's Sandbox while Production keeps it until the next promotion; a Featured document must be unpinned before it can be deleted; a document can have up to 20 tags. */}
 
-Add the source → organize with tags → check processing state → enable it for the intended Superhuman under **Manage Superhumans** → verify it in **Superhuman Knowledge** → publish the **Knowledge** component to Sandbox → validate in Sandbox → promote the complete snapshot through **Release Management**.
+## What not to upload
+
+Your Superhuman can use anything it can read, and may speak about it. We recommend you don't upload:
+
+- **Internal training and enablement material,** such as onboarding documents, sales methodology, objection handling, discovery questions and internal positioning.
+- **Prospect call transcripts.** They carry a high risk of sharing one prospect's details with another.
+- **Brand guidelines.**
+- **Ordinary videos for Ride-Along,** unless they're marked non-presentable.
+
+{/* TODO (DOCS-8, Priyank Chhipa): confirm this list. It comes from a CSM's Slack guidance, worded here as recommendations. */}
+
+## From source to Superhuman
+
+Add the document → tag it → check it's **Ready** → give it to the Superhumans that need it → publish their knowledge to Sandbox → test in Sandbox → promote through **Release Management**.
+
+## Troubleshooting
+
+| What you see | What to check |
+| --- | --- |
+| The document shows **Failed** | Fix the source file, then select **Re-ingest**, or upload it again. |
+| The Superhuman doesn't use a new document | Check **Used by**. The document must be given to that Superhuman and published, then promoted for Production. |
+| A link to a document says Access Denied | Asset links expire about an hour after they're made. Refresh the page to get a new one. |
+| A removed document still shows in Production | Production keeps the last promoted release. Publish and promote again. |
 
 ## Related
 
