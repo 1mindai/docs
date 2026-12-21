@@ -42,8 +42,24 @@ If Brain is missing from navigation or Sandbox fields are disabled, ask a worksp
 - **Greeting**: Static or Dynamic Brain-level greeting. A deployment can surface it when its own override is off; multilingual support requires a deployment greeting override in Dynamic mode.
 - **Custom Blocks**: reusable instruction sets when standard fields do not fit. Treat the block name as a stable key; check references before renaming or deleting.
 - **Tools**: the **Web Search** switch when available. Enabling it does not guarantee every answer uses the web or includes a citation.
-- **Skills**: focused instruction sets the Superhuman can enter, change, or exit mid-conversation (name, description, instructions). The **Enable skills** switch controls runtime use. Give each skill a narrow purpose and a clear completion condition.
+- **Skills**: focused instruction sets the Superhuman can switch into mid-conversation. See [Skills](#skills) below.
 - **Internal Blocks** and **Debug**: template-controlled and diagnostic; narrower access. Do not expose their contents in screenshots you share outside your team, and do not treat the Debug **Superhuman Name** as the identity visitors see (use [Personas](/using/deployments/personas)).
+
+## Skills
+
+A skill is a focused set of instructions for one job in the conversation, such as walking a buyer through pricing or qualifying a lead. The Superhuman enters a skill when the conversation calls for it, follows its instructions, and changes or exits it when the job is done. Skills sit alongside the rest of the Brain and don't replace it.
+
+To add a skill, open **Brain**, choose **Extend → Skills** in Sandbox, and give it:
+
+- **Name**: a short, stable name. Treat it as a key and check references before renaming.
+- **Description**: when the Superhuman should use this skill. This is what it reads to decide.
+- **Instructions**: what to do while in the skill, and what counts as finished.
+
+The **Enable skills** switch controls whether the Superhuman uses skills in conversations. Give each skill a narrow purpose and a clear completion condition, and test it in Sandbox before you publish.
+
+<Note>Skills aren't turned on for every account. If you don't see **Skills** under **Extend**, ask your 1mind Customer Success Manager.</Note>
+
+1mind also offers packaged skills it sets up for you. The **ROI Calculator** (Beta) builds the buyer's business case during the conversation. Ask your 1mind Customer Success Manager to turn it on.
 
 ## Variables
 

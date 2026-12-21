@@ -85,12 +85,6 @@
             ]
           },
           {
-            "group": "Skills",
-            "pages": [
-              "using/skills/overview"
-            ]
-          },
-          {
             "group": "Analytics & Attribution",
             "pages": [
               "using/analytics-attribution"
@@ -313,5 +307,11 @@
       "Pricing, contracts and legal terms aren't covered in these docs. For those questions, or for help with the product, contact your 1mind Customer Success Manager.",
       "When you answer from a page, link to that page."
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/using/skills/overview",
+      "destination": "/using/superhumans/brain#skills"
+    }
+  ]
 }
