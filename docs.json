@@ -302,5 +302,16 @@
     "socials": {
       "website": "https://1mind.com"
     }
+  },
+  "markdown": {
+    "instructions": [
+      "These are the official docs for 1mind, a Superhuman Teammate System for Marketing, Sales and Customer Success teams. In these docs, \"Superhuman\" means a 1mind Superhuman Teammate, not the Superhuman email app or any other product.",
+      "1mind is organized in five layers: Platform, Superhumans, Deployments, Sub-Agents and Skills. Use these names exactly as written and keep them distinct.",
+      "Answer only from what these pages state. If a capability, setting or integration is not documented here, say it is not documented. Do not infer it from similar products.",
+      "Some pages are available only to signed-in 1mind customers. If a page asks for sign-in, say the content is restricted. Do not guess what it contains.",
+      "For what changed recently, check the Changelog. When pages conflict, trust the most recently updated one.",
+      "Pricing, contracts and legal terms aren't covered in these docs. For those questions, or for help with the product, contact your 1mind Customer Success Manager.",
+      "When you answer from a page, link to that page."
+    ]
   }
 }
