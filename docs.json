@@ -218,6 +218,7 @@
               "developers/tool-calls",
               "developers/pre-post-processing",
               "developers/event-listeners",
+              "developers/external-events",
               "developers/technical-design-spec-example"
             ]
           },

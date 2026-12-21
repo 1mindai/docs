@@ -45,7 +45,7 @@ Use this reference when something in the portal is missing, unavailable, out of 
 
 ## Integrations and events
 
-- **An external event is rejected**: confirm the webhook URL and secret belong to the intended workspace, send the secret in the Authorization header, and check the top-level `event`, `externalSessionId`, and `payload` fields.
+- **An external event is rejected**: send the token in the `x-api-key` header, send the request while the conversation is still live, and check the top-level `event`, `payload`, and exactly one of `externalSessionId` or `sessionId`. See [External events](/developers/external-events#when-a-request-is-refused) for what each status means.
 - **A vendor event listener does not fire**: review Event Name, Vendor/Source, Allowed Origin Domains, and the Superhuman Instruction; ensure the incoming origin is explicitly allowed and the event name matches exactly.
 - **Developer SDK callbacks do not run**: confirm the deployment launcher is loaded before using the SDK namespace, and register the relevant callback.
 
