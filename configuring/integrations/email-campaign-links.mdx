@@ -1,0 +1,80 @@
+---
+title: "Pass email campaign values to a Superhuman"
+description: "Send values from an email campaign, such as the campaign's goal or who the recipient is, through a link to a Superhuman so it can personalize the conversation."
+contentType: "how-to"
+status: "draft"
+---
+
+<Info>
+  **In review (DOCS-53).** This page is new and pending Services review. Remove this banner before publishing.
+</Info>
+
+A Superhuman can open a conversation already knowing which campaign brought the visitor and who they are. The values travel in the link in your email. This page shows the path from end to end: the email link, the landing page, and how the values reach the Superhuman.
+
+## How it works
+
+1. Your email contains a link to a landing page on your site.
+2. Your email platform fills the link's URL parameters with merge fields for each recipient, such as the campaign's goal or a recipient ID.
+3. The landing page has the Superhuman embedded. When the visitor arrives, 1mind reads the URL parameters as the conversation starts.
+4. The Superhuman uses the values you've chosen to personalize the conversation, and keeps the rest with the conversation as metadata.
+
+The Superhuman runs on the landing page, not inside the email. Email clients don't run the launcher script.
+
+## 1. Set up the landing page
+
+Embed the Superhuman on the page the email links to. See [Website embed & script installation](/configuring/integrations/website-embed).
+
+## 2. Add merge fields to the email link
+
+Put your email platform's merge fields into the link's URL parameters. For example:
+
+```text
+https://www.example.com/demo?utm_source=email&utm_campaign=q1_launch&goal=book_demo&rid={{recipient_id}}
+```
+
+The merge-field syntax, shown here as `{{recipient_id}}`, depends on your email platform. Agree the parameter names with 1mind before the campaign goes out, so they match what the Superhuman is set up to read.
+
+## 3. Keep personal information out of the link
+
+Links get forwarded, logged and stored in browser history. Where you can, pass an identifier rather than raw personal details:
+
+- Use a recipient or contact ID from your CRM or marketing platform instead of an email address. A hashed identifier also works.
+- 1mind can look up the matching record in your CRM or marketing platform before the conversation starts, so the Superhuman still knows the contact. See [CRM, MAP & web visitor identification](/configuring/integrations/crm-map-setup).
+
+## 4. Decide what the Superhuman says and what it only records
+
+Not every value should be spoken. For each parameter, decide whether it is:
+
+- **A conversation value.** The Superhuman uses it in the conversation, such as the campaign's goal or the recipient's first name.
+- **Metadata only.** It's stored with the conversation but never spoken, such as a campaign ID or a lead-scoring value.
+
+Share this list with 1mind so the conversation is set up to use the right values. The same split applies to [form values passed behind a form](/configuring/integrations/behind-the-form).
+
+## Attribution and personalization are separate setups
+
+- **Attribution** answers which campaign drove a conversation. Capture UTM parameters with the deployment's **Campaign** tracking, so they're saved with each conversation for reporting. See the tracking step in [Create & configure a deployment](/using/deployments/create-and-configure).
+- **Personalization** changes what the Superhuman says. A value is used in the conversation only when it's set up as a conversation value.
+
+A UTM parameter can serve both purposes, but it needs both setups.
+
+## Who does what
+
+| You | 1mind Services |
+| --- | --- |
+| Build the landing page and embed the Superhuman | Agree the parameter names with you |
+| Add merge fields to the email links | Set up the Superhuman to read the parameters as the conversation starts |
+| List each value as spoken or metadata only | Map values into the conversation, and set up any CRM or marketing platform lookup |
+| Send a test email to yourself and click through | Check a test conversation picks up the values |
+
+## Test before you send
+
+1. Send the campaign email to yourself.
+2. Click the link and confirm the landing page URL carries your parameters with real values, not empty merge fields.
+3. Start a conversation and check the Superhuman uses the conversation values.
+4. Confirm the conversation shows the campaign values in 1mind reporting.
+
+## Related
+
+- [Behind-the-Form setup](/configuring/integrations/behind-the-form)
+- [Pre & post processing](/developers/pre-post-processing)
+- [Oracle Eloqua](/configuring/integrations/eloqua), including the email and campaign follow-up use case
