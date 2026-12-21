@@ -70,16 +70,16 @@ For full control, call `onemind.v1.startConversation()` from your own script:
 <button onclick="onemind.v1.startConversation()">Talk to our AI guide</button>
 ```
 
-If a visitor clicks before the widget has finished loading, the call throws `Error: onemind: widget is not loaded yet`. Wrap the call so the button never fails silently, then retry after a short delay or show a fallback:
+`startConversation()` returns a promise. If the conversation can't start, the promise is rejected rather than throwing, so a plain `try`/`catch` around the call doesn't see the failure. Await the call inside `try`/`catch` so the button never fails silently, then retry after a short delay or show a fallback:
 
 ```html
 <button id="talk-to-guide">Talk to our AI guide</button>
 <script>
-  document.getElementById("talk-to-guide").addEventListener("click", () => {
+  document.getElementById("talk-to-guide").addEventListener("click", async () => {
     try {
-      onemind.v1.startConversation()
+      await onemind.v1.startConversation()
     } catch (error) {
-      // The widget isn't loaded yet. Retry shortly, or show a fallback.
+      // The conversation couldn't start. Retry shortly, or show a fallback.
     }
   })
 </script>
