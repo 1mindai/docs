@@ -91,6 +91,18 @@ When a site blocks the crawler at the starting page, the crawl can still show **
 2. If the page opens normally, the site is likely blocking automated crawlers.
 3. Contact your 1mind CSM with the starting URL and the time of the crawl. 1mind can set the crawler to identify itself with the user agent `1MindCrawler-1.0` for your domain, so your IT or web team can allow it in their firewall or bot-protection rules. 1mind doesn't crawl from fixed IP addresses, so allowlisting by IP isn't an option.
 
+## Check whether crawl traffic is 1mind's
+
+If your web or IT team sees automated traffic on your site and asks whether it's 1mind's, compare its timing with your crawl schedule.
+
+1. In the **Knowledge Hub**, open the website. Its detail page shows when it was last refreshed and when the next refresh is scheduled.
+2. Compare those times with the traffic in your site's logs. A manual **Re-ingest** also runs a crawl, so check whether anyone on your team selected it.
+3. If the times don't match, the traffic isn't from a scheduled 1mind crawl.
+
+In your logs, 1mind's crawler names itself **OneMindBot** when it requests your `robots.txt` file. Its page requests use a standard browser name. To have it identify itself on every request, ask your 1mind CSM to set the `1MindCrawler-1.0` user agent for your domain.
+
+{/* TODO (DOCS-80, Priyank Chhipa): confirm the detail page's last and next refresh times in the live console, and that the page can name OneMindBot and the browser name on page requests. */}
+
 ## Gated content and files
 
 Gated or login-only pages can't be crawled. For that content, either un-gate the pages and crawl them, or add the files to the Knowledge Hub directly with **Add knowledge → File upload**, or connect the system they live in with **Sync documents**.
