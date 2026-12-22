@@ -179,7 +179,17 @@ To remove the integration:
 2. In Marketo, go to **Admin → LaunchPoint** and deactivate or delete the 1mind service.
 3. Optionally, go to **Admin → Users & Roles → Users** and deactivate the 1mind API-only user.
 
+Disconnecting in the Console deletes the credentials 1mind stores for that connection, unless another connection shares them. If a workflow still uses the connection, change the workflow first, or Disconnect is refused.
+
 After you disconnect, new conversations no longer sync to Marketo. Existing Person field values and activities stay in Marketo.
+
+### Revoke 1mind's access yourself
+
+Steps 2 and 3 each work on their own. Deactivating or deleting the 1mind LaunchPoint service, or deactivating the API-only user, cuts off 1mind's access from inside Marketo without contacting 1mind. An access token already issued can keep working for up to 1 hour; after that, 1mind can't get a new one.
+
+To audit activity, go to **Admin → Integration → Web Services** and click the 7-day request count. It shows the number of calls per API user, not individual calls.
+
+1mind also deletes the credentials it stores for a connection when you ask. Contact your 1mind Customer Success Manager.
 
 ## Troubleshooting
 

@@ -169,7 +169,20 @@ To remove the integration:
 1. In the 1mind Console, go to **Workspace → Integrations**, open the HubSpot connection, and click **Disconnect** on each environment's tile.
 2. In HubSpot, delete the 1mind Service Key or private app. This permanently revokes its access.
 
+Disconnecting in the Console deletes the credentials 1mind stores for that connection, unless another connection shares them. If a workflow still uses the connection, change the workflow first, or Disconnect is refused.
+
 After you disconnect, new conversations and meetings no longer sync to HubSpot. Existing records and property values stay in HubSpot.
+
+### Revoke 1mind's access yourself
+
+Step 2 works on its own. Deleting the 1mind Service Key or private app in HubSpot cuts off 1mind's access without contacting 1mind, and the token stops working on its next request.
+
+To audit 1mind's API activity in HubSpot:
+
+- **Service Key:** go to **Development → Keys → Service keys**, open the key, then **View logs**.
+- **Private app:** go to **Development → Legacy apps**, open the app, then **Logs** (past 30 days).
+
+1mind also deletes the credentials it stores for a connection when you ask. Contact your 1mind Customer Success Manager.
 
 ## Troubleshooting
 
