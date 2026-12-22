@@ -1,0 +1,103 @@
+---
+title: "External events"
+description: "Send events and data from your own systems, such as a form tool or scheduler, into a live Superhuman conversation."
+contentType: "reference"
+status: "draft"
+---
+
+<Warning>
+  Pending review. This page is a draft for accuracy review and isn't final.
+</Warning>
+
+## What it is
+
+External events let your own systems tell a Superhuman that something happened while a conversation is live. For example, when a visitor submits a form or books a meeting in a tool outside 1mind, that tool sends an event to 1mind, and the Superhuman can use it on its next turn.
+
+Use **External events** when the event comes from a server or another system and you can send an HTTPS request. Use [Event listeners](/developers/event-listeners) when a vendor's script on your page emits a window event in the visitor's browser.
+
+You set this up yourself in the console. Your 1mind Services team can help if you'd like.
+
+## Where to find it
+
+Open **Integrations** in the console and select the **External Events** tab, next to **Event Listeners**. The tab shows:
+
+- the webhook URL your systems send events to;
+- your secret tokens;
+- the request format;
+- **Event Definitions**, where you define each event.
+
+Anyone with write access to integrations can create and delete tokens.
+
+## Create a token
+
+1. On the **External Events** tab, create a token. Create one per sending system, so you can delete one without affecting the others.
+2. Copy the token right away. It's shown only once.
+3. Store it in the sending system as a secret.
+
+One token covers your whole account, Sandbox and Production alike.
+
+Deleting a token immediately breaks anything still using it.
+
+## Define your events
+
+Events aren't a fixed list. In **Event Definitions**, give each event a name, a description, and the payload fields it carries. Then enable the event for each Superhuman that should receive it.
+
+Which events are enabled depends on the environment, so enable the event in Sandbox to test it and in Production for live conversations.
+
+## Send an event
+
+Send a `POST` request with a JSON body:
+
+```bash
+curl -X POST https://interaction.1mind.com/platform/api/v1/webhook-events \
+  -H "x-api-key: $EXTERNAL_EVENTS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"event": "form_submitted", "externalSessionId": "abc-123", "payload": {"plan": "enterprise"}}'
+```
+
+| Part | What to send |
+| --- | --- |
+| URL | `https://interaction.1mind.com/platform/api/v1/webhook-events`. Sandbox uses the same URL. |
+| Header | `x-api-key: <your token>`. No other header carries the token. |
+| `event` | The event's name, as defined in **Event Definitions**. |
+| `payload` | The event's fields, matching its definition. |
+| `externalSessionId` | Your own ID for the conversation, when your page started the conversation with one. This is the usual case for form tools and schedulers. |
+| `sessionId` | 1mind's own ID for the conversation. |
+| `forceTurn` | Optional. Set to `false` so the Superhuman doesn't speak right away for this event. |
+
+Send exactly one of `externalSessionId` or `sessionId`. Field names are case-sensitive and must match the table exactly. Don't use query parameters.
+
+{/* TODO: blocked on Alex Quin: how a page reads 1mind's sessionId to send it back. */}
+
+A successful request returns:
+
+```json
+{"success": true, "message": "Event processed successfully", "logId": "<uuid>"}
+```
+
+Which environment applies depends on the conversation: an event sent to a Sandbox conversation uses the Sandbox event definitions.
+
+## What the Superhuman does with an event
+
+- The event is added to the conversation history, so the Superhuman sees it on its next turn.
+- The Superhuman speaks right away only when an event listener set to respond immediately is set up for that event. Send `forceTurn: false` to turn that off for one event.
+- The latest value of each event is kept in the conversation variable `ext_event_latest_<event>`, which you can reference in your Superhuman's instructions.
+
+## When a request is refused
+
+| Status | What it means |
+| --- | --- |
+| 401 | The `x-api-key` header is missing, or the token is invalid or deleted. |
+| 403 | The conversation belongs to another account, the event isn't enabled for that Superhuman in that environment (the response lists the enabled events), or the account is suspended. |
+| 404 | No conversation matches the ID you sent. |
+| 409 | More than one conversation has that `externalSessionId`. |
+| 400 | The conversation has already ended. This is the most common refusal: send events while the conversation is live. |
+| 422 | The body is missing `event` or `payload`, has both `externalSessionId` and `sessionId` or neither, or uses a field name spelled differently from the table. |
+| 500 | Often a payload that doesn't match the event's definition. Check the payload fields against **Event Definitions**. |
+
+## Related
+
+- [Event listeners](/developers/event-listeners)
+- [Pre & post processing](/developers/pre-post-processing)
+- [Embedding forms & calendars](/configuring/integrations/embedding-forms-calendars)
+- [Troubleshooting](/configuring/troubleshooting)
