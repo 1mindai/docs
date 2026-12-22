@@ -106,27 +106,29 @@ Your 1mind contact can confirm on their end that API calls into your org are suc
 
 ## Revoke 1mind's access
 
-<Info>
-  **In review (DOCS-37).** This section is new and pending security review. Remove this banner before publishing.
-</Info>
+You can cut off 1mind's access yourself. Any one of these works on its own, and the last three happen entirely in Salesforce:
 
-You can cut off 1mind's access from inside Salesforce, without contacting 1mind. Any one of these works on its own:
-
-- **Revoke the tokens.** In **Setup → Connected Apps OAuth Usage**, find the 1mind app and revoke its tokens.
+- **Disconnect in the 1mind Console.** In **Workspace → Integrations**, open the connection and click **Disconnect**. This deletes the credentials 1mind stores for that connection, unless another connection shares them. If a workflow still uses the connection, change the workflow first, or Disconnect is refused.
+- **Revoke the tokens.** In **Setup → External Client Apps OAuth Usage**, find the 1mind app and revoke its tokens.
 - **Block or uninstall the app.** Block the 1mind External Client App, or uninstall the **1mind Integration Client** package (see [Uninstalling](#uninstalling)).
 - **Freeze or deactivate the integration user** the connection runs as.
 
-It takes effect at once: 1mind's next API call fails. To audit activity, use **Setup → Login History** and **Connected Apps OAuth Usage**.
+It takes effect at once: 1mind's next API call fails.
+
+To audit activity, **Setup → Login History** shows the integration user's logins. For API calls, use **Setup → Security → Event Monitoring → Event Log Browser** with event type **API Total Usage**. Without the Event Monitoring add-on, it covers the last 24 hours, on editions that support it.
 
 Account Engagement (Pardot) uses the same app and integration user, so these steps cut off both.
+
+1mind also deletes the credentials it stores for a connection when you ask. Contact your 1mind Customer Success Manager.
 
 ## Uninstalling
 
 To remove the integration:
 
-1. Ask your 1mind contact to revoke access from 1mind's side.
-2. In Salesforce: **Setup → Installed Packages**, next to **1mind Integration Client**, click **Uninstall**.
+1. In Salesforce: **Setup → External Client Apps OAuth Usage**, find the 1mind app and revoke its tokens. Uninstalling stops new authorizations; revoking the tokens also ends existing access.
+2. **Setup → Installed Packages**, next to **1mind Integration Client**, click **Uninstall**.
 3. Follow the uninstall prompts. Salesforce removes the External Client App and all package components.
+4. Optionally, ask your 1mind Customer Success Manager to delete the credentials 1mind stores.
 
 ## Troubleshooting
 
