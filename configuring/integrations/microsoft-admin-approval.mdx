@@ -11,7 +11,7 @@ This is a Microsoft tenant setting, **not** an SSO problem.
 
 ## What the rep sees
 
-When the rep connects Outlook in **Profile → Scheduling and meetings**, Microsoft may show an access-request message instead of completing the connection. Whether the rep sees a **request-approval button** depends on the tenant: if the admin has enabled Microsoft's admin-consent workflow, the rep submits the request with that button and it routes to the company's Microsoft admin. If that workflow is not enabled, there is no button, and the rep contacts their IT team directly. Either way, the rep cannot approve it themselves.
+When the rep connects Outlook in **Settings → Personal → Scheduling & Meeting**, Microsoft may show an access-request message instead of completing the connection. Whether the rep sees a **request-approval button** depends on the tenant: if the admin has enabled Microsoft's admin-consent workflow, the rep submits the request with that button and it routes to the company's Microsoft admin. If that workflow is not enabled, there is no button, and the rep contacts their IT team directly. Either way, the rep cannot approve it themselves.
 
 ## How the Microsoft admin approves
 
@@ -31,12 +31,16 @@ An admin cannot connect calendars on a rep's behalf. Connections are per rep. So
 
 ## Permissions the connection requests
 
-Customer IT and security teams often ask which Microsoft permissions the connection requests. The connection requests these Microsoft Graph permissions:
+Customer IT and security teams often ask which Microsoft permissions the connection requests. The connection requests these four, and they match what your Microsoft admin sees on the consent screen:
 
+- **openid**: sign the rep in with their Microsoft account
+- **offline_access**: keep the connection active without re-signing in
 - **Calendars.ReadWrite**: read and write the rep's calendar to check availability and create events
 - **User.Read**: read the rep's basic profile
-- **offline_access**: keep the connection active without re-signing in
-- **OnlineMeetings.ReadWrite**: create Teams meetings for scheduled calls (required when the app calls `POST /me/onlineMeetings`)
+
+The connection doesn't request a separate online-meetings permission. When a meeting needs a Teams link, 1mind adds it to the calendar event it creates, which **Calendars.ReadWrite** covers.
+
+{/* TODO (DOCS-104, Vishal Sharma): confirm these four are the full list on the consent screen today. DOCS-18 listed OnlineMeetings.ReadWrite; the code leaves it out on purpose. */}
 
 ## Related
 
