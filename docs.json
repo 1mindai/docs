@@ -274,12 +274,6 @@
     "href": "https://1mind.com"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:support@1mind.com"
-      }
-    ],
     "primary": {
       "type": "button",
       "label": "1mind.com",
