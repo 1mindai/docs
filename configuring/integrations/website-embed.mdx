@@ -222,14 +222,64 @@ In the above example, we are skipping the home page (`/`) and the about us page 
 
 Because one page carries one deployment, do not add a second deployment to change how a page looks or behaves. Use one of these instead.
 
-**Page awareness (one deployment, per-page overrides).** Page awareness lets a single deployment, running on every page, vary parts of its experience per page. This is the supported way to make one page differ from another without a second deployment. Page awareness is configured in the Console on the deployment.
-
-{/* TODO (DOCS-25, blocked on Product): link to the Page awareness docs page once it is published, and confirm the exact list of what a per-page override can and cannot change plus the console path. Until then this pointer stays plain text. */}
+**Page awareness (one deployment, per-page overrides).** Page awareness lets a single deployment, running on every page, change its welcome per page: rotating titles, teaser pop-up, CTA copy, topics, and whether it starts minimized. This is the supported way to make one page differ from another without a second deployment. See [Page awareness](/using/deployments/page-awareness).
 
 **When page awareness does not fit.** If pages need genuinely different setups (an embed on one page and a widget on another, or different personas or flows per page), keep the second deployment off the pages it should not run on. Two ways to do this:
 
 - A per-page trigger or exclusion in your tag manager, so each deployment's script loads only on its intended pages (see [Adding Exceptions](#6-adding-exceptions-excluding-pages) above).
 - The console's **Blocked pages** on a deployment's Access tab, which keeps that deployment from launching on the pages you list, from 1mind's side, without relying on your script or tag manager. On a single-page site, Blocked pages applies only to the first page loaded.
+
+### Load a different deployment on each section of your site
+
+Use this when whole sections of your site need a different greeting, persona or flow, and every other page should use a general deployment. Page awareness can't vary those per page, so each section gets its own deployment, and one script picks the right one from the page's address.
+
+1. **List your sections and their deployments.** For each section, note its path (such as `/pricing`) and the launcher URL of the deployment it should load. Pick one deployment as the catch-all for every page that isn't in a section.
+2. **Copy the router below and fill it in.** Put exact-page exceptions first, then sections, then the catch-all. The router checks the rules in order and uses the first one that matches.
+3. **Remove every other 1mind launcher script from your site.** The router replaces them, so no page loads two deployments.
+4. **Add the router once, on every page.** Use one tag in your tag manager that fires on all pages, or add it to your site's `<head>`.
+5. **Check each section.** After you publish, open one page from each section, and one page outside them, in a private or incognito window, and confirm the right Superhuman appears.
+
+```html
+<!-- 1mind section router -->
+<script>
+(function () {
+  var path = window.location.pathname.replace(/\/+$/, '') || '/';
+  var launcherUrl;
+
+  // Exact-page exceptions first, before the broader section rules
+  if (path === '/pricing/enterprise') {
+    launcherUrl = 'https://launcher.1mind.com/YOUR_ENTERPRISE_DEPLOYMENT';
+  }
+
+  // A section: the section page and everything under it
+  else if (path === '/pricing' || path.startsWith('/pricing/')) {
+    launcherUrl = 'https://launcher.1mind.com/YOUR_PRICING_DEPLOYMENT';
+  }
+
+  // Another section
+  else if (path === '/resources' || path.startsWith('/resources/')) {
+    launcherUrl = 'https://launcher.1mind.com/YOUR_RESOURCES_DEPLOYMENT';
+  }
+
+  // Catch-all for every other page
+  else {
+    launcherUrl = 'https://launcher.1mind.com/YOUR_GENERAL_DEPLOYMENT';
+  }
+
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = launcherUrl;
+  s.setAttribute('data-display_mode', 'widget');
+  document.head.appendChild(s);
+})();
+</script>
+```
+
+- Replace each `YOUR_..._DEPLOYMENT` URL with the launcher URL from that deployment. Add or remove `else if` blocks to match your sections.
+- The router ignores a trailing slash, so `/pricing/` and `/pricing` match the same rule.
+- The example loads each deployment as a widget. For an embed, remove the `data-display_mode` line and add the embed `<div>` from [Placement](#2-placement) to the pages that use it.
+- This router suits sites where each page loads fully. On a single-page site, where moving between pages doesn't reload the browser, it runs only on the first page a visitor opens, and that page's deployment stays for the whole visit. Running the router again on in-app navigation doesn't switch it. Ask your 1mind CSM before using it there.
+
 
 ## 7. Example Usage in HTML
 
@@ -290,7 +340,7 @@ If you encounter any issues:
 - **Check the console:** Open your browser's developer console to see any error messages that may provide more insight.
 - **Check Deployment ID:** Ensure your deployment ID is correct for sandbox or production respectively.
 - **Verify attribute names:** Ensure your custom data attributes are correctly defined.
-- **Reach out to support:** If issues persist, please contact our support team at [support@1mind.com](mailto:support@1mind.com).
+- **Contact your Customer Success Manager:** If issues persist, contact your 1mind Customer Success Manager.
 
 ### Microphone blocked by your website's Permissions-Policy header
 

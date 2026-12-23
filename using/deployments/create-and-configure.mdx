@@ -1,9 +1,8 @@
 ---
 title: "Create & configure a deployment"
-description: "Create a deployment in the 1mind Console and configure its appearance, content, privacy, tracking, and launcher, then test and promote to production."
+description: "Create a deployment in the 1mind Console and configure its appearance, content, privacy, tracking, and launcher, then test and publish it."
 contentType: "how-to"
 status: "published"
-public: true
 ---
 
 A **deployment** is a configured instance of a Superhuman, same brain, knowledge,
@@ -12,12 +11,12 @@ embed configuration, privacy policy, suggested topics, UTM tracking, and launche
 script. It's the presentation layer.
 
 Every deployment has two states: **Sandbox** (safe editing; changes isolated) and
-**Production** (live; tabs become read-only after promotion).
+**Production** (live). Select **Save** to keep a change in Sandbox, and **Publish** to make saved changes live.
 
 <Note>Rule of thumb: same role + same knowledge base = one Superhuman, add a deployment. If either differs, create a new Superhuman.</Note>
 
 <Info>
-  **In review (DOCS-61).** Sections 1, 2, 6, 7, 8 and the FAQ are updated to match the console and are pending review. Remove this banner before publishing.
+  **In review (DOCS-61).** Sections 1, 2, 6, 7, 8, 9 and the FAQ are updated to match the console and are pending review. Remove this banner before publishing.
 </Info>
 
 ## Prerequisites
@@ -96,6 +95,8 @@ Where the conversation starts depends on the layout:
 
 The experience never opens in Fullscreen on its own. Visitors choose Fullscreen themselves.
 
+For everything else visitors see during the conversation, including shared content, turning the video off, and mobile, see [What visitors see](/using/deployments/what-visitors-see).
+
 Widget v2 deployments start from the **Pro** template (available in two sizes) or **Compact**.
 
 #### Turn it on
@@ -104,7 +105,7 @@ Widget v2 deployments start from the **Pro** template (available in two sizes) o
 2. Under **Layout**, select the **New launches** tab, then **Widget v2** or **Embedded v2**.
 3. Widget only: choose the **Experience type**, **Side-panel** or **Hover** (see below).
 4. Check that **Allow layout switching during conversation** is on. It's on by default, and it lets visitors move between every view. If you turn it off, visitors stay in the layout the conversation starts in.
-5. **Save**, test on your staging site, then **Promote to Production**.
+5. **Save**, test on your staging site, then **Publish**.
 
 #### Side-panel or Hover (widget only)
 
@@ -122,7 +123,7 @@ Choose **Hover** if your site has any of these, because Side-panel doesn't adjus
 With Side-panel, a cookie banner can overlap the side-panel until the visitor dismisses it.
 
 <Warning>
-  Test on a staging site or a hidden test page before you promote to Production. Layout issues often show up only on a specific site.
+  Test on a staging site or a hidden test page before you publish. Layout issues often show up only on a specific site.
 </Warning>
 
 <Tip>
@@ -155,6 +156,7 @@ With Side-panel, a cookie banner can overlap the side-panel until the visitor di
 - **Privacy policy**: enter your privacy policy text (widget and/or in-experience/persistent disclaimer, with optional dismissal).
 - **Smart actions**: the action buttons and suggested topics visitors see before and during a conversation. See [Smart actions](#smart-actions) below.
 - **Session settings**: display mode, inactivity/warning/idle timers (defaults are usually fine).
+- **Remember user**: under **Advanced**, remember returning visitors across sessions. While it's on, the launcher writes a tracking cookie; see [Cookie behavior](/configuring/integrations/cookie-behavior).
 - **Language & greeting**: off by default. Enable **Multilingual support** if needed (greeting must be Dynamic when on). **Greeting override** lets you replace the trained greeting (Static = exact phrase; Dynamic = instructions).
 
 ### Smart actions
@@ -204,7 +206,7 @@ Drag items to reorder them, or switch an item off to keep it in the list without
 | Suggested topics in the conversation | 4 | 4 |
 | Action buttons in the conversation | 2 | 2 |
 
-Adding an item doesn't save the deployment. Select **Save**, check the preview, test on your staging site, then **Promote to Production**. Nothing reaches visitors until you promote.
+Adding an item doesn't save the deployment. Select **Save**, check the preview, test on your staging site, then **Publish**. Nothing reaches visitors until you publish.
 
 ## 5. UTM tracking
 
@@ -219,7 +221,7 @@ The **Launch Settings** tab has two parts.
 
 **Access** controls where the deployment runs:
 
-- **Allowed domains**: choose **Allow all domains**, or **Specific domains only** and list every domain where it may run, including staging and preview sites. Even if the script is embedded elsewhere, it won't load on a domain outside this list.
+- **Allowed domains**: choose **Allow all domains**, or **Specific domains only** and list every domain where it may run, including staging and preview sites. Enter only the site name, such as `www.example.com`, never a full web address, and add each subdomain you use. See [Limit where a Superhuman can run](/configuring/administration/network-requirements#limit-where-a-superhuman-can-run). Even if the script is embedded elsewhere, it won't load on a domain outside this list.
 - **Pages**: once a domain is allowed, choose where the widget appears. Add pages to **Show only on these pages**, or to **Never show on these pages**, which takes priority. Leave both empty to show it on every page. Use `*` to match anything, such as `/products/*`.
 
 We recommend loading the launcher script on every page of your site, for example through your tag manager, and controlling placement here. Then you can change where the Superhuman appears without asking your web team to move code.
@@ -237,33 +239,32 @@ template/position, privacy policy shows your name (not "1mind"), chat works and
 history is enabled, welcome message displays, and action buttons/suggested topics
 behave as configured. Adjust in the relevant tab and re-test as needed.
 
-## 8. Promote to production
+## 8. Publish
 
-Select **Promote to Production** at the top right of the deployment to move it from
-Sandbox to live. It takes effect immediately.
+Changes you save stay in Sandbox. To make them live, select **Publish** at the top right. The button shows how many saved changes are waiting. When nothing is waiting, it reads **Live · History**.
 
-To check what you're about to publish first, select **Review changes** on the deployment's card. It compares Sandbox with Production and has its own **Promote to Production** button. See [section 9](#9-review-changes-and-history).
+When you open **Publish** from a deployment's page, only that deployment is selected. Check what's selected, then publish. It takes effect immediately.
 
-<Warning>
-  Promoting a deployment does **not** promote the Superhuman's Brain, that's a
-  separate release. Production tabs are read-only; to iterate, edit in Sandbox,
-  test, and promote again.
-</Warning>
+<Note>
+  The Brain, the Knowledge Hub and your deployments publish from the same panel. Anything you leave unselected stays in Sandbox until you publish it. See [Release management](/using/deployments/release-management).
+</Note>
 
 ## 9. Review changes and history
 
-The deployment's **History** tab shows what's different between Sandbox and Production, and who changed what.
+Each deployment keeps its own history on its **History** tab, which shows what's different between Sandbox and Production, and who changed what.
 
-- **Review changes** compares the current Sandbox with the current Production, section by section (Basics, Experience Builder, Context and Campaign Tracking), with when each was last published or updated. Turn on **Only view changes** to hide sections that match. When you're ready, select **Promote to Production** from here.
+- **Review changes** compares the current Sandbox with the current Production, section by section (Basics, Experience Builder, Context and Campaign Tracking), with when each was last published or updated. Turn on **Only view changes** to hide sections that match. When you're ready, select **Publish**.
+
+{/* TODO (DOCS-61, Sonaksh Saraswat): confirm Review changes (with Only view changes) is still on a deployment's card and History tab after the Publish panel change, and that it no longer has its own publish button. */}
 - **Past changes** lists every saved change with the date and time, who made it, the environment, the sections changed and how many settings changed. Open an entry to see each setting's value before and after. Changes made by 1mind show as **System** or **1mind Support**.
 
 ## FAQ
 
 **I can't see Deployments in the Console.** You need the Workspace Admin or Superhuman Manager role. Ask your Workspace Admin for access, then reload the page.
 
-**My changes aren't on my website.** Check that you promoted them to Production. Sandbox changes show only in the preview.
+**My changes aren't on my website.** Check that you selected **Publish** after saving, and that the deployment was selected in the Publish panel. Saved changes stay in Sandbox and show only in the preview.
 
-**The launcher loads but the Superhuman doesn't start.** The domain is usually missing from **Allowed domains**. Check the exact domain in your browser, add it under **Launch Settings → Access**, and reload.
+**The launcher loads but the Superhuman doesn't start.** The domain is usually missing from **Allowed domains**. Add the site name, such as `www.example.com`, under **Launch Settings → Access**, publish, and reload.
 
 **The Superhuman doesn't appear on a page.** Check that the page isn't excluded under **Launch Settings → Access → Pages**, and that the launcher script loads on it.
 
