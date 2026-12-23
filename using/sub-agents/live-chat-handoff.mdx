@@ -1,0 +1,86 @@
+---
+title: "Live Chat Handoff"
+description: "How a Superhuman hands a website visitor to a person on your team in text chat: what starts a handoff, where it lands, how the right rep is chosen, what the rep sees, and what your team provides."
+contentType: "reference"
+status: "draft"
+---
+
+<Info>
+  **In review (DOCS-15).** This page is new and pending Product review. Remove this banner before publishing.
+</Info>
+
+{/* TODO (DOCS-15, Michael Bissani): is Live Chat Handoff GA or Beta? Add the status here once confirmed. */}
+
+Live Chat Handoff passes a visitor from the Superhuman to a person on your team, in the same chat. When a visitor asks to talk to a person, the Superhuman alerts your team, and a rep joins the conversation from the 1mind Console.
+
+## How it works
+
+1. **The visitor asks for a person.** That starts the handoff.
+2. **Your team gets an alert** in a Slack channel, as a handoff card.
+3. **The right rep is offered the handoff first.** 1mind tries the visitor's account owner in your CRM, then rotates across the rest of the team.
+4. **A rep selects Join Handoff**, signs in to the 1mind Console and replies to the visitor there.
+5. **The rep gives the conversation back** to the Superhuman when they're done, or ends it.
+
+Live Chat Handoff is text chat only. One rep joins each conversation.
+
+{/* TODO (DOCS-15, Michael Bissani): should the page cover Microsoft Teams as well as Slack? If yes, change step 2 to "a Slack or Microsoft Teams channel" and note that a workspace uses one or the other. */}
+
+{/* TODO (DOCS-15, Michael Bissani): does a rep's calendar availability affect who gets the handoff today? The product spec says a rep must be free on their calendar; the sales and CS briefing says there is no such check. */}
+
+## What the rep sees
+
+**In Slack**, the handoff card shows the visitor's details, a short summary of the conversation and a **Join Handoff** button. It names the rep it's offered to. Your 1mind Services team sets up the card for your team, so its layout can differ.
+
+When a rep joins, the card updates and a reply appears in its thread, so the rest of the team can see it's taken.
+
+**In the 1mind Console**, the rep sees:
+
+- The visitor's name, email and company, when known.
+- Why the visitor asked for a person, and a summary.
+- The conversation so far.
+- A **Handoff to Superhuman** button, to give the conversation back.
+
+{/* TODO (DOCS-15): screenshots of a handoff card and the rep's console screen, from a 1mind test account. */}
+
+## Make sure reps notice a handoff
+
+A handoff waits only a short time for each rep, so reps need to see it quickly:
+
+- **Set the handoff channel's notifications to All new messages** in Slack, for every rep on the team.
+- **Keep Slack open** on the device you work from during the hours you cover.
+- **Sign in to the 1mind Console ahead of time**, so joining doesn't wait on a sign-in.
+
+{/* TODO (DOCS-15, Michael Bissani and Peter Shum): is the @mention of the routed rep offered to every customer, or was it a one-off? If it's offered, add what it needs: the users:read and users:read.email permissions, your Slack admin's approval, and the same email address in Slack and 1mind (a rep with no match is shown by name). Peter: does it need a paid Slack plan? */}
+
+## When nobody joins
+
+If the rep offered a handoff doesn't join within 30 seconds, that card's button turns off and the next rep gets a new card.
+
+If nobody on the team joins, the Superhuman tells the visitor no one is available right now and offers a follow-up.
+
+## What you provide and what 1mind sets up
+
+| Who | What |
+| --- | --- |
+| You | The Slack channel for handoffs, and the reps who cover it. Each rep needs a 1mind Console account. |
+| You | Your Slack admin's approval to add the 1mind app to your workspace. |
+| You | Your CRM account owners, if you want the account owner offered the handoff first. |
+| Your 1mind Services team | The handoff routing, the rotation across your team and the handoff card. You can't set these up yourself in the console. |
+
+To get started, contact your 1mind Customer Success Manager.
+
+### Slack permissions
+
+The 1mind app asks Slack for these permissions:
+
+| Permission | What it's for |
+| --- | --- |
+| `chat:write` | Post handoff cards. |
+| `chat:write.public` | Post in a public channel the app hasn't been added to. |
+| `channels:read` | Find the handoff channel. |
+
+The app doesn't read your users' profiles.
+
+## Related
+
+- [Sub-Agents overview](/using/sub-agents/overview) · [Calendar & Routing](/using/sub-agents/calendar-routing) · [Manage a round-robin team](/configuring/integrations/round-robin-teams)
