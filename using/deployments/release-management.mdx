@@ -22,7 +22,9 @@ The **Publish** button shows how many saved changes are waiting. When nothing is
 
 Unsaved deployment edits are kept as a draft in your browser, so you can leave a page and come back to them.
 
-{/* TODO (DOCS-119): screenshot of a Save bar, from a 1mind test account. */}
+<Frame>
+  <img src="/images/release-management-save-bar.png" alt="Save bar at the bottom of the Brain, showing one unsaved edit with Discard and Save" />
+</Frame>
 
 ## Editing, Saved and Live
 
@@ -38,7 +40,7 @@ Hover a label for a short explanation.
 
 ## Publish your changes
 
-1. Select **Publish** at the top right.
+1. Select **Publish** at the top right. The **Publish changes** panel opens: ticked changes go live, and unticked ones stay saved.
 2. Choose what goes live. The panel lists the Brain, the Knowledge Hub and each deployment as a card.
    - Opened from the top bar, the Brain and the Knowledge Hub are selected and deployments are not.
    - Opened from a deployment's page, only that deployment is selected.
@@ -51,7 +53,9 @@ Anything you leave unselected stays saved in Sandbox, ready to publish later.
 
 On a Superhuman's first publish, the Brain and the Knowledge Hub go live together. A deployment's first publish can also copy its workflows.
 
-{/* TODO (DOCS-119): screenshot of the Publish panel, from a 1mind test account. */}
+<Frame>
+  <img src="/images/release-management-publish-panel.png" alt="Publish changes panel listing deployments as cards, each with a checkbox and Show changes" />
+</Frame>
 
 ## When Publish is blocked by a missing document
 
@@ -61,13 +65,15 @@ If the Brain refers to a document that's missing from the Knowledge Hub, Publish
 
 ## Go back to an earlier release
 
-The **History** tab in the Publish panel lists every release of the Brain and the Knowledge Hub: who published it, when, and what changed. Each deployment keeps its own history on its **History** tab.
+The **History** tab in the Publish panel lists every release of the Brain and the Knowledge Hub: who published it, when, and what changed. Switch between **Sandbox** and **Production** to see each environment's releases, and open **What changed** on a release for details. The live release is marked **Live**. Each deployment keeps its own history on its **History** tab.
 
 To go back, open the release in **History** and select **Revert to this version**.
 
 Reverting doesn't change your unpublished edits. Anything you've saved but not published stays in Sandbox.
 
-{/* TODO (DOCS-119): screenshot of the History tab, from a 1mind test account. */}
+<Frame>
+  <img src="/images/release-management-history.png" alt="History tab of the Publish panel, with a Sandbox and Production switch, the live release and Revert to this version on an earlier one" />
+</Frame>
 
 ## Who can publish
 
