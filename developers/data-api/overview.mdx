@@ -43,7 +43,6 @@ Worth reading before you scope the work, each of these is something teams common
 | Webhooks or event push | Schedule an extraction job rather than waiting to be notified. |
 | A published schema contract for the report objects | Land the payload in a schema-flexible column first (`JSON`, `VARIANT`, `SUPER`), inspect real records, then promote fields into typed columns. |
 | Documented rate limits | Build defensively regardless: conservative pacing, exponential backoff, retry on `429` and `5xx`. |
-| A stated lifetime for export download links | Treat `downloadUrl` as short-lived. Fetch the file immediately and copy it into your own storage. |
 | An asynchronous export job-status endpoint | None is needed, the export call is synchronous and returns a completed file. Size your client timeout accordingly. |
 | A guaranteed refresh frequency or data-freshness SLA | If you have a contractual freshness requirement, raise it with your 1mind contact rather than inferring one. |
 | Delete / hard-delete propagation semantics | Not documented. Apply your own retention and deletion policy in your warehouse and landing zone. |
@@ -52,7 +51,7 @@ Worth reading before you scope the work, each of these is something teams common
 
 <Warning>Work through these with your data team **before writing pipeline code**. The answers determine your table design, and changing them later usually means a reload.</Warning>
 
-**Scope:** Is this a one-time historical export, an ongoing incremental load, or both? How frequently should the data refresh? What historical date range do you need? Which report flows do you need (use `flow=conversation` for conversation-related reports)?
+**Scope:** Is this a one-time historical export, an ongoing incremental load, or both? How frequently should the data refresh? What historical date range do you need? Do you need Production records only (`env=prod`), or Sandbox records too?
 
 **Data model:** Which field is your unique record key (answer only after inspecting real API output)? Which timestamp drives incremental processing? Can records change after creation (if so, upsert rather than append)? Which fields should be promoted into typed columns, and which stay in the raw payload?
 
@@ -87,19 +86,23 @@ Retrieves your integration reports as a paginated list.
 
 | Parameter | Required | Default | Format / values | Notes |
 | --- | --- | --- | --- | --- |
-| `flow` | Optional | | String | Workflow flow filter. Use `conversation` for conversation-related reports. |
-| `start-date` | Optional | | `YYYY-MM-DD` or ISO 8601 | Start of the filter window. |
-| `end-date` | Optional | | `YYYY-MM-DD` or ISO 8601 | End of the filter window. |
-| `limit` | Optional | `100` | Integer | Maximum records per request. |
+| `env` | Optional | Both environments | `prod` or `sandbox` | Returns records from one environment. Left out, Production and Sandbox records come back together. Any other value, an empty one included, returns `400`. |
+| `ai-id` | Optional | All Superhumans | Superhuman ID | Returns records for one Superhuman. |
+| `state-key` | Optional | All states | `NEW`, `CONVERSATION_ENDED`, `SUMMARIZED`, `SYNCED`, `FAILED` or `IGNORED` | Returns records in one processing state. |
+| `start-date` | Optional | | `YYYY-MM-DD` or ISO 8601 | Start of the window, on `created_at`, inclusive. |
+| `end-date` | Optional | | `YYYY-MM-DD` or ISO 8601 | End of the window, on `created_at`, inclusive. |
+| `limit` | Optional | `100` | Integer, up to `100` | Records per request. A value above `100` returns `400`. |
 | `offset` | Optional | `0` | Integer | Records to skip, for pagination. |
-| `sort-by` | Optional | `created_at` | Field name | Field used for sorting. |
-| `sort-order` | Optional | | `asc` or `desc` | Sort direction. |
+| `sortBy` | Optional | `created_at` | `created_at`, `updated_at`, `id`, `flow`, `session_id` or `state_key` | Field used for sorting. Any other value returns `400`. |
+| `sortOrder` | Optional | `desc` | `asc` or `desc` | Sort direction. Records come back newest first unless you set `asc`. |
 
-<Note>Note the **hyphenated** parameter names, `start-date`, `end-date`, `sort-by`, `sort-order`. They are not snake_case. This is a common source of silently-ignored filters when query strings are built from a config object.</Note>
+There is no flow filter. A `flow` parameter is accepted and ignored. Each record carries its flow, so filter on it after you load the data.
+
+<Note>Parameter names mix two styles. `start-date`, `end-date`, `ai-id` and `state-key` are **hyphenated**. `sortBy` and `sortOrder` are **camelCase**. A name in the wrong style, such as `sort-by`, is ignored with no error, so check them when you build query strings from a config object.</Note>
 
 ```bash
 curl -X GET \
-  "https://interaction.1mind.com/platform/api/v1/integration-reports?flow=conversation&start-date=2026-07-01&end-date=2026-07-31&limit=50&offset=0&sort-by=created_at&sort-order=asc" \
+  "https://interaction.1mind.com/platform/api/v1/integration-reports?env=prod&start-date=2026-07-01&end-date=2026-07-31&limit=50&offset=0&sortBy=created_at&sortOrder=asc" \
   -H "x-api-key: your_api_key_here"
 ```
 
@@ -118,11 +121,11 @@ Response:
 
 ### `POST /platform/api/v1/integration-reports/export`, generate a downloadable file
 
-Generates a downloadable file of your report data. Filters are supplied as **query parameters**, not a request body. It accepts `flow`, `start-date`, and `end-date`, but not `limit`, `offset`, `sort-by`, or `sort-order`; it covers the entire result set for the filter window.
+Generates a downloadable file of your report data. Filters are supplied as **query parameters**, not a request body. It accepts `env`, `ai-id`, `start-date` and `end-date`, but not `state-key`, `limit`, `offset`, `sortBy` or `sortOrder`. It covers the entire result set for the filter window.
 
 ```bash
 curl -X POST \
-  "https://interaction.1mind.com/platform/api/v1/integration-reports/export?flow=conversation&start-date=2026-07-01&end-date=2026-07-31" \
+  "https://interaction.1mind.com/platform/api/v1/integration-reports/export?env=prod&start-date=2026-07-01&end-date=2026-07-31" \
   -H "x-api-key: your_api_key_here"
 ```
 
@@ -132,14 +135,14 @@ Response:
 {
   "message": "Export completed successfully",
   "downloadUrl": "https://storage.googleapis.com/bucket/file.csv",
-  "fileName": "integration-reports-export.csv",
+  "fileName": "integration_reports_<account-id>_<date>_<unique-id>.csv",
   "recordCount": 150
 }
 ```
 
-The call is synchronous, the response contains a completed export rather than a job ID to poll. Use `recordCount` to reconcile against rows loaded.
+The call is synchronous: the response contains a completed export rather than a job ID to poll. Use `recordCount` to reconcile against rows loaded. When nothing matches the filters, the message says no data was found and `recordCount` is `0`.
 
-<Warning>**Download the file promptly.** The lifetime of `downloadUrl` is not specified. Treat it as short-lived: fetch the file immediately after the export response and copy it into your own storage rather than queuing the URL for later processing.</Warning>
+<Warning>**Download the file promptly.** `downloadUrl` expires 15 minutes after it's created. Fetch the file right after the export response and copy it into your own storage rather than queuing the URL for later processing.</Warning>
 
 ### Choosing between the two endpoints
 
@@ -150,8 +153,8 @@ Use the paginated **`GET`** for ongoing incremental, record-level loads, when yo
 These are practical recommendations rather than documented API guarantees:
 
 - **Pagination loop**: page with `offset` until records retrieved reach `total`, or a page returns zero records. Guard against an infinite loop if `total` is missing. Increment `offset` by records actually returned, not the requested `limit`.
-- **Stable sorting**: paginating an actively-written dataset while sorting `desc` can shift records between pages. Sorting `asc` on `created_at` is generally safer for extraction jobs.
-- **Date boundaries**: the docs don't state whether `start-date`/`end-date` are inclusive/exclusive or which time zone applies. Test against your data, and use slightly overlapping windows plus deduplication.
+- **Stable sorting**: records come back newest first by default, and paginating newest first while new records arrive shifts records between pages. Set `sortBy=created_at` and `sortOrder=asc` for extraction jobs.
+- **Date boundaries**: both ends filter on `created_at` and are inclusive. A date without a time covers that whole day; a value with a time is used exactly. A date the API can't read is ignored with no error, which removes that end of the window, so check the format. Use slightly overlapping windows plus deduplication.
 - **Rate limits**: not documented. Build for them anyway: conservative pacing, exponential backoff, retry on `429` and `5xx`.
 - **Retries**: treat network errors and `5xx` as retryable; treat `4xx` as a configuration problem to investigate.
 - **Report schema**: the structure inside `data` is not a published contract. Land in a schema-flexible column first, inspect real records, then promote fields into typed columns.
@@ -201,13 +204,13 @@ BASE_URL = (
 api_key = os.environ["ONE_MIND_ACCOUNT_API_KEY"]
 
 params = {
-    "flow": "conversation",
+    "env": "prod",
     "start-date": "2026-07-01",
     "end-date": "2026-07-02",
     "limit": 100,
     "offset": 0,
-    "sort-by": "created_at",
-    "sort-order": "asc",
+    "sortBy": "created_at",
+    "sortOrder": "asc",
 }
 
 output_path = Path(f"1mind-conversations-{date.today().isoformat()}.ndjson")
@@ -249,13 +252,13 @@ EXPORT_URL = (
 response = requests.post(
     EXPORT_URL,
     headers={"x-api-key": os.environ["ONE_MIND_ACCOUNT_API_KEY"]},
-    params={"flow": "conversation", "start-date": "2026-01-01", "end-date": "2026-01-31"},
+    params={"env": "prod", "start-date": "2026-01-01", "end-date": "2026-01-31"},
     timeout=300,
 )
 response.raise_for_status()
 export = response.json()
 
-# Download promptly — link lifetime is not specified.
+# Download promptly: the link expires after 15 minutes.
 csv_bytes = requests.get(export["downloadUrl"], timeout=300).content
 # Reconcile row counts against export["recordCount"] after loading.
 ```
@@ -270,11 +273,11 @@ Your Account API Key is a secret; it is account-scoped and grants access to your
 
 **Authentication errors**: confirm the request includes the `x-api-key` header (not `Authorization`, not a bearer token), you're using the Account API Key, the key isn't wrapped in extra quotation marks, the request targets the documented base URL, and no proxy/secret-substitution step is modifying the header.
 
-**Fewer records than expected**: check `start-date`/`end-date` values and formats, the `flow` filter, `limit`/`offset` termination, whether your loop compares retrieved count against `total`, time-zone assumptions on date-only values, and whether records were removed downstream.
+**Fewer records than expected**: check `start-date`/`end-date` values and formats (an unreadable date is ignored), the `env` and `ai-id` filters, `limit`/`offset` termination, whether your loop compares retrieved count against `total`, time-zone assumptions on date-only values, and whether records were removed downstream.
 
-**Pagination skips or repeats**: sorting `desc` while new records arrive shifts rows across pages (use `sort-order=asc` on `created_at`); confirm `offset` increments by records actually returned; confirm the loop exits on an empty `data` array as well as the `total` comparison.
+**Pagination skips or repeats**: the default order is newest first, and new records arriving shift rows across pages (set `sortBy=created_at` and `sortOrder=asc`, camelCase); confirm `offset` increments by records actually returned; confirm the loop exits on an empty `data` array as well as the `total` comparison.
 
-**Export download fails or the link no longer works**: download immediately after the export response and copy into your own storage; don't queue `downloadUrl`; re-issue the export call rather than retrying a stale URL.
+**Export download fails or the link no longer works**: the link expires 15 minutes after the export. Download immediately after the export response and copy into your own storage; don't queue `downloadUrl`; re-issue the export call rather than retrying a stale URL.
 
 **The payload structure changed**: preserve the raw payload, detect new/changed fields before they reach typed tables, quarantine incompatible records rather than dropping them, and update typed tables deliberately.
 
