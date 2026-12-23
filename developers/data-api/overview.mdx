@@ -155,7 +155,6 @@ These are practical recommendations rather than documented API guarantees:
 - **Pagination loop**: page with `offset` until records retrieved reach `total`, or a page returns zero records. Guard against an infinite loop if `total` is missing. Increment `offset` by records actually returned, not the requested `limit`.
 - **Stable sorting**: records come back newest first by default, and paginating newest first while new records arrive shifts records between pages. Set `sortBy=created_at` and `sortOrder=asc` for extraction jobs.
 - **Date boundaries**: both ends filter on `created_at` and are inclusive. A date without a time covers that whole day; a value with a time is used exactly. A date the API can't read is ignored with no error, which removes that end of the window, so check the format. Use slightly overlapping windows plus deduplication.
-{/* TODO (DOCS-107, Engineering): confirm which time zone date-only values use (the server's, likely UTC). */}
 - **Rate limits**: not documented. Build for them anyway: conservative pacing, exponential backoff, retry on `429` and `5xx`.
 - **Retries**: treat network errors and `5xx` as retryable; treat `4xx` as a configuration problem to investigate.
 - **Report schema**: the structure inside `data` is not a published contract. Land in a schema-flexible column first, inspect real records, then promote fields into typed columns.
