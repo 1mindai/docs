@@ -1,0 +1,80 @@
+---
+title: "Hand off to your support chat"
+description: "When a visitor needs your support team, send them to your support page, or close the Superhuman and open your own support chat, such as Ada, in its place."
+contentType: "how-to"
+status: "draft"
+---
+
+<Warning>
+  **In review (DOCS-110).** This page is new and pending review. Remove this banner before publishing.
+</Warning>
+
+When a visitor needs help from your support team, your Superhuman can send them there in two ways:
+
+- **A support link** (recommended to start): the Superhuman shares your support page. No setup on your website.
+- **A handoff to your support chat**: the visitor clicks a support button or link, the Superhuman closes, and your own support chat, such as Ada, opens in its place on the same page.
+
+Most teams go live with the support link and add the chat handoff later, so it doesn't hold up launch.
+
+## Start with a support link
+
+1. Open your Superhuman, select **Brain**, and confirm **Sandbox** is selected.
+2. Under **Links**, add your support page.
+3. Test in Sandbox: ask the Superhuman for help with an account problem and check that it shares the link.
+
+You can also add an action button that opens your support page. See [Smart actions](/using/deployments/create-and-configure#smart-actions).
+
+## Hand off to your support chat
+
+### How it works
+
+1. Your deployment has an action button, such as **Get support**. The Superhuman can also share a support link in the chat.
+2. A short script on your page listens for that click through the 1mind SDK.
+3. The script closes the Superhuman and opens your support chat in the same spot, using your support tool's own method for opening its chat.
+
+1mind doesn't connect to your support tool directly. Your web team's script on your page brings the two together.
+
+### What your web team provides
+
+- The 1mind launcher and your support chat, both loaded on the same page.
+- The script that listens for the click, closes the Superhuman and opens your support chat.
+- Your support chat's launcher hidden until the handoff, so the two don't sit on top of each other in the same corner.
+- If your site has a Content Security Policy, permission for 1mind to load. See [Network and security requirements](/configuring/administration/network-requirements).
+
+### Set it up with 1mind
+
+Your 1mind Services team works with your web team on the handoff during implementation. They start by agreeing the flow you want: which button or link starts the handoff, what visitors see, and what happens when your support chat is offline. Timelines depend on that flow. Ask your 1mind Customer Success Manager to plan it, ideally as a phase after you go live.
+
+### Support tools
+
+The handoff has been tested with **Ada**. For another support tool, such as Intercom or Zendesk, the last step calls that tool's own method for opening its chat. Your 1mind Services team confirms the details for your tool during setup.
+
+{/* TODO (DOCS-110, Miguel Ledesma): confirm which tools Services has tested or will support beyond Ada, and whether the page should name them. */}
+
+## Keep a fallback
+
+Your web team owns the handoff script, so a change on your site can break it without warning. Keep a way to reach support that doesn't depend on it:
+
+- Keep your support page in the Brain's **Links**, so the Superhuman can still share it.
+- Keep a support link or button on the page itself.
+- Have the script fall back to your support page if your support chat is offline or doesn't load.
+
+After any change to your site, test the handoff on a live page.
+
+## What it doesn't do
+
+- **It doesn't pass the conversation.** Your support chat starts a new conversation, so the visitor may need to say again what they need. Some support tools accept a few visitor details, such as name or email, if you set that up in the tool.
+- **It doesn't create a ticket.** To create a ticket in your support platform during or after a conversation, ask your 1mind Customer Success Manager. 1mind workflows can do this for platforms with a supported API.
+
+{/* TODO (DOCS-110, Miguel Ledesma / Product): open technical items from the Dec 18 test and Miguel's Dec 22 check, kept off this page until settled:
+  1. The SDK has no documented way to close the widget; the test hid it by element ID.
+  2. A button or link click also opened the help center in a new tab.
+  3. onActionButtonClicked works but isn't in the SDK reference.
+  4. In Miguel's Ada test, the Superhuman session didn't end at handoff.
+  Once these are settled, decide whether this page adds a code example. */}
+
+## Related
+
+- [Website embed & script installation](/configuring/integrations/website-embed)
+- [SDK reference](/developers/sdk-reference)
+- [Create & configure a deployment](/using/deployments/create-and-configure)
