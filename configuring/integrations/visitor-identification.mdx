@@ -1,0 +1,64 @@
+---
+title: "Visitor identification"
+description: "How 1mind works out which company a website visitor is from: the sources it checks and in what order, what the Superhuman can use during the conversation, and where the result shows up."
+contentType: "explanation"
+status: "draft"
+---
+
+<Info>
+  **In review (DOCS-98).** This page is new and pending Product review. Remove this banner before publishing.
+</Info>
+
+Most website visitors start a conversation without saying who they are. 1mind uses several sources to work out the company behind a visitor. This page explains how those sources work together. Each source has its own page for setup and data handling.
+
+## Company or person
+
+1mind identifies two different things:
+
+- **The company.** Your website, ZoomInfo and 6sense can each identify a visitor's company from their session. None of them identifies the person.
+- **The person.** A visitor is identified as a person only when your website passes who they are, or when they share their name or email in the conversation.
+
+## Where the company comes from
+
+1mind uses the first source that identifies the company, and stops there:
+
+| Order | Source | When it runs | Can the Superhuman use it in the conversation? |
+| --- | --- | --- | --- |
+| 1 | Company details your website passes to 1mind | When the Superhuman loads | Yes |
+| 2 | Your own ZoomInfo account, if you've connected one | When the session starts | Yes |
+| 3 | 6sense, included with 1mind | In a daily update after the conversation, typically within 24 hours | No, it appears on the conversation record afterwards |
+
+{/* TODO (DOCS-98, Michael Bissani): confirm this order. The draft ZoomInfo page puts your website's details first, but the production code checks a stored ZoomInfo or 6sense result before the website's company fields. Also confirm whether, and where, a lookup in your CRM fits. */}
+
+6sense never replaces a company that's already known. It only fills in conversations that would otherwise have no company.
+
+At any point, a visitor can also say who they are in the conversation. What they share is used for the rest of the conversation and kept on the record.
+
+## Before and during the conversation
+
+- **Before the conversation starts**, 1mind knows only what your website passes when the Superhuman loads, and what your ZoomInfo account returns when the session starts.
+- **During the conversation**, the Superhuman can use that company, and anything the visitor shares, to tailor its answers.
+- **After the conversation**, 6sense can add a company to conversations that still have none.
+
+## Where the result shows up
+
+- **In 1mind:** the company and any identified contact show in [Engagement](/using/superhumans/engagement). An **Account** rolls up conversations from one organization, and a **Contact** is an identified person. A conversation can stay unidentified when no source finds a match.
+- **In your CRM or marketing automation platform:** post-processing workflows can sync the company and contact to your records. See [CRM & MAP setup](/configuring/integrations/crm-map-setup) and [Pre & post processing](/developers/pre-post-processing).
+
+## What you set up
+
+| Source | What you do | Cost |
+| --- | --- | --- |
+| Your website | Pass company or contact details to the Superhuman when it loads. See [Website embed & script installation](/configuring/integrations/website-embed). | None |
+| ZoomInfo | Connect your own ZoomInfo IP-to-Company API. Your 1mind Services team turns it on. | Uses your ZoomInfo credits |
+| 6sense | Nothing. It's on by default. | Included with 1mind |
+
+{/* TODO (DOCS-98): link "Connect your own ZoomInfo IP-to-Company API" to the ZoomInfo page once DOCS-83 publishes. */}
+
+To opt out of 6sense enrichment, contact your 1mind Customer Success Manager. See [6sense enrichment, security & privacy](/configuring/integrations/6sense-enrichment) for what's shared with 6sense.
+
+{/* TODO (DOCS-98, Michael Bissani): confirm opting out of 6sense goes through the CSM. */}
+
+## Related
+
+- [6sense enrichment, security & privacy](/configuring/integrations/6sense-enrichment) · [CRM & MAP setup](/configuring/integrations/crm-map-setup) · [Engagement](/using/superhumans/engagement) · [Cookie behavior](/configuring/integrations/cookie-behavior)
