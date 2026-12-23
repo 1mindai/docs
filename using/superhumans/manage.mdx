@@ -1,64 +1,54 @@
 ---
 title: "Manage Superhumans"
-description: "Create, open, rename, and safely delete the Superhuman objects in a workspace, and decide when to create a new Superhuman versus a new deployment."
+description: "Which Superhuman and deployment tasks you do yourself and which your 1mind Customer Success Manager does for you, what to include in a request, and when to add a Superhuman versus a deployment."
 contentType: "how-to"
 status: "published"
 ---
 
-A **Superhuman** is the console object where you build the expertise, instructions, knowledge access, and behavior behind each Superhuman Teammate. Use **Manage Superhumans** (Workspace → Manage Superhumans) to create, identify, rename, open, or permanently delete Superhumans in the current workspace.
+A **Superhuman** is the console object where you build the expertise, instructions, knowledge access, and behavior behind each Superhuman Teammate. Each Superhuman can have several deployments, the experiences visitors use.
 
-<Warning>Deleting a Superhuman also deletes **every deployment beneath it**.</Warning>
+## What 1mind does for you
 
-The name you enter when creating or renaming a Superhuman is an internal console label. Visitors never see it. The name visitors see comes from the **Persona** selected on the deployment.
+1mind creates, renames and deletes Superhumans in your workspace, and archives and restores deployments. To request any of these, contact your 1mind Customer Success Manager. Include:
+
+- The workspace and the Superhuman (or deployment) the request is for.
+- What you need: create, rename, delete, archive or restore.
+- For a new Superhuman, its role and what makes it different from your existing Superhumans.
+- For a rename, the new name.
+- For a delete or an archive, confirmation that the workspace owner agrees.
+
+Everything else you do yourself once the Superhuman exists: its [Brain](/using/superhumans/brain), its [knowledge](/configuring/knowledge/overview), its [deployments](/using/deployments/create-and-configure) and the [Personas](/using/deployments/personas) they use.
 
 ## Open a Superhuman
 
-1. In the workspace navigation, select **Manage Superhumans**.
-2. Find the Superhuman and select its card to open it.
+Select the Superhuman in the Superhuman selector at the top of the console. Everything you change on its pages applies to that Superhuman only.
 
-Each card shows the console name and creation date, and can show its deployment count.
+## Superhuman names
 
-## Create a Superhuman
+A Superhuman has an internal name that helps your team find it in the console. Visitors never see it. The name visitors see comes from the **Persona** selected on the deployment, in **Basics → About**. To change what visitors see or hear, edit the Persona.
 
-1. Select **Create Superhuman**.
-2. Enter a **Superhuman name (console only)**: a clear internal label.
-3. Open **Brain Template** and choose an available template.
-4. Select **Create**.
-
-**Create** stays unavailable until both a name and a template are selected. Available templates vary by organization.
-
-### What to configure next
-
-After creation, open the Superhuman and work through the surfaces available to your role and template: [Brain](/get-started/quickstart) for instructions and behavior; **Assistant** to interact with it in the console; [Superhuman Knowledge](/configuring/knowledge/overview) to enable workspace documents; [Deployments](/using/deployments/create-and-configure) for the experiences visitors use; and Analytics, Engagement, Scorecard, and Signal Studio for performance, conversations, evaluation, and outcomes. Configure and test in Sandbox before any production-facing change.
-
-## Rename a Superhuman
-
-1. Select the pencil icon on the card.
-2. Update **Superhuman name (console only)** and select **Save**.
-
-Renaming changes only the console label. To change what visitors see or hear, edit the workspace **Persona**, then confirm the intended Persona is selected in the deployment's **Basics → About**.
-
-## When to create another Superhuman vs. a deployment
-
-- **Create another Superhuman** when the core expertise, instructions, knowledge access, or operating behavior needs to be managed independently.
-- **Create another deployment** when the same core Superhuman should power a different channel, campaign, surface, Persona, or presentation.
-- **Create or reuse a Persona** when only the identity visitors see is changing.
-
-## Delete a Superhuman
+## Deleting a Superhuman
 
 <Warning>Deleting a Superhuman is permanent and removes the Superhuman **and all of its deployments**.</Warning>
 
-Before deleting, confirm you selected the intended Superhuman, review its deployment count, and confirm with the workspace owner that everything beneath it can be removed. If the goal is only to stop one deployment from taking new sessions, **archive** that deployment in Manage Deployments instead.
+Before you ask for a delete, confirm which Superhuman it is, how many deployments it has, and that the workspace owner agrees everything beneath it can go. If you only want one experience to stop taking new sessions, ask for that deployment to be archived instead.
 
-To delete: select the trash icon on the card, read the scope warning, type `DELETE` exactly, and select **Delete**.
+## Archiving a deployment
+
+An archived deployment stops taking new sessions. It can be restored for 7 days after it's archived. After that, it can't be brought back.
+
+## When to add another Superhuman vs. a deployment
+
+- **Add another Superhuman** when the core expertise, instructions, knowledge access, or operating behavior needs to be managed independently.
+- **Add another deployment** when the same core Superhuman should power a different channel, campaign, surface, Persona, or presentation. You can create a deployment yourself: open the Superhuman, then select **Deployments → Create deployment**.
+- **Create or reuse a Persona** when only the identity visitors see is changing.
 
 ## Troubleshooting
 
-- **Changing the Superhuman name did not change what visitors see**: that name is a console label. Edit the Persona, then verify the Persona selected in **Deployment → Basics → About**.
-- **Create is unavailable**: both a name and a Brain Template are required.
-- **Where do I create a deployment?**: open the Superhuman, select **Deployments → Create deployment**. Manage Deployments is for cross-Superhuman lifecycle only.
-- **Should I delete a Superhuman to stop one live experience?**: no; archive the specific deployment instead.
+- **Visitors see the wrong name**: the Superhuman's name is an internal label. Edit the Persona, then check the Persona selected in **Deployment → Basics → About**.
+- **I can't find a way to create, rename or delete a Superhuman**: 1mind does these for you. Contact your 1mind Customer Success Manager.
+- **Should I delete a Superhuman to stop one live experience?**: no. Ask for that deployment to be archived instead.
 
 ## Related
 
-- [Personas](/using/deployments/personas) · [Create & configure a deployment](/using/deployments/create-and-configure) · [Superhuman Knowledge](/configuring/knowledge/overview) · [Platform overview & navigation](/get-started/platform-overview)
+- [Personas](/using/deployments/personas) · [Create & configure a deployment](/using/deployments/create-and-configure) · [Knowledge Hub](/configuring/knowledge/overview) · [Platform overview & navigation](/get-started/platform-overview)
