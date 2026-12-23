@@ -28,7 +28,7 @@ This section is for RevOps admins and web developers adding 1mind booking to an 
 **How it works**
 
 1. A visitor submits your form.
-2. Your website opens your routed link with the visitor's form details.
+2. Your website opens your routed link, on the form page or on the page the form sends them to next, and passes the visitor's form details.
 3. Your workflow decides whether to offer a meeting, and with which rep.
 4. The visitor books a time, or your website shows your own thank-you page.
 
@@ -69,14 +69,15 @@ You need a routed link before you can add booking to your website. Create one pe
 
 | Option | What the visitor sees | What it takes |
 | --- | --- | --- |
-| **Pop-up or embed** | Booking opens on your website, and you can show your own thank-you page when no meeting is offered. | Website approval (Step 4) and a short script. |
+| **Pop-up or embed** | Booking opens on your form page, and you can show your own thank-you page when no meeting is offered. | Website approval (Step 4) and a short script. |
+| **Pop-up on your next page** | The form sends the visitor to your own page, such as your thank-you page, and booking opens there. Form details never appear in a web address. | Website approval (Step 4), a short script, and a way for that page to get the submitted details from your form's backend. |
 | **Redirect** | Your form sends them to the booking page on `book.1mind.com`, which shows its own message when no meeting is offered. | A change to where your form goes after it's submitted. |
 
-Choose the pop-up or embed to keep visitors on your website. Choose the redirect for the simplest setup.
+Choose a pop-up to keep visitors on your website. Choose the pop-up on your next page if your form already sends visitors to a thank-you page, or if form details must stay out of web addresses. Choose the redirect for the simplest setup.
 
 ### Step 3: Match your form fields to your workflow
 
-Your website passes form details by adding them to the end of the link:
+With the pop-up on your next page, your page passes form details in a browser message (see Option C). With the other options, your website adds them to the end of the link:
 
 ```txt
 https://book.1mind.com/enterprise-demo?email=ada%40example.com&company_size=500&region=EMEA
@@ -93,7 +94,7 @@ Agree on the field names with whoever built the workflow. For example:
 - Name the email field exactly `email`, in lowercase. If it's missing, the booking page asks the visitor for it.
 - Field names must match exactly, including capital letters and underscores.
 - Send each field once. Combine multi-select answers into one value.
-- Send only what routing needs, and never include sensitive information. Web addresses can be saved in browser history and server logs.
+- Send only what routing needs, and never include sensitive information. Web addresses can be saved in browser history and server logs. To keep form details out of web addresses entirely, use Option C.
 
 ### Step 4: Approve your website
 
@@ -111,7 +112,9 @@ For security, an embedded booking page only loads on websites your organization 
 | `https://www.example.com/demo` | `www.example.com` |
 | `https://forms.example.com/demo` | `forms.example.com` |
 | `https://staging.example.com/demo` | `staging.example.com` |
+| `https://www.example.com/thank-you` (Option C) | `www.example.com` |
 
+- For Option C, approve the hostname of the page where the booking opens. The booking page only accepts form details sent from an approved hostname.
 - **Each hostname is separate.** Approving `example.com` doesn't approve `www.example.com` or any other subdomain.
 - Enter only the hostname. Leave out `https://`, page paths, ports, and wildcards such as `*.example.com`.
 - Your page must use `https`.
@@ -209,6 +212,120 @@ Add this example to the page with your form:
 - The booking page may briefly show its own message before your page closes the pop-up.
 - Use these events for page behavior and web analytics. Treat the booking in 1mind as the official record.
 
+#### Option C: Pop-up on your next page
+
+Use this when your form sends visitors to another page, such as `/thank-you`, and booking should open there. The form details are handed to the booking page in a browser message, so they never appear in a web address.
+
+**How the handoff works**
+
+1. When the form is submitted, your website keeps the visitor's email and routing fields on your server, linked to the visitor's session. Keep them out of the web address, your analytics, and browser storage.
+2. The visitor lands on your next page, which opens the booking pop-up with the plain routed link, with no fields added.
+3. The booking page sends `1mind.booking.ready` with a `prefillId`.
+4. Your page gets the submitted details from your server and sends them back in a `1mind.booking.prefill` message, with the same `prefillId`.
+5. The booking page checks that the message came from an approved hostname and starts routing. The visitor doesn't see an email field.
+
+If no valid details arrive within about 3 seconds, the booking page shows its email field instead, so the visitor can still book.
+
+The prefill message looks like this:
+
+```javascript
+{
+  type: '1mind.booking.prefill',
+  version: 1,
+  prefillId: '<the prefillId from 1mind.booking.ready>',
+  email: 'ada@example.com',
+  fields: { company_size: '500', region: 'EMEA' }
+}
+```
+
+Use the field names you agreed on in Step 3 inside `fields`. `email` is required.
+
+Add this example to your next page. It opens the pop-up, answers `1mind.booking.ready`, and handles the same events as Option A:
+
+```html
+<dialog id="booking-dialog">
+  <button type="button" id="booking-close">Close</button>
+  <iframe id="booking-frame" title="Book a meeting"
+          style="width: 100%; height: 700px; border: 0;"></iframe>
+</dialog>
+
+<script>
+  const BOOKING_ORIGIN = 'https://book.1mind.com';
+  const BOOKING_LINK = BOOKING_ORIGIN + '/enterprise-demo';
+
+  const dialog = document.getElementById('booking-dialog');
+  const frame = document.getElementById('booking-frame');
+  const confirmedBookings = new Set();
+  let answeredPrefillId = null;
+
+  document.getElementById('booking-close')
+    .addEventListener('click', () => dialog.close());
+
+  window.addEventListener('message', async (event) => {
+    if (event.origin !== BOOKING_ORIGIN) return;
+    if (event.source !== frame.contentWindow) return;
+
+    const message = event.data;
+    if (message?.version !== 1) return;
+
+    if (message.type === '1mind.booking.ready') {
+      if (message.prefillId === answeredPrefillId) return;
+      answeredPrefillId = message.prefillId;
+      const details = await getSubmittedDetails();
+      if (!details?.email) return; // The booking page will ask for the email.
+      frame.contentWindow.postMessage({
+        type: '1mind.booking.prefill',
+        version: 1,
+        prefillId: message.prefillId,
+        email: details.email,
+        fields: details.fields || {}
+      }, BOOKING_ORIGIN);
+    }
+
+    if (message.type === '1mind.booking.confirmed') {
+      if (confirmedBookings.has(message.bookingId)) return;
+      confirmedBookings.add(message.bookingId);
+      trackBooking(message.bookingId);
+    }
+
+    if (message.type === '1mind.routing.not_routed') {
+      dialog.close();
+    }
+
+    if (message.type === '1mind.routing.failed') {
+      dialog.close();
+      console.warn('1mind routing failed', message.requestId, message.reason);
+    }
+  });
+
+  // Run this when the page loads after a successful form submission.
+  function openBooking() {
+    frame.src = BOOKING_LINK;
+    dialog.showModal();
+  }
+
+  // Replace these with your own code.
+  // getSubmittedDetails should ask your server for this visitor's
+  // submission and return { email, fields }, or null.
+  async function getSubmittedDetails() {}
+  function trackBooking(bookingId) {}
+</script>
+```
+
+**What to change**
+
+1. Replace `/enterprise-demo` with your Link URL.
+2. Write `getSubmittedDetails` to fetch the visitor's email and routing fields from your form's backend. Read them only for the visitor who just submitted, and don't cache the response.
+3. Call `openBooking()` on your next page only after a fresh form submission.
+4. Fill in `trackBooking` with your own analytics.
+
+**Good to know**
+
+- Send the prefill message to `https://book.1mind.com` exactly, as in the example. Never use `*`.
+- Every error sends `1mind.routing.failed`, so your page can always close the pop-up. `1mind.routing.not_routed` means your workflow ran and decided not to offer a meeting.
+- If your site has a Content Security Policy, allow `https://book.1mind.com` in `frame-src`.
+- Your 1mind team can share a sample that fits your existing form script.
+
 #### Option B: Redirect
 
 Send the visitor to the link after your form is submitted successfully:
@@ -222,7 +339,7 @@ function goToBooking(formValues) {
 }
 ```
 
-If your form tool lets you add field values to its redirect address, you can use that setting instead of code. The events in Option A aren't available with a redirect.
+If your form tool lets you add field values to its redirect address, you can use that setting instead of code. The events in Options A and C aren't available with a redirect.
 
 ### Step 6: Test and launch
 
@@ -234,13 +351,14 @@ Submit your real form with test emails you control. Booking a time creates a rea
 - A test booking appears on the rep's calendar with a video link.
 - The form submission still reaches your CRM or marketing platform.
 
-For a pop-up or embed, also check:
+For a pop-up, also check:
 
 - The booking page loads on every approved website, including staging.
 - A visitor who doesn't qualify reaches your own thank-you page.
 - A booking is recorded once in your analytics.
 - Your fallback message works. Your developer can simulate a failure.
 - The pop-up can be closed and works on mobile.
+- For Option C, no form details appear in any web address, and a visitor who qualifies never sees an email field.
 
 ### Troubleshooting
 
