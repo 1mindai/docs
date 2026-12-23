@@ -3,11 +3,10 @@ title: "Knowledge Hub"
 description: "The workspace-level library for content your Superhumans can use, add and organize sources, inspect versions, and control which Superhumans have access."
 contentType: "reference"
 status: "published"
-public: true
 ---
 
 <Info>
-  **In review (DOCS-8).** This page is rewritten to match the redesigned Knowledge Hub and is pending Product review. Remove this banner before publishing.
+  **In review (DOCS-8).** This page is rewritten to match the redesigned Knowledge Hub, and now covers what the Superhuman Knowledge page did. It is pending Product review. Remove this banner before publishing.
 </Info>
 
 **Knowledge Hub** is the workspace-level library for the content your Superhumans can use. Use it to add and organize sources, inspect versions, and control which Superhumans can access each document.
@@ -16,15 +15,13 @@ public: true
 
 One document in Knowledge Hub can be used by many Superhumans, so you upload it once and give it to each Superhuman that needs it.
 
-{/* TODO (DOCS-8, Priyank Chhipa): is the redesigned Knowledge Hub on for every customer? If yes, the separate Superhuman Knowledge page retires and this page covers both. */}
-
 <Note>
   Keep three layers separate when reviewing a change:
   1. **Workspace source**: the document and its versions in Knowledge Hub.
-  2. **Superhuman draft access**: whether the source is enabled for a Superhuman's editable draft.
-  3. **Released environments**: the exact versions in the latest published Sandbox and promoted Production snapshots.
+  2. **Sandbox**: whether a Superhuman has the document in Sandbox, where you test.
+  3. **Production**: what's live, which changes only when you publish.
 
-  A successful upload or refresh does not publish a release. Enabling a document changes the draft, not a frozen snapshot.
+  A successful upload or refresh doesn't make anything live. Giving a document to a Superhuman changes its Sandbox only. See [Release management](/using/deployments/release-management).
 </Note>
 
 ## Find your way around
@@ -47,12 +44,13 @@ Select **Add knowledge** and choose:
 
 | Content type | Limit |
 | --- | --- |
-| PDF, Word and Notes | 100 MB |
-| PowerPoint | 200 MB |
+| PDF | 100 MB and 500 pages |
+| Word and text files | 100 MB |
+| PowerPoint | 200 MB and 200 slides |
 | Images | 20 MB |
-| Video | 1.5 GB |
+| Video | 1.5 GB and 60 minutes |
 
-Do not rename a file extension to get around a limit.
+Do not rename a file extension to get around a limit. If you need a higher limit, contact your 1mind Customer Success Manager.
 
 ### Upload a video as a demo
 
@@ -90,7 +88,7 @@ Status describes processing, not where a document is live:
 - **Needs attention:** open the document to see what to fix.
 - **Cancelled:** processing was stopped.
 
-A **Ready** document still isn't in a Sandbox or Production release until you publish it.
+A **Ready** document isn't live until you give it to a Superhuman and publish.
 
 ## Edit a document
 
@@ -101,26 +99,38 @@ Select **Edit** on a document's row to change:
 - **Tags.**
 - **Replace file.** Upload a new file to make a new version. Use this instead of deleting and uploading again, so the document keeps its place in every Superhuman that uses it.
 
-Superhumans using the document get the new version in their Sandbox draft. Published releases keep the version they had until you publish and promote again. To go back, use **Release Management**.
+Superhumans using the document get the new version in Sandbox. Production keeps the version it had until you publish again. To go back to an earlier release, use **Publish → History**. See [Release management](/using/deployments/release-management).
 
 ## Give a document to a Superhuman
 
 1. On the document's row, select **Manage Superhumans**.
 2. Choose the Superhumans that should use it. It's added to each one's Sandbox, unpublished.
-3. Publish the Superhuman's knowledge to Sandbox, test it, then promote it in **Release Management**.
+3. Test it in Sandbox, then select **Publish** with the Knowledge Hub selected.
 
 The row menu also has **Re-ingest**, to process a document again, and **Download** in the workspace view.
 
 ## Remove or delete a document
 
 <Warning>
-  Deleting removes the document from Knowledge Hub, not just from one Superhuman, and there's no recycle bin. Reverting a Superhuman release doesn't restore a deleted document.
+  Deleting removes the document from Knowledge Hub and from every Superhuman's Sandbox right away, and can't be undone. Reverting a Superhuman release doesn't restore a deleted document.
 </Warning>
 
-- **To take a document away from one Superhuman:** in **View as**, choose that Superhuman's **Sandbox**, then select **Remove from Sandbox** on the document's row. Publish and promote to take it out of Production.
+- **To take a document away from one Superhuman:** in **View as**, choose that Superhuman's **Sandbox**, then select **Remove from Sandbox** on the document's row. The document stays in Knowledge Hub. Publish to take it out of Production.
 - **To delete it everywhere:** download anything you may need, check **Used by**, then select **Delete** on the document's row and confirm.
 
-{/* TODO (DOCS-8, Priyank Chhipa): confirm from Caitlin Stone's guide: deleting removes the document from every Superhuman's Sandbox while Production keeps it until the next promotion; a Featured document must be unpinned before it can be deleted; a document can have up to 20 tags. */}
+### What deleting does to a live Superhuman
+
+A live Superhuman keeps its published copy of the document until that Superhuman is published again. The delete window lists these Superhumans under **Stays live until republished**. Publish each one when you're ready for the document to go.
+
+If a goal in the current Sandbox features the document, you don't have to unpin it first. Deleting takes it out of that goal.
+
+### When a delete is refused
+
+A delete can be refused when:
+
+- A goal in a release that's still in use, such as Production, features the document. Remove it from that goal, publish, then delete.
+- A deployment's Conversation Path uses the document. Take it out of the Conversation Path, publish, then delete.
+- The document is still processing. Wait until it shows **Ready** or **Failed**, then delete.
 
 ## What not to upload
 
@@ -135,16 +145,18 @@ Your Superhuman can use anything it can read, and may speak about it. We recomme
 
 ## From source to Superhuman
 
-Add the document → tag it → check it's **Ready** → give it to the Superhumans that need it → publish their knowledge to Sandbox → test in Sandbox → promote through **Release Management**.
+Add the document → tag it → check it's **Ready** → give it to the Superhumans that need it → test in Sandbox → **Publish** with the Knowledge Hub selected.
 
 ## Troubleshooting
 
 | What you see | What to check |
 | --- | --- |
 | The document shows **Failed** | Fix the source file, then select **Re-ingest**, or upload it again. |
-| The Superhuman doesn't use a new document | Check **Used by**. The document must be given to that Superhuman and published, then promoted for Production. |
+| The Superhuman doesn't use a new document | Check **Used by**. The document must be given to that Superhuman, then published for Production. |
 | A link to a document says Access Denied | Asset links expire about an hour after they're made. Refresh the page to get a new one. |
-| A removed document still shows in Production | Production keeps the last promoted release. Publish and promote again. |
+| A removed document still shows in Production | Production keeps the last published release. Publish again. |
+| A delete is refused | A goal in a live release, a Conversation Path or processing is holding it. See [When a delete is refused](#when-a-delete-is-refused). |
+| **Publish** is blocked | A document the Brain refers to is missing. See [Release management](/using/deployments/release-management#when-publish-is-blocked-by-a-missing-document). |
 
 ## Related
 

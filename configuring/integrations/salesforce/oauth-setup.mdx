@@ -18,7 +18,7 @@ This guide walks a Salesforce admin through installing the **1mind Integration C
 
 - A Salesforce edition that supports managed package installs (Enterprise, Performance, Unlimited, Developer).
 - System Administrator access to the Salesforce org where 1mind should connect.
-- From your 1mind account manager: the package install URL (Step 1), access to the 1mind Console (Step 2), and confirmation of which Salesforce org (production or sandbox) to install into.
+- From your 1mind Customer Success Manager: the package install URL (Step 1), access to the 1mind Console (Step 2), and confirmation of which Salesforce org (production or sandbox) to install into.
 
 ## Step 1: Install the package
 
@@ -102,15 +102,33 @@ In your Salesforce org:
 1. **Setup → Installed Packages**: confirm **1mind Integration Client** is listed.
 2. **Setup → External Client Apps**: confirm **1mind Integration Client** appears under the `OneMind` namespace and is **Enabled**.
 
-Your 1mind contact can confirm on their end that API calls into your org are succeeding.
+Your 1mind Customer Success Manager can confirm that API calls into your org are succeeding.
+
+## Revoke 1mind's access
+
+You can cut off 1mind's access yourself. Any one of these works on its own, and the last three happen entirely in Salesforce:
+
+- **Disconnect in the 1mind Console.** In **Workspace → Integrations**, open the connection and click **Disconnect**. This deletes the credentials 1mind stores for that connection, unless another connection shares them. If a workflow still uses the connection, change the workflow first, or Disconnect is refused.
+- **Revoke the tokens.** In **Setup → External Client Apps OAuth Usage**, find the 1mind app and revoke its tokens.
+- **Block or uninstall the app.** Block the 1mind External Client App, or uninstall the **1mind Integration Client** package (see [Uninstalling](#uninstalling)).
+- **Freeze or deactivate the integration user** the connection runs as.
+
+It takes effect at once: 1mind's next API call fails.
+
+To audit activity, **Setup → Login History** shows the integration user's logins. For API calls, use **Setup → Security → Event Monitoring → Event Log Browser** with event type **API Total Usage**. Without the Event Monitoring add-on, it covers the last 24 hours, on editions that support it.
+
+Account Engagement (Pardot) uses the same app and integration user, so these steps cut off both.
+
+1mind also deletes the credentials it stores for a connection when you ask. Contact your 1mind Customer Success Manager.
 
 ## Uninstalling
 
 To remove the integration:
 
-1. Ask your 1mind contact to revoke access from 1mind's side.
-2. In Salesforce: **Setup → Installed Packages**, next to **1mind Integration Client**, click **Uninstall**.
+1. In Salesforce: **Setup → External Client Apps OAuth Usage**, find the 1mind app and revoke its tokens. Uninstalling stops new authorizations; revoking the tokens also ends existing access.
+2. **Setup → Installed Packages**, next to **1mind Integration Client**, click **Uninstall**.
 3. Follow the uninstall prompts. Salesforce removes the External Client App and all package components.
+4. Optionally, ask your 1mind Customer Success Manager to delete the credentials 1mind stores.
 
 ## Troubleshooting
 
@@ -119,25 +137,22 @@ To remove the integration:
     The package didn't install fully, or OAuth replication is still propagating. Wait 5 minutes and retry. If it persists, uninstall and reinstall.
   </Accordion>
   <Accordion title='"redirect_uri_mismatch" during the OAuth flow'>
-    Contact 1mind support with the full error URL. This usually means 1mind needs to update the callback URL registration on their side.
+    Contact your 1mind Customer Success Manager with the full error URL. This usually means 1mind needs to update the callback URL registration on their side.
   </Accordion>
   <Accordion title="OAuth login succeeds but 1mind can't access data">
     Rare, but it may indicate restrictive OAuth policies on your org or service-user permissions. Contact 1mind and work with support to resolve the issue.
   </Accordion>
   <Accordion title="OAuth link not working">
-    Confirm the link matches the correct environment (sandbox vs production). If the issue persists, contact your 1mind account manager to regenerate the link.
+    Confirm the link matches the correct environment (sandbox vs production). If the issue persists, contact your 1mind Customer Success Manager to regenerate the link.
   </Accordion>
   <Accordion title="Wrong Salesforce org connected">
     Log out of the incorrect org, log into the correct one, and reconnect.
   </Accordion>
   <Accordion title="Success message doesn't appear after OAuth">
-    Check for browser pop-up blockers, try a different browser, or contact your 1mind account manager to regenerate the OAuth link.
+    Check for browser pop-up blockers, try a different browser, or contact your 1mind Customer Success Manager to regenerate the OAuth link.
   </Accordion>
 </AccordionGroup>
 
 ## Support
 
-For help with installation or authorization:
-
-- **Email:** [support@1mind.com](mailto:support@1mind.com)
-- **1mind account manager:** use your existing channel
+For help with installation or authorization, contact your 1mind Customer Success Manager.

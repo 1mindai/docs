@@ -33,9 +33,13 @@ The launcher detects consent in two ways, and either one is enough:
 - **A consent manager (CMP) event.** OneTrust, Cookiebot, CookieYes and Google Tag Manager are picked up automatically. Any other consent manager can dispatch the `onemind-consent-granted` event.
 - **A consent cookie.** Only if you name one in **Cookie name**. **Max poll seconds** sets how long the launcher watches for it. A later consent event still counts.
 
+<Warning>
+  The launcher only checks that the cookie named in **Cookie name** exists, not its value. Name a cookie only if your site sets it after the visitor accepts. A consent manager's own state cookie, such as OneTrust's `OptanonConsent`, exists before the visitor chooses, so naming it grants consent to visitors who declined. With OneTrust, Cookiebot or CookieYes, leave **Cookie name** blank: their consent event is enough.
+</Warning>
+
 If neither arrives, no tracking cookies are written. If a visitor later withdraws consent, the tracking cookie is cleared and the session stops being kept between visits. The conversation in progress isn't interrupted.
 
-**Marketing categories** lists which consent categories count as marketing. It applies to custom OneTrust group names and the `onemind-consent-updated` event. OneTrust's standard C0002 and C0004 groups always count. Cookiebot, CookieYes and Google Tag Manager report consent in their own format.
+**Marketing categories** lists which consent categories count as marketing. It applies to custom OneTrust group names, CookieYes categories and the `onemind-consent-updated` event. OneTrust's standard C0002 and C0004 groups and CookieYes's `advertisement` and `analytics` categories always count. Cookiebot and Google Tag Manager report consent in their own format and ignore it.
 
 Your data-privacy team decides how 1mind's cookies are classified (Functional/Required vs. Non-essential) in your consent manager.
 

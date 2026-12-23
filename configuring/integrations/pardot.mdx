@@ -137,6 +137,12 @@ The write order decides whether 1mind needs the Account Engagement API at all.
   </Step>
 </Steps>
 
+### Revoke 1mind's access
+
+Account Engagement uses the same 1mind External Client App and integration user as Salesforce, so revoking access in Salesforce cuts off both. You don't need to contact 1mind. See [Revoke 1mind's access](/configuring/integrations/salesforce/oauth-setup#revoke-1minds-access) for the steps.
+
+1mind also deletes the credentials it stores for a connection when you ask. Contact your 1mind Customer Success Manager.
+
 ## 3. The 1mind conversation lifecycle and where Account Engagement is used
 
 Every 1mind deployment runs up to three kinds of workflows around a conversation; each can read from or write to connected systems.
