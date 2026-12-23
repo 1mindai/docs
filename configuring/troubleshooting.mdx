@@ -11,17 +11,17 @@ Use this reference when something in the portal is missing, unavailable, out of 
 
 1. **Confirm the object.** Work with the intended workspace, Superhuman, Persona, and deployment, related but separate objects.
 2. **Confirm the environment.** Sandbox is where most configuration is authored and tested; Production is the live state and read-only in several Superhuman areas.
-3. **Confirm the save state.** **Saved** means the draft persisted, not that a Sandbox release or Production state changed.
-4. **Confirm the release path.** Brain and Superhuman Knowledge move through **Publish to Sandbox** and **Release Management**. A deployment has a separate inline **Promote to Production**.
+3. **Confirm the save state.** **Saved** means the change is in Sandbox, not that it is live.
+4. **Confirm it was published.** Saved changes go live only when you select **Publish** and their card (Brain, Knowledge Hub or deployment) is selected in the panel.
 5. **Confirm access and scope.** Missing navigation, disabled controls, and unavailable actions can result from role permissions, feature availability, lifecycle state, or the selected environment.
 
 <Warning>Do not repeat a destructive or Production action merely to diagnose it. Capture the visible error, object type, environment, and last successful step, then use the relevant section below.</Warning>
 
 ## Drafts, Sandbox, and Production
 
-- **My saved change is not visible in Sandbox testing**: for Brain or Knowledge, confirm the draft reached **Saved** (or the document finished processing), the intended component was included in **Publish to Sandbox**, a new frozen release was created, and the preview uses the expected Superhuman.
-- **My Sandbox change is not visible in Production**: for Brain/Knowledge, promote the tested release in Release Management; for deployment or Persona changes, use the deployment's own promotion path after testing. The two paths do not substitute for one another.
-- **Production promotion happened immediately**: the deployment editor promotes through an inline action with no confirmation dialog; treat the button as the final Production action.
+- **My saved change is not visible in Sandbox testing**: confirm the change reached **Saved** (or the document finished processing), and that the preview uses the expected Superhuman and deployment.
+- **My Sandbox change is not visible in Production**: select **Publish** and check that the right card was selected: the Brain or Knowledge Hub for Brain and knowledge changes, the deployment for deployment or Persona changes. Unselected cards stay in Sandbox.
+- **A change went live sooner than expected**: **Publish** takes effect immediately. Use **Show changes** on each card before you publish, and **History → Revert to this version** to go back.
 
 ## Superhumans, Personas, and voices
 
@@ -33,8 +33,8 @@ Use this reference when something in the portal is missing, unavailable, out of 
 ## Knowledge
 
 - **A document is stuck or unavailable**: check processing status and any error in Knowledge Hub; a source must finish processing before it is reliably enabled or referenced. Do not repeatedly delete and recreate it.
-- **A workspace source is not available to a Superhuman**: ingestion and Superhuman access are separate steps; use **Add from Knowledge Hub**, then publish the Knowledge component and test.
-- **A refreshed document is not in Production**: refresh updates the draft source, not a frozen release; include Knowledge in a new Sandbox release, test, and promote.
+- **A workspace source is not available to a Superhuman**: ingestion and Superhuman access are separate steps; use **Add from Knowledge Hub**, save, test, then publish with the Knowledge Hub selected.
+- **A refreshed document is not in Production**: a refresh updates Sandbox only. Test, then publish with the Knowledge Hub selected.
 - **A copied asset link returns Access Denied (403)**: asset links are signed and expire about an hour after they are generated, so a link you copied earlier stops working. To get a working link, refresh the page or reopen the asset in the Console. Assets in a conversation transcript keep working while the transcript is open in the Console; a link copied out of it expires the same way.
 
 ## Deployments and previews
@@ -55,10 +55,10 @@ Escalate to an authorized administrator or support when a required control is ab
 
 ## Frequently asked questions
 
-- **Can I edit Production directly?** No, Production Brain is read-only. Author and test in Sandbox, then use the relevant promotion path.
+- **Can I edit Production directly?** No, Production Brain is read-only. Author and test in Sandbox, then publish.
 - **Is a Persona part of one Superhuman?** No, it belongs to the workspace and can be selected by deployments across Superhumans.
-- **Does Publish to Sandbox change Production?** No, it creates a frozen Sandbox release; Production changes through the later authorized promotion.
-- **Does Release Management promote deployments?** No, it covers Brain and Knowledge; each deployment has its own promotion control.
+- **Does Save change Production?** No. Save puts a change in Sandbox. Production changes only when you publish.
+- **Does Publish include deployments?** Yes, when they're selected. The panel lists the Brain, the Knowledge Hub and each deployment as a card. Opened from a deployment's page, only that deployment is selected.
 
 ## Related
 

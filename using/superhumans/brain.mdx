@@ -9,16 +9,15 @@ status: "published"
 
 Author and test Brain changes in **Sandbox**. The **Production** view is read-only, and moving a tested Brain to Production is a separate release step. Exact fields and required markers vary by Brain template and your access; the controls shown in your Brain are authoritative.
 
-## Drafts, Sandbox releases, and Production
+## Save, Publish, and Production
 
-Four distinct concepts govern every change:
+Each Brain block shows where its changes are:
 
-1. **Sandbox** is the editable environment.
-2. The **Saved** indicator confirms the current draft persisted.
-3. **Publish to Sandbox** creates a frozen release for formal testing.
-4. **Production** is the read-only live environment; promotion happens later through Release Management.
+1. **Editing**: changed but not saved yet.
+2. **Saved**: in Sandbox, ready to preview. Not live yet.
+3. **Live**: what visitors see.
 
-<Warning>**Saved does not mean published.** A saved change stays in the draft until it is included in a new Sandbox release, and it does not change Production. When publishing, Brain and Knowledge can be included independently, a component left out keeps the version from the previous Sandbox release. Promotion moves the complete tested snapshot; there is no field-by-field cherry-picking.</Warning>
+<Warning>**Saved does not mean live.** A saved change stays in Sandbox until you select **Publish** with the Brain selected. You can publish the Brain without the Knowledge Hub. See [Release management](/using/deployments/release-management).</Warning>
 
 ## Open Brain
 
@@ -57,18 +56,18 @@ Three scopes, kept distinct, insert them through the visible picker rather than 
 
 ## Using AI fill and Assistant
 
-Individual **Fill** actions overwrite a field, copy anything you need first, then review the result. **Fill All with AI** targets empty fields; review every generated value before publishing. The Superhuman **Assistant** can propose Brain edits: **Approve** writes them to the Sandbox draft only, it does not publish or promote. Keep Assistant **Lightning mode** off unless you are authorized and understand the requested action.
+Individual **Fill** actions overwrite a field, copy anything you need first, then review the result. **Fill All with AI** targets empty fields; review every generated value before publishing. The Superhuman **Assistant** can propose Brain edits: **Approve** writes them to Sandbox only, it does not publish. Keep Assistant **Lightning mode** off unless you are authorized and understand the requested action.
 
 ## Publish and release
 
-Confirm the Superhuman and **Sandbox**, complete required fields, remove conflicting guidance, confirm pinned references point to the intended enabled document version, review AI-filled fields, and wait for **Saved**. Then **Publish to Sandbox** (review the Brain/Knowledge components), test the frozen release through a Sandbox deployment preview, and promote the complete snapshot through [Release Management](/using/deployments/release-management). Do not use a deployment's inline **Promote to Production** for Brain changes.
+Confirm the Superhuman and **Sandbox**, complete required fields, remove conflicting guidance, confirm pinned references point to the intended enabled document version, review AI-filled fields, and wait for **Saved**. Then test through a Sandbox deployment preview, select **Publish**, confirm the Brain card is selected, review **Show changes**, and publish. See [Release management](/using/deployments/release-management).
 
 ## Troubleshooting
 
 - **Cannot edit a field**: confirm Sandbox (not Production); check whether it belongs to Internal Blocks and is intentionally disabled; otherwise ask an administrator to review access.
 - **"Failed to save draft"**: stop before publishing, confirm required fields are valid, retry, and wait for **Saved**.
-- **Publish did not include my Brain changes**: confirm the draft shows **Saved**, complete required fields, and confirm **Brain** is selected in the component review.
-- **Production does not show my latest edit**: confirm the edit reached **Saved**, was included in a new Sandbox release, was tested, and the complete release was promoted through Release Management.
+- **Publish did not include my Brain changes**: confirm the change shows **Saved**, complete required fields, and confirm the **Brain** card is selected in the Publish panel.
+- **Production does not show my latest edit**: confirm the edit reached **Saved**, was tested, and was published with the Brain selected. If **Publish** is blocked, a document the Brain refers to is missing; see [Release management](/using/deployments/release-management).
 
 ## Related
 

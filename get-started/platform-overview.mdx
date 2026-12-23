@@ -42,7 +42,7 @@ Use the **Workspace** tab for objects and settings that sit above an individual 
 
 ### Superhuman navigation
 
-Use the **Superhuman** tab when the task belongs to one selected Superhuman. The header shows a Superhuman selector, **Sandbox**/**Production** tabs, and a **Release Management** button.
+Use the **Superhuman** tab when the task belongs to one selected Superhuman. The header shows a Superhuman selector, **Sandbox**/**Production** tabs, and the **Publish** button.
 
 | Page | What it is for |
 | --- | --- |
@@ -52,11 +52,11 @@ Use the **Superhuman** tab when the task belongs to one selected Superhuman. The
 | **Engagement** | Explore conversations and engagement details. |
 | **Scorecard** | Define or review structured conversation evaluation and scoring. |
 | **Signal Studio** | Configure the signals used to identify meaningful conversation events or outcomes. |
-| **Superhuman Knowledge** | Choose which Knowledge Hub items this Superhuman can use, and publish to Sandbox. |
+| **Superhuman Knowledge** | Choose which Knowledge Hub items this Superhuman can use. |
 | **Deployments** | Create, duplicate, open, preview, and configure the Superhuman's deployments. |
 | **Settings** | Manage settings for the selected Superhuman. |
 
-**Release Management** is a header-level control, not a sidebar page. Use it to manage the Superhuman's Brain and Knowledge release history between Sandbox and Production. Deployment configuration has a separate promotion control inside the deployment editor.
+**Publish** is a header-level control, not a sidebar page. It makes saved changes to the Brain, the Knowledge Hub and deployments live, and its **History** tab lists earlier releases. See [Release management](/using/deployments/release-management).
 
 ## Check your scope before editing
 
@@ -68,15 +68,11 @@ On **Assistant**, the boundary is explicit: it is Sandbox-only, and directs you 
 
 ## Sandbox, Production, and release boundaries
 
-Sandbox is for building and testing; Production is live. There is **no single universal promotion action**:
+Sandbox is for building and testing; Production is live. **Save** puts a change in Sandbox, and **Publish** makes saved changes live. The Brain, the Knowledge Hub and each deployment are separate cards in the Publish panel, and only the cards you select go live.
 
-- Brain and Knowledge changes use the Superhuman publishing and **Release Management** flow.
-- A deployment has its own **Promote to Production** action inside the deployment editor.
-- Persona and other workspace-scoped changes begin outside the Superhuman environment tabs but can affect deployments that reference them, test the resulting deployment before relying on it.
+<Warning>Publishing takes effect immediately. Check each card with **Show changes** before you publish.</Warning>
 
-<Warning>The deployment editor's **Promote to Production** can take effect immediately and may not present a separate confirmation dialog. Treat selecting it as a live production action.</Warning>
-
-Do not assume saving a Sandbox change updates Production. Follow the page-specific publish/promote steps in Brain, Superhuman Knowledge, Release Management, or the deployment editor, then verify in the intended environment.
+Do not assume saving a change updates Production. Publish, then verify in Production.
 
 ## Choose the right starting page
 
@@ -94,7 +90,7 @@ Do not assume saving a Sandbox change updates Production. Follow the page-specif
 | Review aggregate performance | **Analytics** |
 | Configure evaluation criteria | **Scorecard** |
 | Define detectable outcomes or events | **Signal Studio** |
-| Move Superhuman changes toward Production | **Release Management** |
+| Make saved changes live, or go back to an earlier release | **Publish** (top right) |
 
 ## Safe navigation checklist
 
@@ -102,7 +98,7 @@ Do not assume saving a Sandbox change updates Production. Follow the page-specif
 - Confirm the selected Superhuman in the header.
 - Confirm Sandbox or Production before reviewing data or changing configuration.
 - Treat shared workspace objects (Personas, Knowledge Hub content) as reusable dependencies, review which deployments use one before changing it.
-- Treat **Promote to Production** and other release actions as production-impacting.
+- Treat **Publish** and **Revert to this version** as production-impacting.
 - Verify the final behavior in the intended deployment and environment.
 
 ## Related
