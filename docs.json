@@ -80,6 +80,7 @@
             "pages": [
               "using/sub-agents/overview",
               "using/sub-agents/calendar-routing",
+              "using/sub-agents/live-chat-handoff",
               "using/sub-agents/scheduling-links",
               "using/sub-agents/live-demo"
             ]
