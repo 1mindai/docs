@@ -15,10 +15,6 @@ Every deployment has two states: **Sandbox** (safe editing; changes isolated) an
 
 <Note>Rule of thumb: same role + same knowledge base = one Superhuman, add a deployment. If either differs, create a new Superhuman.</Note>
 
-<Info>
-  **In review (DOCS-61).** Sections 1, 2, 6, 7, 8, 9 and the FAQ are updated to match the console and are pending review. Remove this banner before publishing.
-</Info>
-
 ## Prerequisites
 
 - **The right role.** Workspace Admins and Superhuman Managers can create and edit deployments. See [Roles and permissions](/configuring/administration/roles-and-permissions).
@@ -47,8 +43,6 @@ To start from an existing setup instead, open that deployment's menu on its card
 - **Let visitors change voice speed**: shows a **Speed** button in the call toolbar, for voices that support it.
 - **Require an access code for the preview link**: the preview link only works with its access code added. Launcher scripts already on your site aren't affected.
 - **Auto-start on form load** (Beta): visitors skip the welcome screen and **Begin** button, and the session starts at once. Test it thoroughly before you turn it on in production.
-
-{/* TODO (DOCS-61, reviewer): Remember user and ZoomInfo enrichment no longer appear in a deployment's customer-visible settings (console, 2026-12-14). Confirm where a customer turns Remember user on now, or whether 1mind sets it. */}
 
 Allowed domains are set on the **Launch Settings** tab. See [section 6](#6-launch-settings).
 
@@ -253,9 +247,7 @@ When you open **Publish** from a deployment's page, only that deployment is sele
 
 Each deployment keeps its own history on its **History** tab, which shows what's different between Sandbox and Production, and who changed what.
 
-- **Review changes** compares the current Sandbox with the current Production, section by section (Basics, Experience Builder, Context and Campaign Tracking), with when each was last published or updated. Turn on **Only view changes** to hide sections that match. When you're ready, select **Publish**.
-
-{/* TODO (DOCS-61, Sonaksh Saraswat): confirm Review changes (with Only view changes) is still on a deployment's card and History tab after the Publish panel change, and that it no longer has its own publish button. */}
+- **Review changes** (on the deployment's card) opens **Sandbox vs. Production**, which compares the two section by section (Basics, Experience Builder, Context and Campaign Tracking), with when each was last published or updated. Turn on **Only view changes** to hide sections that match. When you're ready, select **Publish**.
 - **Past changes** lists every saved change with the date and time, who made it, the environment, the sections changed and how many settings changed. Open an entry to see each setting's value before and after. Changes made by 1mind show as **System** or **1mind Support**.
 
 ## FAQ
