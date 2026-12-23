@@ -34,8 +34,6 @@ This section is for RevOps admins and web developers adding 1mind booking to an 
 
 You keep your existing form.
 
-{/* TODO (Vishal): confirm 1mind.booking.ready / 1mind.booking.prefill (attune PR #207 and related) are in Production by end of week, and the final message format below. */}
-
 ### Before you start
 
 Confirm each of these first:
@@ -247,7 +245,7 @@ Add this example to your next page. It opens the pop-up, answers `1mind.booking.
 ```html
 <dialog id="booking-dialog">
   <button type="button" id="booking-close">Close</button>
-  <iframe id="booking-frame" title="Book a meeting" referrerpolicy="strict-origin"
+  <iframe id="booking-frame" title="Book a meeting"
           style="width: 100%; height: 700px; border: 0;"></iframe>
 </dialog>
 
@@ -324,11 +322,9 @@ Add this example to your next page. It opens the pop-up, answers `1mind.booking.
 **Good to know**
 
 - Send the prefill message to `https://book.1mind.com` exactly, as in the example. Never use `*`.
-- Keep the `referrerpolicy="strict-origin"` attribute on the iframe. {/* TODO (Vishal): confirm whether strict-origin is required for the approved-hostname check. */}
+- Every error sends `1mind.routing.failed`, so your page can always close the pop-up. `1mind.routing.not_routed` means your workflow ran and decided not to offer a meeting.
 - If your site has a Content Security Policy, allow `https://book.1mind.com` in `frame-src`.
 - Your 1mind team can share a sample that fits your existing form script.
-
-{/* TODO (Vishal): confirm every failure (rate limited, link unavailable, invalid input) now sends 1mind.routing.failed, so the pop-up always closes. */}
 
 #### Option B: Redirect
 
