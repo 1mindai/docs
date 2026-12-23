@@ -96,11 +96,31 @@ For the full steps, see [Microphone blocked by your website's Permissions-Policy
 
 This works in the other direction: it controls which of your sites a Superhuman deployment runs on.
 
-1. Open the deployment and go to the **Launch Settings** tab.
+1. Open the deployment in **Sandbox** and go to the **Launch Settings** tab.
 2. Under **Access**, find **Allowed domains**.
-3. Allow all domains, or list the specific domains this deployment can run on.
+3. Allow all domains, or add each site the deployment can run on, one entry per site.
+4. Select **Publish**. The change reaches your live site only after you publish it.
 
-The launcher only runs on the domains you allow. Add every host you use, and use exact domains where possible.
+The launcher only runs on the sites you list.
+
+### What to enter
+
+Enter only the site name, exactly as it appears in the browser's address bar between `https://` and the next `/`. Leave out `https://`, paths, ports and the trailing slash.
+
+| Right | Wrong |
+| --- | --- |
+| `www.example.com` | `https://www.example.com/` |
+
+A copied web address won't match anything, and the console doesn't warn you. If you paste one, the Superhuman stops appearing on that site.
+
+- **Each subdomain is its own entry.** `example.com` and `www.example.com` are different sites. List every site that carries the deployment, including language and regional sites (`fr.example.com`), staging and preview sites.
+- **Wildcards.** `*.example.com` covers every subdomain of `example.com`, but not `example.com` itself. Add `example.com` as its own entry if the Superhuman runs there too. Use a wildcard only if you want the deployment allowed on every subdomain you own.
+
+### Check that it worked
+
+After you publish, open a page that carries the Superhuman on each site you listed, and confirm it appears. A site that isn't on the list doesn't show the Superhuman.
+
+{/* TODO (DOCS-116, Priyam Shah): confirm what a visitor sees on a site that isn't listed (nothing at all, or an error), and that Allowed domains is edited in Sandbox and reaches the live site only after publishing. */}
 
 ## Check whether your network is the cause
 

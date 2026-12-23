@@ -40,7 +40,7 @@ Use this reference when something in the portal is missing, unavailable, out of 
 ## Deployments and previews
 
 - **The embedded preview does not load**: use **Retry** or **Open in new tab**; confirm the deployment has a selected Persona and complete required configuration.
-- **Launcher code does not run on a site**: the launcher executes only on allowed domains in **Launch Settings → Access**; add every approved host and use exact domains where possible.
+- **Launcher code does not run on a site**: the launcher runs only on the sites listed in **Launch Settings → Access → Allowed domains**. Check that each entry is a site name such as `www.example.com`, not a full web address such as `https://www.example.com/`, and that every subdomain is listed. Publish the deployment after a change. See [Limit where a Superhuman can run](/configuring/administration/network-requirements#limit-where-a-superhuman-can-run).
 - **A deployment disappeared after archive**: open **Manage Deployments → Archived**; within seven days, **Unarchive** (a paired peer may also reactivate, read the dialog).
 
 ## Integrations and events
