@@ -10,7 +10,7 @@ Influence attribution syncs Accounts, Leads, Contacts, and Opportunities from yo
 
 ## Requirements
 
-- **Salesforce CRM** (HubSpot is in development).
+- **Salesforce CRM**.
 - **Salesforce Admin privileges**: the person who installs the package and authenticates with 1mind must be the Salesforce admin for your production instance, and must also be invited as a Workspace Admin in the [1mind Console](https://app.1mind.com).
 - **Read access** to Accounts, Contacts, Leads, and Opportunities for the connected CRM instance.
 
@@ -43,11 +43,11 @@ You can adjust the threshold to fit your definition of influence, your metrics a
 
 **Who can see our data, and how is it stored?** You connect your CRM with read permissions on accounts, contacts, leads, and opportunities for necessary fields only. 1mind can only read what the connected CRM user can access. By default, records sync back to your 1mind org creation date. Data is scoped to your 1mind account and accessible only to your Workspace Admin role members, and is treated the same as any other record in 1mind per your Terms of Service.
 
-**How does account matching work?** By default, 1mind cross-references the account domain in 1mind against the account website field in your CRM. If CRM hygiene is imperfect, some accounts may not match and relevant Opportunities won't be included, the report's accuracy reflects the records in the CRM. (Roadmap: customizable matching logic and tiebreaker rules when multiple accounts share a domain.)
+**How does account matching work?** By default, 1mind cross-references the account domain in 1mind against the account website field in your CRM. If CRM hygiene is imperfect, some accounts may not match and relevant Opportunities won't be included, the report's accuracy reflects the records in the CRM.
 
 **How do you distinguish "1mind influenced this deal" from "1mind just happened to be present"?** Timeline: only opportunities opened or still active *after* a first meaningful 1mind conversation at that account are counted. 1mind never claims credit for deals that predated its first touch.
 
-**An enterprise account with subsidiaries and multiple open opportunities, does one chat influence all of them?** Not necessarily. Where subsidiaries have distinct domains, matching happens at that level and attribution stays scoped to a single account record. Where subsidiaries share a domain, the first account returned is used today (which may miss some influenced opportunities until configurable tiebreaker rules ship).
+**An enterprise account with subsidiaries and multiple open opportunities, does one chat influence all of them?** Not necessarily. Where subsidiaries have distinct domains, matching happens at that level and attribution stays scoped to a single account record. Where subsidiaries share a domain, the first account returned is used, which can miss some influenced opportunities.
 
 **Which objects and fields are synced?**
 
@@ -60,4 +60,4 @@ You can adjust the threshold to fit your definition of influence, your metrics a
 
 - [Salesforce integration](/configuring/integrations/salesforce/overview) · [Salesforce OAuth & package install](/configuring/integrations/salesforce/oauth-setup) · [Pre & Post Processing](/developers/pre-post-processing) · [Analytics & Attribution](/using/analytics-attribution)
 
-For help with setup or validating your influence report, contact [support@1mind.com](mailto:support@1mind.com) or your 1mind Customer Success Manager.
+For help with setup or validating your influence report, contact your 1mind Customer Success Manager.
