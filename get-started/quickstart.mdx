@@ -8,11 +8,7 @@ status: "published"
 This quickstart walks through building a new Superhuman, connecting the identity visitors see and its knowledge, testing the complete experience in Sandbox, and releasing it to Production.
 
 <Note>
-  There are **two separate Production paths**, and promoting one does not promote the other:
-  1. **Brain and Knowledge** are published as a frozen Sandbox release and promoted through **Release Management**.
-  2. **Deployment configuration** is saved, previewed, and promoted from the deployment editor.
-
-  Complete and verify both when a launch changes the Superhuman *and* its deployment.
+  Every change has two steps: **Save** puts it in Sandbox for testing, and **Publish** (top right) makes it live. The Brain, the Knowledge Hub and your deployments publish from the same panel, and only the cards you select go live. See [Release management](/using/deployments/release-management).
 </Note>
 
 ## Before you begin
@@ -60,15 +56,12 @@ A successful upload confirms ingestion only. It does not publish anything to San
 4. Configure the greeting, and enable only the tools, skills, and variables the first experience needs.
 5. Wait for the **Saved** indicator before leaving.
 
-<Warning>Never store passwords, API keys, or other secrets in Brain fields or variables. **Saved** means the draft persisted, not that it was published to Sandbox or promoted to Production.</Warning>
+<Warning>Never store passwords, API keys, or other secrets in Brain fields or variables. **Saved** means the change is in Sandbox, not that it is live.</Warning>
 
-## 6. Publish Brain and Knowledge to Sandbox
+## 6. Save Brain and Knowledge
 
-1. Confirm Brain shows **Saved** and knowledge has finished processing.
-2. Select **Publish to Sandbox**, then choose **Brain** and/or **Knowledge** for the release.
-3. Resolve any validation messages, review the change summary, and complete the publish.
-
-A component left unselected keeps the version from the previous Sandbox release. Publishing to Sandbox does not change Production.
+1. Confirm the Brain shows **Saved** and knowledge has finished processing.
+2. Nothing is live yet. Saved changes are in Sandbox, ready to test in step 8.
 
 ## 7. Create and configure the deployment
 
@@ -80,29 +73,24 @@ A component left unselected keeps the version from the previous Sandbox release.
 
 ## 8. Preview and test in Sandbox
 
-Start a new test conversation against the Sandbox release and verify the Persona identity, Brain behavior and boundaries, each enabled knowledge source, deployment-specific settings, and at least one edge case (missing variable, unsupported request, unmatched page, alternate language).
+Start a new test conversation in Sandbox and verify the Persona identity, Brain behavior and boundaries, each enabled knowledge source, deployment-specific settings, and at least one edge case (missing variable, unsupported request, unmatched page, alternate language).
 
-## 9. Promote the Superhuman release to Production
+## 9. Publish
 
-1. Open **Release Management** and confirm the current Sandbox release matches what you tested.
-2. Select the Superhuman-level **Promote to Production**, review the current-versus-incoming summary, and add a release note.
-3. Complete the action and confirm the promoted release is current in **Version History → Production**.
+1. Select **Publish** at the top right.
+2. Select the Brain, the Knowledge Hub and the new deployment. On a Superhuman's first publish, the Brain and the Knowledge Hub go live together.
+3. Use **Show changes** on each card to check what's going live, then name the release and add a note.
+4. Select **Publish**. It takes effect immediately.
 
-Production promotion moves the complete frozen snapshot. It is not a second chance to pick individual components.
+Verify before sharing or installing the launcher code. See [Release management](/using/deployments/release-management).
 
-## 10. Promote the deployment separately
-
-<Warning>Selecting the inline **Promote to Production** action immediately promotes the saved deployment, with no intervening confirmation dialog. Treat it as the final Production action.</Warning>
-
-Confirm the correct Superhuman and deployment, that the saved configuration is exactly what you tested, and that the intended Brain/Knowledge release is current in Production. Then promote, and verify before sharing or installing the launcher code.
-
-## 11. Verify Production
+## 10. Verify Production
 
 Run a short end-to-end smoke test through the live surface: Persona identity, one core Brain behavior and one boundary, one knowledge-dependent question, and the primary CTA/handoff. Record the released version, deployment, time, and result per your launch process. If Production differs from Sandbox, stop rollout and compare release, deployment, Persona, knowledge version, launch domain, and session inputs before changing anything.
 
 ## Rollback cautions
 
-- **Release Management → Version History → Production → Revert** restores an earlier Brain/Knowledge snapshot; it does not restore deployment configuration or a deleted Knowledge Hub source.
+- **Publish → History → Revert to this version** goes back to an earlier Brain and Knowledge Hub release. Each deployment has its own **History** tab. Reverting doesn't change unpublished edits or bring back a deleted Knowledge Hub source.
 - Deleting a Superhuman is permanent and removes every deployment beneath it. To stop new sessions, ask your 1mind Customer Success Manager to archive the deployment instead (it can be restored for seven days).
 
 ## Related

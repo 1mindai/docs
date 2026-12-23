@@ -1,55 +1,93 @@
 ---
 title: "Release management"
-description: "How a Superhuman's tested Brain, goals, and Knowledge move from Sandbox to Production, publish, promote, version history, and revert, and how that differs from deployment promotion."
+description: "How saved changes to a Superhuman's Brain, Knowledge Hub and deployments go live with Publish, what the Editing, Saved and Live labels mean, and how to go back to an earlier release."
 contentType: "reference"
 status: "published"
 ---
 
-**Release Management** controls how a Superhuman's tested Brain, goals, and Knowledge move from Sandbox to Production, and keeps the release history used to restore an earlier version. Open it from the **Release Management** button in the Superhuman header.
+<Info>
+  **In review (DOCS-119).** This page is rewritten for the Save and Publish flow and is pending review. Remove this banner before publishing.
+</Info>
 
-## Three lifecycle states
+Every change to a Superhuman goes through two steps: **Save** puts it in Sandbox, where you can preview and test it, and **Publish** makes saved changes live in Production, where visitors see them. The Brain, the Knowledge Hub and your deployments all publish from the same **Publish** panel.
 
-| State | Purpose | Editable? | Customer impact |
+## Save and Publish
+
+| Step | Where | What it does | Who sees it |
 | --- | --- | --- | --- |
-| **Sandbox draft** | Your current saved work in Brain and Superhuman Knowledge | Yes | Not live, not yet a frozen test release |
-| **Sandbox release** | A frozen snapshot created with **Publish to Sandbox** | No (publish another to replace) | Testable in Sandbox |
-| **Production release** | The complete Sandbox release promoted to Production | Read-only | Live for Production experiences |
+| **Save** | The Save bar at the bottom of the Brain, a deployment or the Knowledge Hub | Puts your changes in Sandbox | You and your team, in the preview and in Sandbox |
+| **Publish** | The **Publish** button at the top right | Makes saved changes live in Production | Visitors |
 
-Three actions: **Publish to Sandbox** creates a frozen testable release from the components you select; **Promote to Production** makes that complete release live; **Revert** makes an earlier release current again in the same environment without overwriting the editable draft.
+The **Publish** button shows how many saved changes are waiting. When nothing is waiting, it reads **Live · History**.
 
-## The two Production paths
+Unsaved deployment edits are kept as a draft in your browser, so you can leave a page and come back to them.
 
-<Warning>
-  **Superhuman Brain/goals/Knowledge** are released through Release Management. **A deployment** has its own inline **Promote to Production** in its editor, which takes effect immediately with no confirmation dialog. Promoting one path does not promote the other, and Release Management does not roll back deployment configuration.
-</Warning>
+<Frame>
+  <img src="/images/release-management-save-bar.png" alt="Save bar at the bottom of the Brain, showing one unsaved edit with Discard and Save" />
+</Frame>
 
-## Publish to Sandbox
+## Editing, Saved and Live
 
-Saving does not create a frozen release. When the draft is ready to become testable: save all Brain and Knowledge edits, complete required Brain fields, wait for Knowledge processing, then **Publish to Sandbox** (from Brain or Superhuman Knowledge) and review the component checklist. A **selected** component contributes its latest draft; an **unselected** component keeps the version from the previous Sandbox release. Always inspect the checklist even when publishing from a component-specific page. Publishing does not change Production.
+Brain blocks, deployment tabs and Knowledge Hub rows carry a label that shows where each change is:
 
-## Review "READY TO PROMOTE"
+| Label | Meaning |
+| --- | --- |
+| **Editing** | Changed but not saved yet. |
+| **Saved** | In Sandbox, ready to preview. Not live yet. |
+| **Live** | What visitors see. |
 
-Treat **READY TO PROMOTE** as an *availability* indicator, a Sandbox release is eligible for promotion. It is not a test result, an approval, or proof that every intended draft change is included. Confirm the release identity, review its change summary, and complete Sandbox testing before promoting.
+Hover a label for a short explanation.
 
-## Promote to Production
+## Publish your changes
 
-Promotion copies the **complete frozen Sandbox release**: Brain, goals, and Knowledge together (component selection already happened at publish). Confirm the latest Sandbox card is the release you tested, select **Promote to Production**, review every current-versus-incoming summary, add a concise release note, and complete the confirmation. Wait for the job to finish, then verify the new Production release in **Version History → Production** and run an end-to-end check on the live surface. The review is a release summary, not a field-by-field diff, targeted Sandbox tests remain necessary. The flow has no second-person approval step; complete your team's approval process before the final action.
+1. Select **Publish** at the top right. The **Publish changes** panel opens: ticked changes go live, and unticked ones stay saved.
+2. Choose what goes live. The panel lists the Brain, the Knowledge Hub and each deployment as a card.
+   - Opened from the top bar, the Brain and the Knowledge Hub are selected and deployments are not.
+   - Opened from a deployment's page, only that deployment is selected.
+   - You can publish the Brain without the Knowledge Hub.
+3. Check what you're publishing. **Show changes** on a card lists each setting with its old and new value. **Check before you publish** lets you open each deployment's preview, or ask the Assistant to test it.
+4. Optionally name the release and add a note.
+5. Select **Publish**.
 
-## Version history and revert
+Anything you leave unselected stays saved in Sandbox, ready to publish later.
 
-**Version History** has separate **Sandbox** and **Production** tabs; each release card shows identifier, author/timestamp, Brain/Knowledge badges, an optional release note, **Current**, and **Revert** on eligible older releases. **Revert** makes a selected historical release current again in the same environment: it restores that release's Brain, goals, and Knowledge together, creates a new history entry, leaves the editable Sandbox draft unchanged, does not restore deployment configuration, and does not partially restore only Brain or only Knowledge. Use **Production Revert** to recover from a live problem (acts directly on Production history, no need to republish through Sandbox), then fix the underlying issue in Sandbox and promote a corrected release when ready.
+On a Superhuman's first publish, the Brain and the Knowledge Hub go live together. A deployment's first publish can also copy its workflows.
 
-## Promote a deployment separately
+<Frame>
+  <img src="/images/release-management-publish-panel.png" alt="Publish changes panel listing deployments as cards, each with a checkbox and Show changes" />
+</Frame>
 
-To release deployment configuration, open the deployment, review every tab, test in Sandbox, and select the inline **Promote to Production** only when you are ready for it to go live immediately. Deployment configuration is not included in Version History Revert, if a deployment promotion is wrong, correct it in Sandbox, retest, and promote the corrected configuration.
+## When Publish is blocked by a missing document
+
+If the Brain refers to a document that's missing from the Knowledge Hub, Publish is blocked until you fix it. Add the document back, or remove the reference to it from the Brain, then save and publish again.
+
+{/* TODO (DOCS-119, Sonaksh Saraswat): confirm what the panel shows when Publish is blocked (the message and whether it names the document), and the fix to describe. */}
+
+## Go back to an earlier release
+
+The **History** tab in the Publish panel lists every release of the Brain and the Knowledge Hub: who published it, when, and what changed. Switch between **Sandbox** and **Production** to see each environment's releases, and open **What changed** on a release for details. The live release is marked **Live**. Each deployment keeps its own history on its **History** tab.
+
+To go back, open the release in **History** and select **Revert to this version**.
+
+Reverting doesn't change your unpublished edits. Anything you've saved but not published stays in Sandbox.
+
+<Frame>
+  <img src="/images/release-management-history.png" alt="History tab of the Publish panel, with a Sandbox and Production switch, the live release and Revert to this version on an earlier one" />
+</Frame>
+
+## Who can publish
+
+{/* TODO (DOCS-119, Sonaksh Saraswat): confirm which roles can publish and revert. Roles and permissions says Superhuman Managers can, and the earlier version of this page named Workspace Admin and Super Admin. */}
+
+Super Admins, Workspace Admins and Superhuman Managers can publish and revert. See [Roles and permissions](/configuring/administration/roles-and-permissions). If you don't see **Publish**, ask your Workspace Admin for access.
 
 ## Troubleshooting
 
-- **Publish fails while Knowledge is processing**: wait for every intended document to finish, then reopen the flow.
-- **Brain is selected but does not enter the release**: complete all required Brain fields, save, reopen Publish, and confirm Brain is selected.
-- **Promote/Revert is missing**: your role may not include release control; ask a Workspace Admin or Super Admin. (Workspace Admin and Super Admin are the safest documented roles for managing releases.)
-- **A deployment change is live but the Brain change is not**: the two paths are separate; review Brain/Knowledge here and the deployment in its own editor.
+- **My change isn't live**: check that you saved it, then that its card was selected when you published. Unselected changes stay in Sandbox.
+- **Publish is blocked**: a document the Brain refers to is missing. See [When Publish is blocked by a missing document](#when-publish-is-blocked-by-a-missing-document).
+- **A deployment change is live but the Brain change isn't**: each card publishes only when it's selected. Open **Publish** from the top bar and select the Brain.
+- **I can't see Publish**: your role may not include publishing. Ask your Workspace Admin.
 
 ## Related
 
-- [Brain](/using/superhumans/brain) · [Superhuman Knowledge](/configuring/knowledge/superhuman-knowledge) · [Create & configure a deployment](/using/deployments/create-and-configure) · [Build your first Superhuman](/get-started/quickstart)
+- [Brain](/using/superhumans/brain) · [Knowledge Hub](/configuring/knowledge/overview) · [Create & configure a deployment](/using/deployments/create-and-configure) · [Build your first Superhuman](/get-started/quickstart)
