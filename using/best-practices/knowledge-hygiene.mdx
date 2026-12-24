@@ -1,0 +1,71 @@
+---
+title: "Knowledge source hygiene"
+description: "How to keep a Superhuman's knowledge current: choose sources, set refresh schedules, update or retire documents without leaving old copies, decide what's presentable, and fix content that conflicts."
+contentType: "explanation"
+status: "draft"
+---
+
+<Info>
+  **In review (DOCS-92).** This page is new and pending review. Remove this banner before publishing.
+</Info>
+
+A Superhuman answers from the knowledge you give it. When two documents disagree, or an old copy outlives its replacement, the Superhuman can give an out-of-date answer with full confidence. This page is a routine for keeping knowledge clean. For the steps in the console, see [Knowledge Hub](/configuring/knowledge/overview).
+
+## Choose your sources
+
+- **Give each Superhuman only what its job needs.** A Superhuman for inbound demos doesn't need your support runbooks. When you add content from the workspace view, every Superhuman is selected by default, so change the selection under **Add to Superhumans** first.
+- **Prefer one source of truth per topic.** If your pricing lives on a web page and in a deck, keep the one you update and leave the other out.
+- **Sync focused folders, not whole drives.** A focused folder keeps drafts and archives out.
+- **Leave out what a Superhuman shouldn't repeat.** See [What not to upload](/configuring/knowledge/overview#what-not-to-upload).
+
+## Keep it current
+
+Each kind of source has its own refresh:
+
+| Source | How it stays current | What to set |
+| --- | --- | --- |
+| Connected drive or Notion | Syncs on a schedule: every 1, 3, 6, 12 or 24 hours | Pick a schedule that matches how often the folder changes. The connection's **Overview** tab shows the last and next sync. |
+| Website | **Auto-refresh** re-crawls weekly or monthly | Turn on auto-refresh for pages that change. A page no longer linked from your site drops out on the next crawl. |
+| Uploaded file | Doesn't change until you replace it | Put a review date on your calendar for each important file. |
+
+A refreshed or synced change lands in Sandbox. It reaches visitors only after you publish with the Knowledge Hub selected. See [Release management](/using/deployments/release-management).
+
+## Update or retire a document
+
+- **To update a file, replace it.** Open the row menu, choose **Edit**, then **Replace file**. Deleting the old file and uploading a new copy splits search results and breaks any pin on the old document.
+- **To fix only how slides look**, such as a font that didn't load, upload a clean PDF of the deck with the same number of pages, using **Replace visuals**.
+- **To retire a document from one Superhuman**, use **Remove from Sandbox** in that Superhuman's view. It stays in the library for others.
+- **To retire it everywhere**, delete it. A live Superhuman keeps its published copy until you publish again, so publish each Superhuman listed under **Stays live until republished**.
+- **For a connected source, remove the file at its source.** It leaves Knowledge Hub on the next sync.
+
+After any of these, publish. Until you do, Production keeps the old version.
+
+## Decide what's presentable
+
+**Presentable** decides whether a Superhuman can show a document to a visitor, such as a deck or a one-pager. A non-presentable document can still inform an answer.
+
+- Mark **Presentable** only for final, visitor-ready material.
+- Keep drafts, internal material and pricing that hasn't been cleared **Non-presentable**.
+- New web links start as non-presentable. For a connection, its **Presentable documents** setting decides, so check it when you set up the connection.
+
+## Find and fix conflicting content
+
+1mind doesn't pick a winner when two sources disagree, and doesn't prefer the newest document. A person decides which source is right and fixes the other one.
+
+1. **Find it.** [Scorecard](/using/superhumans/scorecard) flags a **Knowledge Conflict** when it finds one in a conversation it evaluated. Scorecard reviews a sample of conversations after they end, so also check answers yourself after any big content change.
+2. **Decide which source is right.** Ask the owner of each document. The newer one isn't always right.
+3. **Fix it at the source.** Replace the wrong file, update the web page, or remove the outdated document. Don't add a third document to correct the other two.
+4. **Publish and check.** Publish with the Knowledge Hub selected, then ask the Superhuman the question again in Sandbox and in Production.
+
+## A routine to repeat
+
+| When | What to do |
+| --- | --- |
+| Every week | Check Scorecard for Knowledge Conflict findings and fix any at the source. |
+| Every month | Filter Knowledge Hub by **Status** for **Failed** or **Needs attention**, and by **Used by** for documents nobody uses. Fix or remove them. |
+| Every quarter | Review each Superhuman's documents with their owners. Replace anything out of date, and check each connection's sync schedule and presentable setting. |
+| After a launch or a pricing change | Update the source documents first, publish, then ask the Superhuman about the change. |
+
+## Related
+
+- [Knowledge Hub](/configuring/knowledge/overview) · [Website crawling](/configuring/knowledge/website-crawling) · [Knowledge integrations](/configuring/knowledge/integrations/overview) · [Scorecard](/using/superhumans/scorecard) · [Release management](/using/deployments/release-management)
