@@ -80,6 +80,28 @@ your team usually joins, including meetings hosted by other organizations: a
 successful test in your own Teams organization doesn't guarantee access to
 another organization's meetings.
 
+**Zoom's "Only authenticated users can join" setting turns the Superhuman away.**
+With this setting on, Zoom only admits people signed in to a Zoom account, and
+turns everyone else away before the waiting room, the Superhuman included. Zoom
+is doing what the host's setting tells it to, as it would for any guest. The
+setting lives on the host's Zoom room or meeting, so if it's on for a host's
+personal meeting room, the Superhuman is turned away from every meeting held in
+that room, while it still joins the host's other meetings.
+
+To let the Superhuman join, the host turns the setting off in Zoom:
+
+- **Personal meeting room:** in Zoom, go to **Meetings → Personal Room → Edit**,
+  and under **Security**, turn off **Only authenticated users can join**.
+- **One scheduled meeting:** edit the meeting in Zoom and turn off the same
+  setting under **Security**.
+
+If the setting is grayed out, the host's Zoom admin has locked it for the account
+or group, and only that admin can change it. If the host's Zoom account requires
+a security option, keep a passcode in the invite link rather than relying on the
+waiting room alone. The setting may be on deliberately, for meetings where the
+host doesn't want the Superhuman, so changing it is the host's choice. For a
+single call, the host can also use a different meeting link that allows guests.
+
 ## Two ways to bring your Superhuman to a meeting
 
 ### Instant: paste a meeting link
@@ -319,7 +341,8 @@ Give your Superhuman a file it doesn't already have, such as a one-pager or a sl
 | In waiting room | Waiting to be let in. Ask the host to admit it; it waits patiently and joins the moment it's admitted. |
 | Invalid link | The link is malformed, expired, or points to a non-existent meeting. Double-check it; scheduling rejections also arrive by email with the reason. |
 | Meeting locked | The host locked the meeting. Ask them to unlock it, then use Rejoin. |
-| Sign-in or registration required | The meeting requires authenticated/registered participants. Loosen that for this meeting, or use a guest-allowed link. |
+| Sign-in or registration required | The meeting only admits signed-in or registered participants. On Zoom, this is usually **Only authenticated users can join** on the host's meeting or personal room; if it's on for a personal room, every meeting in that room is affected. See [Admission works like any external guest](#admission-works-like-any-external-guest) to turn it off, or use a link that allows guests. |
+{/* TODO (DOCS-103, Matt Kern): confirm the console's exact status label and message for this refusal. */}
 | Wrong password | The link's embedded passcode is missing or incorrect. Re-copy the full invite link including the passcode. |
 | Not speaking when expected | Check the engagement mode: Silent never speaks; Standby speaks only when someone calls on it by name. Switch to Active in the console or the 1mind Remote, or send `/active` in chat. On Teams and Meet, start the message with the Superhuman's @mention (`@<Superhuman name> /active`); without it, the command is ignored with no reply. |
 | No answers in the meeting chat | Chat Q&A may be off for this meeting or deployment. Flip the switch on the live meeting screen, or enable it when briefing. |
@@ -356,6 +379,9 @@ Give your Superhuman a file it doesn't already have, such as a one-pager or a sl
   </Accordion>
   <Accordion title="What happens with waiting rooms and lobbies?">
     It waits. The console shows "In waiting room" with a prompt to ask the host to admit it, and it joins the moment it's let in. It is never cancelled just for waiting.
+  </Accordion>
+  <Accordion title="Why does it join some of my Zoom meetings but never the ones in my personal room?">
+    Your personal meeting room probably has **Only authenticated users can join** turned on. Zoom turns away anyone not signed in to Zoom, the Superhuman included, from every meeting held in that room. Turn the setting off under **Meetings → Personal Room → Edit → Security** in Zoom, or ask your Zoom admin if it's grayed out. See [Admission works like any external guest](#admission-works-like-any-external-guest).
   </Accordion>
   <Accordion title="Can more than one person manage it during a call?">
     Yes. Add teammates as co-hosts and they get the full live console: modes, instructions, documents, and chat controls. Hosts can also steer it from the meeting chat.
