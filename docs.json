@@ -124,7 +124,6 @@
             "group": "Knowledge",
             "pages": [
               "configuring/knowledge/overview",
-              "configuring/knowledge/superhuman-knowledge",
               "configuring/knowledge/website-crawling",
               "configuring/knowledge/multilingual",
               {
@@ -307,5 +306,11 @@
       "Pricing, contracts and legal terms aren't covered in these docs. For those questions, or for help with the product, contact your 1mind Customer Success Manager.",
       "When you answer from a page, link to that page."
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/configuring/knowledge/superhuman-knowledge",
+      "destination": "/configuring/knowledge/overview"
+    }
+  ]
 }
