@@ -1,0 +1,115 @@
+---
+title: "Meeting prep emails"
+description: "The emails your Superhuman sends before Ride-Along meetings: what they ask for, how to choose when they arrive, and how to turn them off."
+contentType: "how-to"
+status: "draft"
+---
+
+<Info>
+  **In review (DOCS-136).** This page is new and pending review. Remove this banner before publishing.
+</Info>
+
+Before a meeting your Ride-Along Superhuman joins with you, it emails you what it still needs so it joins prepared. Each meeting needs three things: an account, an opportunity and a brief. The email shows what's missing and links straight to where you add it.
+
+The emails come from your Superhuman, shown as its name "via 1mind". They cover meetings it joins through an email invite or through [auto-join](/configuring/integrations/ride-along-auto-join).
+
+{/* TODO (DOCS-136, Matt Kern): do co-hosts get these emails, or only the person who owns the meeting? The settings count only meetings the person owns. */}
+
+## Choose when the emails arrive
+
+Your settings are in **Settings → Personal → Notifications**, under **Meeting prep emails**. A change saves right away and applies to you in every organization you belong to.
+
+<Frame>
+  <img src="/images/ride-along/meeting-prep-settings.png" alt="Meeting prep emails settings: the Email me meeting prep switch, a choice of Morning summary or Before each meeting, and when the email arrives" />
+</Frame>
+
+Choose one:
+
+| Choice | What you get | When it arrives |
+| --- | --- | --- |
+| **Before each meeting** (where you start) | One email per meeting, so prep is fresh in your mind | 5 minutes before the meeting. You can change it to 15 minutes, 30 minutes, 1 hour or 2 hours. Once you change it, 5 minutes is no longer offered. |
+| **Morning summary** (recommended) | One email with all of today's meetings, so you can get everything ready at once | 7:00 AM by default. Choose the time and the days of the week. If your first meeting starts less than an hour after that time, the summary comes an hour before the meeting instead. It can arrive up to 10 minutes late. |
+
+A meeting booked with less notice than your chosen time gets its email right away.
+
+Times use the time zone shown in the settings. To change it, select **Change time zone**. If people book meetings with you through 1mind, changing it also changes your scheduling availability.
+
+The bottom of the settings shows when your next email is due.
+
+{/* TODO (DOCS-136, Matt Kern): on a day with no Ride-Along meetings, does the morning summary still go out? The settings say it doesn't; the email for that day exists. */}
+
+{/* TODO (DOCS-136): screenshot of the settings with Morning summary selected, from a demo account. */}
+
+## Read the email
+
+A meeting is **Ready** when it has an account, an opportunity and a brief. Each meeting in the email shows:
+
+| You see | It means |
+| --- | --- |
+| **Ready** | The account, opportunity and brief are all in place. |
+| Account, opportunity, and the stage in parentheses | What the meeting is linked to in your CRM. |
+| **Briefed**, with a day and time | When someone last wrote the brief. |
+| **+ Add account**, **+ Add opportunity** or **+ Brief** | That item is missing. The link opens the place to add it. |
+
+In the morning summary, a bar at the top shows the day at a glance: purple for a ready meeting, gray for one that needs something. The summary changes with your day:
+
+- **Several meetings, some not ready:** every meeting is listed with what it needs, and the subject says how many are ready.
+- **One meeting, not ready:** it asks about that meeting, with a button for what's missing.
+- **Every meeting ready:** it says so and lists your day.
+
+In a before-meeting email, the button opens the first missing item. When nothing is missing, you can still open the brief and update it.
+
+An email doesn't change once it's sent. If you add something afterward, the email still shows it as missing.
+
+{/* TODO (DOCS-136): screenshots of a morning summary with one meeting ready and one not, and a before-meeting email with something missing, from a demo account. */}
+
+### Salesforce and HubSpot
+
+- **Salesforce:** the account, the opportunity name, and the stage as it reads in Salesforce.
+- **HubSpot:** the company shows as the account and the deal as the opportunity. The stage shows as HubSpot's internal name, such as `contractsent`, or as an ID in a custom pipeline. The deal itself is correct.
+
+## Add what's missing
+
+The links open the meeting in the console:
+
+| Link | Opens |
+| --- | --- |
+| **+ Add account** | The meeting's **Account** field |
+| **+ Add opportunity** | The meeting's **Opportunity** field |
+| **+ Brief** | The meeting's **Call instructions** field |
+| **Open brief** | The brief as it stands |
+
+1. **Add the account first.** The opportunity list stays closed until an account is chosen.
+2. **Add the opportunity.** A meeting often has no opportunity when the account has several open ones, or none. Until one is chosen, the email shows the account with **+ Add opportunity**.
+3. **Write the brief** in **Call instructions**, then select **Save Details**. A useful brief says what to listen for, what to be ready to show, and where the call should go. For more on briefing, see [Brief it like you would a colleague](/using/superhumans/ride-along/conferencing#brief-it-like-you-would-a-colleague).
+
+If the account isn't in your CRM yet, write the brief anyway. It helps the Superhuman most.
+
+{/* TODO (DOCS-136): screenshot of the meeting's Account, Opportunity and Call instructions fields, from a demo account. Optional GIF from + Add account to a saved brief, pending Matt Kern's OK to reuse his demo. */}
+
+### Why it asks for a brief when one is already there
+
+1mind can draft the brief for you. A drafted brief doesn't count until a person writes or edits it, so the email still shows **+ Brief**. Open it, change what you need, and select **Save Details**.
+
+## Turn the emails off or get fewer
+
+- **Fewer emails:** switch to **Morning summary**. Before-meeting emails also have a **Switch to a morning summary** link.
+- **Turn them off:** turn off **Email me meeting prep**, or use the turn-off link in any email. The link stops both kinds of email. It asks you to confirm, works without signing in, and lasts 60 days.
+- **Turn them back on:** select **Turn it back on** on that page, or turn the switch back on in your settings. Your chosen time and days are kept.
+
+## Quick fixes
+
+| Problem | What to check |
+| --- | --- |
+| No morning summary, or no email on a certain day | That **Email me meeting prep** is on, the day is selected, and your Superhuman is on that day's meetings. The bottom of the settings shows when the next email is due. |
+| The email came at the wrong time | The time zone in your settings. An early first meeting also moves the summary to an hour before it. |
+| The email still shows something missing after you added it | Emails don't update once sent. The next email will show it. |
+| The Meetings page says **Ready** but the email doesn't | The Meetings page counts a drafted brief and doesn't need an account. The email needs an account, an opportunity and a brief a person wrote. |
+| The deal stage looks like a code | That's how HubSpot names stages. The deal is correct. |
+| Too many emails | Switch to **Morning summary**. |
+
+## Related
+
+- [Ride-Along conferencing](/using/superhumans/ride-along/conferencing)
+- [Ride-Along auto-join](/configuring/integrations/ride-along-auto-join)
+- [Post-call follow-up drafts](/using/superhumans/ride-along/follow-up-drafts)
