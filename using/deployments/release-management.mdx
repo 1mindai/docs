@@ -5,10 +5,6 @@ contentType: "reference"
 status: "published"
 ---
 
-<Info>
-  **In review (DOCS-119).** This page is rewritten for the Save and Publish flow and is pending review. Remove this banner before publishing.
-</Info>
-
 Every change to a Superhuman goes through two steps: **Save** puts it in Sandbox, where you can preview and test it, and **Publish** makes saved changes live in Production, where visitors see them. The Brain, the Knowledge Hub and your deployments all publish from the same **Publish** panel.
 
 ## Save and Publish
@@ -28,15 +24,15 @@ Unsaved deployment edits are kept as a draft in your browser, so you can leave a
 
 ## Editing, Saved and Live
 
-Brain blocks, deployment tabs and Knowledge Hub rows carry a label that shows where each change is:
+Labels show where each change is:
 
-| Label | Meaning |
-| --- | --- |
-| **Editing** | Changed but not saved yet. |
-| **Saved** | In Sandbox, ready to preview. Not live yet. |
-| **Live** | What visitors see. |
+| Label | Meaning | Where it shows |
+| --- | --- | --- |
+| **Editing** | Changed but not saved yet. | Brain blocks, deployment settings and Knowledge Hub rows |
+| **Saved** | In Sandbox, ready to preview. Not live yet. | Brain blocks, deployment settings and Knowledge Hub rows |
+| **Live** | What visitors see. | Brain blocks only |
 
-Hover a label for a short explanation.
+On deployment settings and Knowledge Hub rows, no label means nothing is waiting to go live. Hover a label for a short explanation.
 
 ## Publish your changes
 
@@ -59,9 +55,12 @@ On a Superhuman's first publish, the Brain and the Knowledge Hub go live togethe
 
 ## When Publish is blocked by a missing document
 
-If the Brain refers to a document that's missing from the Knowledge Hub, Publish is blocked until you fix it. Add the document back, or remove the reference to it from the Brain, then save and publish again.
+If a ticked deployment's **Conversation path** uses a document that isn't live, Publish is blocked. The panel shows **Referenced documents missing**, then each deployment with the documents it's missing.
 
-{/* TODO (DOCS-119, Sonaksh Saraswat): confirm what the panel shows when Publish is blocked (the message and whether it names the document), and the fix to describe. */}
+To fix it, either:
+
+- **Select the Knowledge Hub too**, if the document is saved there but not live yet, so it goes live with the deployment.
+- **Untick that deployment**, and publish it later, once the document is live.
 
 ## Go back to an earlier release
 
@@ -69,7 +68,7 @@ The **History** tab in the Publish panel lists every release of the Brain and th
 
 To go back, open the release in **History** and select **Revert to this version**.
 
-Reverting doesn't change your unpublished edits. Anything you've saved but not published stays in Sandbox.
+Reverting changes only the Brain and the Knowledge Hub, not deployments. It doesn't change your unpublished edits either: anything you've saved but not published stays in Sandbox.
 
 <Frame>
   <img src="/images/release-management-history.png" alt="History tab of the Publish panel, with a Sandbox and Production switch, the live release and Revert to this version on an earlier one" />
@@ -77,14 +76,12 @@ Reverting doesn't change your unpublished edits. Anything you've saved but not p
 
 ## Who can publish
 
-{/* TODO (DOCS-119, Sonaksh Saraswat): confirm which roles can publish and revert. Roles and permissions says Superhuman Managers can, and the earlier version of this page named Workspace Admin and Super Admin. */}
-
 Super Admins, Workspace Admins and Superhuman Managers can publish and revert. See [Roles and permissions](/configuring/administration/roles-and-permissions). If you don't see **Publish**, ask your Workspace Admin for access.
 
 ## Troubleshooting
 
 - **My change isn't live**: check that you saved it, then that its card was selected when you published. Unselected changes stay in Sandbox.
-- **Publish is blocked**: a document the Brain refers to is missing. See [When Publish is blocked by a missing document](#when-publish-is-blocked-by-a-missing-document).
+- **Publish is blocked**: a ticked deployment's Conversation path uses a document that isn't live. See [When Publish is blocked by a missing document](#when-publish-is-blocked-by-a-missing-document).
 - **A deployment change is live but the Brain change isn't**: each card publishes only when it's selected. Open **Publish** from the top bar and select the Brain.
 - **I can't see Publish**: your role may not include publishing. Ask your Workspace Admin.
 
