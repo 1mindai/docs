@@ -147,7 +147,7 @@ Each field holds data from the most recent conversation.
 | 1mind Visitor ID | String | 1mind visitor ID |
 | 1mind Last Conversation ID | String | ID of the most recent conversation |
 | 1mind Last Conversation Date | Datetime | When the most recent conversation ended |
-| 1mind Conversation Signal | String | Conversation Signal, such as Qualified, Nurture, Disqualified, Support, or No Outcome |
+| 1mind Conversation Signal | String | Conversation Signal: Qualified, Unqualified, No outcome, or Other |
 | 1mind Meeting Booked | Boolean | True only when the scheduler confirms a booking |
 | 1mind Last Transcript | Text Area | Full transcript of the most recent conversation |
 | 1mind Last Summary | Text Area | Short summary for sellers |
@@ -155,6 +155,10 @@ Each field holds data from the most recent conversation.
 | Custom fields | Any | Any additional information you want derived from the conversation |
 
 The Conversation Signal reflects the outcome of the conversation. For example, **Qualified** means the visitor met your qualification criteria during the conversation.
+
+<Note>
+  Match your field values exactly to the Conversation Signal values 1mind sends, including capitalization. The defaults are **Qualified**, **Unqualified**, **No outcome**, and **Other**. If your team renames its outcomes in 1mind, update your Smart Campaigns and Smart Lists to match. Otherwise, campaigns that filter on a value 1mind never sends won't run.
+</Note>
 
 **1mind Conversation custom activity (optional)**
 
@@ -211,7 +215,7 @@ Associating the cookie gives you:
 
 Because conversation data is stored in standard Marketo fields and activities, you can use it anywhere Marketo supports filters and triggers:
 
-- **Smart Campaigns:** For example, when the 1mind Conversation Signal changes to Qualified, send a sales alert and sync the Person to your CRM. When it's Nurture and the Person is marketable, add them to a nurture program. When it's Support, route to your support team and skip sales alerts.
+- **Smart Campaigns:** For example, when the 1mind Conversation Signal changes to Qualified, send a sales alert and sync the Person to your CRM. When it's Unqualified and the Person is marketable, add them to a nurture program. When it's No outcome, take no action.
 - **Scoring:** Add score in your existing scoring programs when a Person has a 1mind conversation or books a meeting.
 - **Smart Lists:** Build lists of Persons who spoke with the Superhuman, booked a meeting, or asked about a specific product.
 - **Reporting:** Report on conversations, Conversation Signals, and meetings by program, campaign, or source page.
@@ -227,7 +231,7 @@ Because conversation data is stored in standard Marketo fields and activities, y
     1mind Services walks your team through the three conversation phases, confirms your deployment types, and shares a field mapping worksheet.
   </Step>
   <Step title="Field mapping worksheet">
-    Your team completes the worksheet, typically within a week. It's the source of truth for both teams and covers which Marketo fields 1mind reads, what the Superhuman can reference in conversation, which form questions it asks, which fields 1mind writes after the conversation, and your update rules. Use Marketo API names, not display names.
+    Your team completes the worksheet. It's the source of truth for both teams and covers which Marketo fields 1mind reads, what the Superhuman can reference in conversation, which form questions it asks, which fields 1mind writes after the conversation, and your update rules. Use Marketo API names, not display names.
   </Step>
   <Step title="Marketo fields and connection">
     Your team creates the Marketo fields (and, optionally, the custom activity), then connects your sandbox and production instances from the 1mind Console. See [Connect Marketo](/configuring/integrations/marketo-connect).
@@ -245,7 +249,11 @@ Because conversation data is stored in standard Marketo fields and activities, y
 
 ## Disconnecting Marketo
 
-To stop syncing, go to **Workspace → Integrations** in the 1mind Console, open the Marketo connection, and select **Disconnect**.
+To stop syncing, go to **Workspace → Integrations** in the 1mind Console, open the Marketo connection, and select **Disconnect** on each environment's tile.
+
+<Note>
+  The Console won't disconnect Marketo while a workflow still uses the connection. Change or remove that workflow first, then disconnect.
+</Note>
 
 To remove 1mind's access in Marketo entirely, deactivate or delete the 1mind custom service under **Admin → LaunchPoint**, and deactivate the 1mind API-only user.
 
