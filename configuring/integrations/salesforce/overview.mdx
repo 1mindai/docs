@@ -276,7 +276,7 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
         1mind Services walks your team through the three conversation phases, confirms your deployment types, and shares a field mapping worksheet.
       </Step>
       <Step title="Field mapping worksheet">
-        Your team completes the worksheet, typically within a week. It's the source of truth for both teams and covers how your site identifies visitors, which Salesforce fields 1mind reads, what the Superhuman can reference in conversation, which fields 1mind writes after the conversation, your Task and assignment rules, and your update rules. Use Salesforce API names, not labels.
+        Your team completes the worksheet. It's the source of truth for both teams and covers how your site identifies visitors, which Salesforce fields 1mind reads, what the Superhuman can reference in conversation, which fields 1mind writes after the conversation, your Task and assignment rules, and your update rules. Use Salesforce API names, not labels.
       </Step>
       <Step title="Salesforce fields and connection">
         Your team creates the Salesforce fields (and, optionally, the custom object), sets up the integration user, then connects your sandbox and production orgs. See [Salesforce OAuth and package install](/configuring/integrations/salesforce/oauth-setup).
@@ -333,7 +333,7 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
     </AccordionGroup>
   </Tab>
   <Tab title="Ride-Along">
-    The 1mind Salesforce integration connects your Ride-Along Superhuman to Salesforce before and after every call. Ride-Along joins a scheduled or live Zoom, Microsoft Teams, or Google Meet call alongside your rep, and a single call can include several members of your team and several customer attendees.
+    The 1mind Salesforce integration connects your Ride-Along Superhuman to Salesforce before and after every call. Ride-Along joins a scheduled or live Zoom, Microsoft Teams, or Google Meet call alongside your rep, and a single call can include several members of your team and several external attendees.
 
     The integration runs two workflows:
 
@@ -385,7 +385,7 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
     | Phase | When | What 1mind does with Salesforce |
     | --- | --- | --- |
     | **Before the call** | The meeting is scheduled or about to start | Matches external attendees to Contacts, then reads their Account and the in-scope Opportunity to prepare the Ride-Along |
-    | **During the call** | Your team and the customer are meeting | Uses that context to assist your rep. Seller-only CRM context is never shared with the customer. |
+    | **During the call** | Your team and the attendees are meeting | Uses that context to assist your rep. Seller-only CRM context is never shared with external attendees. |
     | **After the call** | The meeting has ended | Writes a Ride-Along Conversation record and one Ride-Along Attendee record per person, plus any existing fields and extras you choose |
 
     ## Before the call
@@ -455,11 +455,10 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
 
     - Open Opportunities only.
     - The Opportunity owned by the rep on the meeting invite.
-    - The open Opportunity with the nearest close date.
 
     ## During the call
 
-    Your rep leads the meeting. The Ride-Along assists using the context loaded before the call. Seller-only CRM context, such as deal amount or stage, is never shared with the customer.
+    Your rep leads the meeting. The Ride-Along assists using the context loaded before the call. Seller-only CRM context, such as deal amount or stage, is never shared with external attendees.
 
     ## After the call
 
@@ -494,7 +493,7 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
     | Summary | `Summary__c` | Long Text Area | Summary of the conversation |
     | Full Transcript | `Full_Transcript__c` | Long Text Area (131,072) | Complete conversation transcript |
     | Key Topics | `Key_Topics__c` | Long Text Area | Main themes discussed |
-    | Pain Points | `Pain_Points__c` | Long Text Area | Problems the customer described |
+    | Pain Points | `Pain_Points__c` | Long Text Area | Problems the attendees described |
     | Next Steps | `Next_Steps__c` | Long Text Area | Agreed next steps |
     | Action Items | `Action_Items__c` | Long Text Area | Follow-ups and who owns them |
     | Deal Progression Plan | `Deal_Progression_Plan__c` | Long Text Area | Suggested plan to move the deal forward |
@@ -587,7 +586,7 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
       </Accordion>
 
       <Accordion title="Can prospects see our CRM data?">
-        No. Seller-only context from Salesforce is used to assist your team and is never shared with the customer during the call.
+        No. Seller-only context from Salesforce is used to assist your team and is never shared with external attendees during the call.
       </Accordion>
 
       <Accordion title="Why aren't Ride-Along records appearing after a call?">
