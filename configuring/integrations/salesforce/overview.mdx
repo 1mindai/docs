@@ -1,6 +1,6 @@
 ---
 title: "Salesforce"
-description: "How 1mind connects your Inbound Website SDR and Ride-Along Superhumans to Salesforce, what data flows in each direction, and the decisions you'll make with 1mind."
+description: "How 1mind connects your Inbound Website SDR and Ride-Along Superhumans to Salesforce, what data flows in each direction, and the decisions you'll make with 1mind Services."
 contentType: "reference"
 status: "published"
 public: true
@@ -19,7 +19,13 @@ icon: "salesforce"
 
 ## Connecting Salesforce
 
-1mind connects through OAuth 2.0 using the **1mind External Client App**, which your Salesforce admin installs in your org. You don't need to build your own Connected App, you control the 1mind app, and you can revoke access at any time. Both Superhumans use the same connection. See [Salesforce OAuth and package install](/configuring/integrations/salesforce/oauth-setup) for setup steps.
+1mind connects through OAuth 2.0 using the **1mind Integration Client** app, which appears under that name in your Salesforce org. You don't need to build your own Connected App, you control the 1mind app, and you can revoke access at any time. Both Superhumans use the same connection. See [Salesforce OAuth and package install](/configuring/integrations/salesforce/oauth-setup) for full setup steps.
+
+To connect:
+
+1. A **Workspace Admin** in 1mind goes to **Workspace → Integrations** in the 1mind Console.
+2. They connect **Sandbox** and **Production** separately, signing in to Salesforce as the integration user for each.
+3. They confirm each environment's tile shows **Connected**.
 
 We strongly recommend connecting a Salesforce **sandbox** first, testing, then connecting production.
 
@@ -186,7 +192,7 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
     | 1mind Visitor ID | Text | 1mind visitor ID |
     | 1mind Last Conversation ID | Text | ID of the most recent conversation |
     | 1mind Last Conversation Date | Date/Time | When the most recent conversation ended |
-    | 1mind Conversation Signal | Picklist | Conversation Signal, such as Qualified, Nurture, Disqualified, Support, or No Outcome |
+    | 1mind Conversation Signal | Picklist | Conversation Signal: Qualified, Unqualified, No outcome, or Other |
     | 1mind Meeting Booked | Checkbox | True only when the scheduler confirms a booking |
     | 1mind Summary | Long Text Area | Short summary for sellers |
     | 1mind Top Topics | Long Text Area | Key topics discussed |
@@ -195,6 +201,10 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
     | Custom fields | Any | Any additional information you want derived from the conversation, such as budget, timeline, or competitors |
 
     The Conversation Signal reflects the outcome of the conversation. For example, **Qualified** means the visitor met your qualification criteria during the conversation.
+
+    <Note>
+      Match your picklist values exactly to the Conversation Signal values 1mind sends, including capitalization. The defaults are **Qualified**, **Unqualified**, **No outcome**, and **Other**. If your team renames its outcomes in 1mind, update the picklist to match. Otherwise, workflows that filter on a value 1mind never sends won't run.
+    </Note>
 
     **Follow-up Task (optional)**
 
@@ -250,7 +260,7 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
 
     Because conversation data is stored in standard Salesforce fields and records, you can use it anywhere Salesforce supports filters and automation:
 
-    - **Flows and assignment rules:** For example, when the 1mind Conversation Signal is Qualified, assign the Lead directly to an AE and skip SDR triage. When it's Nurture, keep the Lead with marketing. When it's Support, route to your support queue.
+    - **Flows and assignment rules:** For example, when the 1mind Conversation Signal is Qualified, assign the Lead directly to an AE and skip SDR triage. When it's Unqualified, keep the Lead with marketing for nurture. When it's No outcome, take no action.
     - **Tasks and alerts:** Use auto-created Tasks as the handoff to sales, and add email alerts for high-priority conversations.
     - **List views:** Give reps a view of Leads and Contacts with a recent 1mind conversation, sorted by Conversation Signal.
     - **Reports and dashboards:** Report on conversations, Conversation Signals, meetings, and pipeline by source, campaign, or page.
@@ -302,7 +312,7 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
       </Accordion>
 
       <Accordion title="Why wasn't a Lead created or updated after a conversation?">
-        Confirm that the visitor provided a trusted identifier. Anonymous visitors who never share an email address don't create or update a record. If they did, review your create and update rules, your Salesforce duplicate and validation rules, and whether your marketing automation platform creates Leads first.
+        Confirm that the visitor provided a trusted identifier. Anonymous visitors who never share an email address don't create or update a record. If they did, review your create and update rules, your Salesforce duplicate and validation rules, and whether your marketing automation platform creates Leads first. Salesforce also requires a **last name** and a **company** to create a Lead, in addition to the email. If the visitor didn't share them, the Lead can't be created unless your mapping provides a default value.
       </Accordion>
 
       <Accordion title="Why am I seeing duplicate Leads?">
@@ -388,7 +398,7 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
     4. **Load the Ride-Along.** The fields you choose are loaded into the Ride-Along before it joins, along with what was discussed in earlier Ride-Along conversations with that account.
 
     <Warning>
-      List **every** email domain your reps send meeting invites from, including subsidiaries and acquired brands. 1mind adds them under **Org Settings → Company info**. If a domain is missing, colleagues on that domain are treated as external attendees.
+      List **every** email domain your reps send meeting invites from, including subsidiaries and acquired brands. 1mind adds them under **Settings → Organization → Company info**. If a domain is missing, colleagues on that domain are treated as external attendees.
     </Warning>
 
     <Tip>
@@ -457,7 +467,7 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
 
     ### Where call data lives
 
-    We recommend creating two custom objects. 1mind writes one **Ride-Along Conversation** record per meeting and one **Ride-Along Attendee** record per person on the call, linked together. Because both are related to the Contact, Lead, Account, and Opportunity, each of those records shows its Ride-Along conversations.
+    We recommend two custom objects. 1mind writes one **Ride-Along Conversation** record per meeting and one **Ride-Along Attendee** record per person on the call, linked together. Because both are related to the Contact, Lead, Account, and Opportunity, each of those records shows its Ride-Along conversations.
 
     | Object | Suggested API name | What it stores |
     | --- | --- | --- |
@@ -482,12 +492,16 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
     | Opportunity | `Opportunity__c` | Lookup (Opportunity) | The in-scope Opportunity found before the call |
     | Account | `Account__c` | Lookup (Account) | The Account matched before the call |
     | Summary | `Summary__c` | Long Text Area | Summary of the conversation |
-    | Full Transcript | `Full_Transcript__c` | Long Text Area | Complete conversation transcript |
+    | Full Transcript | `Full_Transcript__c` | Long Text Area (131,072) | Complete conversation transcript |
     | Key Topics | `Key_Topics__c` | Long Text Area | Main themes discussed |
     | Pain Points | `Pain_Points__c` | Long Text Area | Problems the customer described |
     | Next Steps | `Next_Steps__c` | Long Text Area | Agreed next steps |
     | Action Items | `Action_Items__c` | Long Text Area | Follow-ups and who owns them |
     | Deal Progression Plan | `Deal_Progression_Plan__c` | Long Text Area | Suggested plan to move the deal forward |
+
+    <Warning>
+      Text longer than a Salesforce field's length is cut off. Long Text Area fields default to 32,768 characters, which a long meeting's transcript can exceed. Set **Full Transcript** to the maximum length, 131,072 characters, when you create the field.
+    </Warning>
 
     **Ride-Along Attendee fields**
 
@@ -561,7 +575,7 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
 
     <AccordionGroup>
       <Accordion title="Why was a colleague treated as an external attendee?">
-        Their email domain probably isn't in your company domains. Send the missing domain to 1mind Services so it can be added under Org Settings → Company info.
+        Their email domain probably isn't in your company domains. Send the missing domain to 1mind Services so it can be added under Settings → Organization → Company info.
       </Accordion>
 
       <Accordion title="Why didn't the Ride-Along know about an attendee?">
@@ -585,7 +599,7 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
       </Accordion>
 
       <Accordion title="The integration was working and has stopped.">
-        The 1mind External Client App may have been uninstalled or blocked, or the integration user deactivated or its permissions changed. Contact 1mind Services to investigate.
+        The 1mind Integration Client app may have been uninstalled or blocked, or the integration user deactivated or its permissions changed. Contact 1mind Services to investigate.
       </Accordion>
     </AccordionGroup>
   </Tab>
@@ -595,7 +609,11 @@ Use a dedicated integration user created specifically for 1mind, rather than an 
 
 To stop syncing, go to **Workspace → Integrations** in the 1mind Console, open the Salesforce connection, and select **Disconnect** on each environment's tile.
 
-To revoke 1mind's access in Salesforce, uninstall or block the 1mind External Client App in your org, or deactivate the integration user.
+<Note>
+  The Console won't disconnect Salesforce while a workflow still uses the connection. Change or remove that workflow first, then disconnect.
+</Note>
+
+To revoke 1mind's access on the Salesforce side, see [Revoke 1mind's access](/configuring/integrations/salesforce/oauth-setup#revoke-1mind%E2%80%99s-access).
 
 After you disconnect, the Inbound Website SDR and Ride-Along no longer read from or write to Salesforce. Existing field values, Tasks, and records remain in Salesforce.
 
