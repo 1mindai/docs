@@ -5,16 +5,13 @@ contentType: "how-to"
 status: "draft"
 ---
 
-<Info>
-  **In review (DOCS-77, DOCS-38).** This page is new and pending Product review. Remove this banner before publishing.
-</Info>
-
 Visitors don't have to find the widget to talk to your Superhuman. A link, a button or a search box on your own site can open it and start the conversation, with a question already asked.
 
 ## Before you start
 
 - The 1mind launcher script is on the page. See [Website embed & script installation](/configuring/integrations/website-embed).
 - These starts work only on pages of your site that load the launcher.
+- They work with every deployment type: widget (any layout), embedded and AI Mode.
 
 ## Choose how visitors start
 
@@ -85,13 +82,11 @@ For full control, call `onemind.v1.startConversation()` from your own script:
 </script>
 ```
 
-{/* TODO (DOCS-38, Sabina Mamedova): confirm whether starting from your own code works for widget deployments only, and with every widget layout. */}
-
 {/* TODO (DOCS-38, Muhammad Pen): in production, startConversation also takes optional input, multimodal, waitForStart and deploymentCode, and resolves { experience, status } (it resolves true with no arguments). Which of these are meant for customers? Document only those here, and keep the SDK reference in step (DOCS-10). */}
 
 ## The conversation starts muted
 
-A conversation started from your own page starts muted. The visitor clicks the unmute button inside the widget to turn on audio.
+A conversation started from your own page starts muted. The visitor clicks the unmute button (or **Enable Voice**) inside the Superhuman to turn on audio.
 
 This is how browsers work. Chrome, Safari and other browsers block audio inside an embedded frame until the visitor clicks inside that frame. A click on your page doesn't count, so the widget can't start with audio on.
 
