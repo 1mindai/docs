@@ -9,8 +9,6 @@ status: "published"
 In review (DOCS-80). This page is not final yet.
 </Info>
 
-{/* TODO (DOCS-80, Priyank Chhipa): confirm the redesigned Knowledge Hub (Add knowledge → Add from link) is on for every customer. If not, keep the "If you don't see Add from link" note below. */}
-
 Website crawling adds your site's pages to the **Knowledge Hub**, so your Superhumans can use them in conversations. You choose the starting page, how far the crawl goes, and how often it refreshes. On each refresh, the Hub crawls the site again and picks up changes, so you don't have to export or re-upload anything.
 
 ## Key concepts
@@ -32,11 +30,13 @@ Website crawling adds your site's pages to the **Knowledge Hub**, so your Superh
 
 To add a specific set of pages instead of crawling, select **Links list (CSV)** and upload a CSV of URLs.
 
-To make the pages live, publish each Superhuman's Sandbox. See [Knowledge Hub](/configuring/knowledge/overview).
+### Crawl from a sitemap
 
-<Note>
-  If you don't see **Add from link** in your Knowledge Hub, ask your 1mind CSM to set up the crawl. Send your starting URL, the subdomains to include, any paths to exclude, the languages you need, and how often to refresh.
-</Note>
+If a crawl from your home page finds only a few pages, crawl from your sitemap instead. Paste the sitemap's address, such as `https://www.example.com/sitemap.xml`, as the **Website link**. The crawl reads the pages the sitemap lists, and each scheduled refresh does too.
+
+Set **Max pages to crawl** above the number of pages your sitemap lists, or the crawl stops before it reaches them all.
+
+To make the pages live, publish each Superhuman's Sandbox. See [Knowledge Hub](/configuring/knowledge/overview).
 
 ## Advanced options
 
@@ -82,6 +82,24 @@ Turn **Include subdomains** off when you want one section of a large site, such 
 If your site is on a country domain such as `example.co.uk`, turn **Include subdomains** off.
 
 Leave it on when you start from your main site and want its help, support, or knowledge subdomains too. If the crawl stops at the limit before it covers them, raise **Max pages to crawl**, or narrow the crawl with **Path prefix**, **Domain inclusions**, and **Exclude link patterns**.
+
+## What the page counts mean
+
+**Max pages to crawl** limits the pages the crawl opens. The total a crawl shows can be higher than that limit, because it also counts links the crawl found and left out, for example because they matched **Exclude link patterns** or fell outside **Domain inclusions**.
+
+For example, a crawl with **Max pages to crawl** at 2,500 can show close to 4,000 pages: it opened 2,500 pages, added the ones it could read, and also counted about 1,500 links it found but left out.
+
+## Check what a crawl saved from a page
+
+To see the text a crawl saved, open the website in the **Knowledge Hub**, then select **Details** on one of its knowledge entries. The drawer shows the saved content, formatted or raw.
+
+{/* TODO (DOCS-80, Priyank Chhipa): confirm a website's knowledge entries have Details with the saved content (Formatted or Raw) in production; Product's guide checked it in dev. */}
+
+If part of a page is missing, check it against the limit below. For content the crawl can't save, upload it as a file with **Add knowledge → File upload**, such as a PDF of the page.
+
+<Note>
+  **Current crawl limit:** a list that needs a click to show more, such as a **Show more** or **Load more** button, is saved only in part. The crawl saves what shows before the click.
+</Note>
 
 ## If a crawl returns only one page
 
