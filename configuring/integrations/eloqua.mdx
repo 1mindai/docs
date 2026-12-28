@@ -171,6 +171,21 @@ Confirm this decision in **Step 1** of the technical setup, before any credentia
   </Step>
 </Steps>
 
+### Revoke 1mind's access
+
+You can cut off 1mind's access yourself. Any one of these works on its own, and the last three happen entirely in Eloqua:
+
+- **Disconnect in the 1mind Console.** In **Workspace → Integrations**, open the connection and click **Disconnect**. This deletes the credentials 1mind stores for that connection, unless another connection shares them. If a workflow still uses the connection, change the workflow first, or Disconnect is refused.
+- Disable the integration user, or remove its API access.
+- Delete the 1mind AppCloud app.
+- Regenerate the app's Client Secret.
+
+An access token already issued can keep working for up to 8 hours; after that, 1mind can't get a new one.
+
+To audit activity, **Home → Audit Log** shows logins, asset changes, and import and export history. Eloqua doesn't offer an admin view of individual API calls.
+
+1mind also deletes the credentials it stores for a connection when you ask. Contact your 1mind Customer Success Manager.
+
 ## 3. The 1mind conversation lifecycle and where Eloqua is used
 
 Every 1mind deployment runs up to three kinds of workflows around a conversation; each can read from or write to connected systems.

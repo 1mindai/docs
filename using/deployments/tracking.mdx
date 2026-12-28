@@ -48,6 +48,15 @@ Identifies where the Superhuman was launched from, when one deployment runs in m
 
 Enter the variable name your launcher passes, such as `placement_id` or `page_section`. Your site supplies the value for each location, such as `pricing-page` or `docs-widget`. Enter the name, not those values.
 
+#### Capture an ID your launcher already passes
+
+Placement can also record any other value your launcher tag carries as a `data-` attribute, such as a partner or user ID. For example, if your tag includes `data-partnerid="12345"`, each conversation can record `12345`.
+
+1. On the deployment's **Tracking** tab, add a **Placement** name that matches the attribute name without `data-`, in lowercase. For `data-partnerid`, enter `partnerid`. The match is exact.
+2. Promote the deployment to Production. A name saved only on Sandbox records nothing on live conversations.
+3. Start a new conversation on your site. Only conversations that start after the change carry the value.
+4. Open that conversation and check its **Tracking** section, as described in [Where captured values show](#where-captured-values-show).
+
 ### Cookie
 
 Reads selected cookies already present in the visitor's browser, such as a visitor ID or a marketing platform token.
@@ -60,6 +69,13 @@ Reads selected cookies already present in the visitor's browser, such as a visit
 Reads selected keys your site, or a tool on it, has already saved in the browser's local storage, such as `customer_id`, `account_id`, or company details written by an enrichment tool.
 
 If a key holds a large JSON object and you need individual fields from it, extra mapping may be needed. Your 1mind contact can help confirm the output you need.
+
+### Where captured values show
+
+- **On the conversation.** Open it from **Engagement** > **Conversations**. A conversation with captured values shows them in its **Tracking** section.
+- **As a filter.** On the **Conversations** list, open **Filters** and use **Tracking**. Select a deployment first; the filter applies to that deployment's tracking names.
+
+Captured values don't appear as a column in the conversation list, and the **Export** from the **Conversations** list doesn't include them.
 
 ## Tracking going out of 1mind: Outbound link
 
@@ -102,8 +118,8 @@ When you tag only specific links, a link is tagged only if its domain and path e
 1. Decide what you want to answer, such as which campaign drives meetings or which page placement performs best.
 2. Find where the value lives before the conversation starts: the URL, the launcher, a cookie, local storage, or nowhere yet.
 3. On the deployment's **Tracking** tab, enter the name or key, not a sample value.
-4. Start a test conversation with a known value present.
-5. Confirm the value appears with the conversation and in reporting.
+4. Promote the deployment to Production. Names saved only on Sandbox record nothing on live conversations.
+5. Start a new conversation with a known value present, and confirm it appears in the conversation's **Tracking** section.
 6. If the value should reach HubSpot, Salesforce or another system, check that field mapping separately.
 7. For attribution after the visitor leaves, set up **Outbound link** and follow a shared link to confirm the parameter is on it.
 
