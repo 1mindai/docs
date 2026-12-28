@@ -1,11 +1,17 @@
 ---
 title: "Privacy and disclosures"
-description: "Every disclosure and disclaimer you can set for Ride-Along, website embeds and widgets: where you set it, when people see or hear it, and how long it can be."
+description: "Every disclosure and disclaimer you can set for Ride-Along, website embeds and widgets: where you set it, what people see and hear, how long it can be, and what is stored."
 contentType: "reference"
 status: "published"
 ---
 
-Your Superhuman tells people it is an AI, and you control what it says. This page lists every disclosure and disclaimer you can set, where you set it, when people see or hear it, and its character limit.
+<Info>
+  **In review (DOCS-135).** This page now shows what attendees and visitors see, and adds voice and what is stored. Pending review. Remove this banner before publishing.
+</Info>
+
+Your Superhuman tells people it is an AI, and you control what it says. This page lists every disclosure and disclaimer you can set, where you set it, what people see or hear, its character limit, and what is stored.
+
+You write the text of each disclosure and disclaimer, so you can match it to your own legal requirements.
 
 ## At a glance
 
@@ -40,7 +46,11 @@ To have the Superhuman say a disclosure out loud when it joins, give it an openi
 
 The opening introduction is spoken only in Active mode. In Silent and Standby, the Superhuman doesn't speak when it joins, so the chat disclosure above is what people see.
 
-The Superhuman also joins under the name you set in **Call settings → Display name**, with its camera on. See [Ride-Along Conferencing](/using/superhumans/ride-along/conferencing) for how it behaves in the meeting.
+{/* TODO (DOCS-135): screenshots of what attendees see: the disclosure in the meeting chat on Zoom, Microsoft Teams and Google Meet (where they differ), and the Superhuman's tile. From a 1mind call, with attendee names blurred. */}
+
+The Superhuman also joins under the name you set in **Call settings → Display name**, with its camera on.
+
+{/* TODO (DOCS-135, Sabina Mamedova): meeting recording (beta). Name and exact behavior of the recording notice in the meeting chat and the indicator in the Superhuman's tile, whether it is the same on Zoom, Teams and Meet, and how it differs from the AI disclosure. Recording is feature-flagged; add a section here once Product confirms what customers see. */} See [Ride-Along Conferencing](/using/superhumans/ride-along/conferencing) for how it behaves in the meeting.
 
 ## Website embeds and widgets
 
@@ -64,6 +74,29 @@ Stays visible for the whole conversation. Up to 200 characters on both the widge
 ### Intro message
 
 Turn on **System messages** in the same tab to set it. It is shown as a text message that opens every conversation. Up to 240 characters.
+
+{/* TODO (DOCS-135): screenshots of what visitors see: the consent message before the conversation, the in-experience disclaimer during it, and the intro message, on a widget and an embed. Needs a test deployment with each message set. */}
+
+### Voice
+
+Visitors can talk to the Superhuman or type to it. Before a conversation, the widget shows a **Talk now** button next to a text box, so a visitor who doesn't want to use their microphone types instead.
+
+<Frame>
+  <img src="/images/deployments/disclosures/widget-voice.png" alt="A widget before the conversation, with the Talk now button above a text box that reads Ask Mindy anything" />
+</Frame>
+
+A conversation you start from your own link, button or form starts muted, and the visitor turns on audio themselves. See [Start a conversation from your own link, button or form](/configuring/integrations/start-a-conversation).
+
+{/* TODO (DOCS-135, Sabina Mamedova): can an admin turn voice off for a deployment so visitors only type? What does the visitor see while talking (a listening indicator, the browser's microphone prompt)? Screenshot once confirmed. */}
+
+## What is stored
+
+- **Ride-Along:** the meeting is turned into a transcript as it happens, and the transcript and summary are kept in Meeting history.
+- **Widgets and embeds:** when a visitor talks, their audio is streamed and turned into text in real time. The transcript is kept. The audio isn't stored.
+
+How long transcripts are kept follows the retention period set for your organization. See [Data retention and Legal Hold](/configuring/administration/overview#data-retention-and-legal-hold). For security reviews and compliance reports, see the [1mind Trust Center](https://trust.1mind.com/).
+
+{/* TODO (DOCS-135, Kirk Nankivell): which retention options to name here, including the per-meeting choice not to store a transcript (see DOCS-22). Sabina Mamedova: confirm Ride-Along audio is not stored, as on widgets and embeds. */}
 
 ## Related
 
