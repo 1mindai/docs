@@ -18,7 +18,7 @@ This guide walks a Salesforce admin through installing the **1mind Integration C
 
 - A Salesforce edition that supports managed package installs (Enterprise, Performance, Unlimited, Developer).
 - System Administrator access to the Salesforce org where 1mind should connect.
-- From your 1mind account manager: the package install URL (Step 1), access to the 1mind Console (Step 2), and confirmation of which Salesforce org (production or sandbox) to install into.
+- From your 1mind Customer Success Manager: the package install URL (Step 1), access to the 1mind Console (Step 2), and confirmation of which Salesforce org (production or sandbox) to install into.
 
 ## Step 1: Install the package
 
@@ -102,7 +102,7 @@ In your Salesforce org:
 1. **Setup → Installed Packages**: confirm **1mind Integration Client** is listed.
 2. **Setup → External Client Apps**: confirm **1mind Integration Client** appears under the `OneMind` namespace and is **Enabled**.
 
-Your 1mind contact can confirm on their end that API calls into your org are succeeding.
+Your 1mind Customer Success Manager can confirm that API calls into your org are succeeding.
 
 ## Revoke 1mind's access
 
@@ -137,25 +137,22 @@ To remove the integration:
     The package didn't install fully, or OAuth replication is still propagating. Wait 5 minutes and retry. If it persists, uninstall and reinstall.
   </Accordion>
   <Accordion title='"redirect_uri_mismatch" during the OAuth flow'>
-    Contact 1mind support with the full error URL. This usually means 1mind needs to update the callback URL registration on their side.
+    Contact your 1mind Customer Success Manager with the full error URL. This usually means 1mind needs to update the callback URL registration on their side.
   </Accordion>
   <Accordion title="OAuth login succeeds but 1mind can't access data">
     Rare, but it may indicate restrictive OAuth policies on your org or service-user permissions. Contact 1mind and work with support to resolve the issue.
   </Accordion>
   <Accordion title="OAuth link not working">
-    Confirm the link matches the correct environment (sandbox vs production). If the issue persists, contact your 1mind account manager to regenerate the link.
+    Confirm the link matches the correct environment (sandbox vs production). If the issue persists, contact your 1mind Customer Success Manager to regenerate the link.
   </Accordion>
   <Accordion title="Wrong Salesforce org connected">
     Log out of the incorrect org, log into the correct one, and reconnect.
   </Accordion>
   <Accordion title="Success message doesn't appear after OAuth">
-    Check for browser pop-up blockers, try a different browser, or contact your 1mind account manager to regenerate the OAuth link.
+    Check for browser pop-up blockers, try a different browser, or contact your 1mind Customer Success Manager to regenerate the OAuth link.
   </Accordion>
 </AccordionGroup>
 
 ## Support
 
-For help with installation or authorization:
-
-- **Email:** [support@1mind.com](mailto:support@1mind.com)
-- **1mind account manager:** use your existing channel
+For help with installation or authorization, contact your 1mind Customer Success Manager.

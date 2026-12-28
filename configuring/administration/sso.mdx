@@ -66,12 +66,12 @@ Once the Genesis User receives the invitation email, you can proceed with the se
 
     1. In the 1mind Console
     2. Navigate to **Settings** (left sidebar)
-    3. Click the **SSO** tab
+    3. Open the **Organization** tab and select **SSO**
 
   </Step>
   <Step title="Enter Your Email Domain">
 
-    1. In the **SSO** Tab, click “**Configure SSO**” 
+    1. On the **SSO** page, click “**Configure SSO**” 
     2. In the SSO configuration screen, enter your organization's **domain only**:
         - **Correct:** `company.com`
         - **Incorrect:** `user@company.com`
@@ -186,8 +186,8 @@ Once the Genesis User receives the invitation email, you can proceed with the se
 
     1. Make sure you are logged into the 1mind Console
     2. In the 1mind Console, go to **Settings**
-    3. Go to the **User Management Tab**
-    4. Click “**Add User**” 
+    3. Go to the **People & Access** tab
+    4. Click “**Add people**” 
     5. Enter your team’s work email (i.e, the one they can sign in with using your IdP) 
     6. Your team member will now get an invitation link sent to their work email
     7. Your team member will have to click the invitation link to sign in via SSO for the first time. 
@@ -199,13 +199,42 @@ Once the Genesis User receives the invitation email, you can proceed with the se
 
   </Step>
 </Steps>
+
+## Sign in from an identity-provider app tile
+
+Many teams sign in to their apps from a tile in their identity provider's dashboard, such as the Okta End-User Dashboard, Microsoft My Apps, or the Google apps menu. A 1mind tile works only when it points at the console's SSO bookmark link. Sign-in that starts from the identity provider on its own is not supported. The bookmark link starts the sign-in from the 1mind Console instead, sends the user to your identity provider, and brings them back to the console.
+
+### Find the SSO bookmark link
+
+A Super Admin can copy the link from the console:
+
+1. In the 1mind Console, go to **Settings**, open the **Organization** tab, and select **SSO**.
+2. On your SSO connection card, open the menu and select **SSO bookmark links**.
+3. Copy the **Organization SSO URL** (marked recommended).
+
+### Point the tile at the link
+
+Put the Organization SSO URL in the setting your identity provider uses for the tile's sign-in address:
+
+| Identity provider | Where the link goes |
+| --- | --- |
+| Okta | Add a **Bookmark App** whose **URL** is the Organization SSO URL, and assign it to the same users as your 1mind SAML app. In the SAML app's settings, hide its own tile so users see only the bookmark. |
+| Microsoft Entra ID | In the 1mind enterprise application, open **Single sign-on**, edit **Basic SAML Configuration**, and set **Sign on URL** to the Organization SSO URL. |
+| Google Workspace | In the 1mind SAML app, edit **Service provider details** and set **Start URL** to the Organization SSO URL. |
+
+### If a tile opens the wrong page
+
+A tile that points anywhere other than the bookmark link doesn't open the console. Instead, the user lands on a page at auth.1mind.com that says "Welcome" and "You have successfully signed in", and goes no further. If your users report that page, point the tile at the Organization SSO URL as above.
+
+Your users can always sign in at [app.1mind.com](https://app.1mind.com) with their work email, which sends them through your identity provider.
+
 ## Frequently Asked Questions
 
 **Q: The configuration link expired. How do I get a new one?**
 
 A: Configuration links are valid for 1 hour only. Go back to 1mind Console and go to: Settings > SSO > Configure SSO to generate a new link. Complete the setup within the time limit.
 
-**Q: I can't see the SSO tab in Settings. Why not?**
+**Q: I can't see SSO in Settings. Why not?**
 
 A: Either SSO isn't enabled for your account, or you don't have Admin permissions. Contact your 1mind Customer Success Manager or Services contact to enable the feature.
 
