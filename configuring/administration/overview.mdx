@@ -12,15 +12,13 @@ public: true
 
 Open **Settings** from the left sidebar. Settings has five tabs. Check which tab you're on before you save: a change on **Organization** applies to every workspace, while a change on **Workspace** applies only to the workspace you're in.
 
-| Tab | What it controls | Who sees it |
-| --- | --- | --- |
-| **Personal** | Your own profile, sign-in security, scheduling, email and notifications. Changes affect only you. | Everyone |
-| **Workspace** | The current workspace: its name, brand kit, slide translation and Ride-Along auto-join | Workspace Admins and Super Admins |
-| **Organization** | Settings for the whole organization: company info, data retention, security, Speech, recording, Assistant usage and email limits. Changes apply to every workspace. | Super Admins only |
-| **People & Access** | Who can use 1mind and their role in each workspace | Workspace Admins and Super Admins |
-| **Team tasks** | Every open task in the organization and who has it | Super Admins |
-
-{/* TODO (DOCS-128): confirm who sees Workspace, People & Access and Team tasks (role gating), from the console code or the Product owner for Settings. */}
+| Tab | What it controls |
+| --- | --- |
+| **Personal** | Your own profile, sign-in security, scheduling, email and notifications. Changes affect only you. |
+| **Workspace** | The current workspace: its name, brand kit, slide translation and Ride-Along auto-join |
+| **Organization** | Settings for the whole organization: company info, data retention, security, Speech, recording, Assistant usage and email limits. Changes apply to every workspace. Only Super Admins see this tab. |
+| **People & Access** | Who can use 1mind and their role in each workspace |
+| **Team tasks** | Every open task in the organization and who has it |
 
 <Frame>
   <img src="/images/administration/settings-organization-retention.png" alt="Settings with the Organization tab open on Security and Compliance, showing the five tabs, the Organization sections, and the Conversation data and Meeting recordings retention settings" />
@@ -79,8 +77,6 @@ Company info is one set of values for the whole organization. Saving it changes 
 - **Website URLs:** up to 10. Adding a URL queues a crawl into the Knowledge Hub. Removing one stops future crawls but doesn't delete what was already collected; delete that in the Knowledge Hub.
 - **Email domains:** the domains your organization owns. They do two things: attendees with these domains count as internal in meetings, and saving the list lets those exact HTTPS hosts embed your booking pages. Add `www` and preview hostnames separately. Clearing the list blocks embedding.
 
-{/* TODO (DOCS-128, Engineering owner): when an organization has several workspaces, which one receives the crawl of a Website URL, and should the page say so? */}
-
 ### Data retention and Legal hold
 
 Conversation data and meeting recordings have separate retention settings. Data older than the period you choose is deleted automatically.
@@ -96,10 +92,8 @@ When you shorten either period, the console asks you to confirm first, because d
 
 The same tab also has:
 
-- **Multi-factor authentication:** **Optional** lets each person turn on two-factor authentication for themselves; **Required** means everyone must enroll before they can sign in.
+- **Multi-factor authentication** (where your account has it): **Optional** lets each person turn on two-factor authentication for themselves; **Required** means everyone must enroll before they can sign in.
 - **Engagement access:** whether Members can view Engagement in their workspaces. When on, Members see all accounts, contacts, conversations and account intelligence in their workspaces, whatever they own. Viewers always can.
-
-{/* TODO (DOCS-128, Product owner for Settings): does every account have multi-factor authentication in Security and Compliance, or only some? */}
 
 ## People & Access
 
