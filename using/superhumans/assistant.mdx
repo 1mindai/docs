@@ -1,41 +1,51 @@
 ---
 title: "Assistant"
-description: "The Sandbox-only workspace where you ask 1mind to help train and configure a Superhuman, with a proposal-review flow that separates approving an edit from publishing and releasing it."
+description: "Ask 1mind to help train and configure a Superhuman, and review each proposed change before it's saved. Approving, publishing and going live stay separate steps."
 contentType: "how-to"
 status: "published"
 ---
 
-**Assistant** is the Superhuman-scoped workspace for asking 1mind to help train and configure the selected Superhuman. The page is accessed in **Sandbox**; opening it from Production offers **Switch to Sandbox**.
+**Assistant** is where you ask 1mind to help train and configure the selected Superhuman. It proposes changes, and you approve each one before anything is saved.
 
-<Note>The Sandbox location is an access boundary, not a guarantee that every action is harmless. When explicitly asked, Assistant can edit Sandbox or publish work to Production. Always read the proposed action and destination before confirming.</Note>
+Super Admins, Workspace Admins and Superhuman Managers can use it. Open the Superhuman, then select **Assistant**.
 
-## Open Assistant in the correct environment
+The Assistant itself isn't in Sandbox or Production: it opens the same way from either. What matters is what each proposed action changes, so read every proposal before you approve it.
 
-Open the Superhuman, select **Assistant**, and confirm the **SANDBOX** badge before entering anything. If the page is in Production, select **Switch to Sandbox** first.
+## Start a chat
 
-## Start a chat safely
+1. Enter one specific objective, including the result you want and anything that must stay the same.
+2. Remove secrets, credentials, personal data or customer-confidential content before sending.
+3. Select **Send**. While a proposal is waiting for you, the composer and **Attach a file** are unavailable.
 
-1. Confirm the page shows **SANDBOX**.
-2. Review the **Prompt version** if available, **Live** uses the current globally active Assistant prompt; it does not describe the Superhuman's release state.
-3. Enter one specific objective, including the intended result and any constraint to preserve.
-4. Remove secrets, credentials, personal data, or customer-confidential content before sending.
-5. Select **Send**. While a proposal is pending, the composer and **Attach a file** are unavailable.
+## Know what a proposal changes before you approve it
+
+Most proposals edit your Superhuman's configuration, such as the Brain or knowledge. Approving one saves the change, the same as **Save**: it isn't live until it's published. See [Release management](/using/deployments/release-management).
+
+Some actions take effect as soon as you confirm them. Check for these before you approve:
+
+- **Running a workflow:** the button says **Run in sandbox** or **Run in production**. Choose the one you mean.
+- **Changing a connection that reaches Production:** the card shows a **Production** badge.
+- **Changing a live demo or a routine:** these apply as soon as you approve them.
+
+On some accounts, edit cards also show a **Sandbox** or **Production** badge.
 
 ## Review a proposed edit
 
-<Warning>A proposal is only a preview, it changes nothing until approved. **Approve** writes the proposed change to Sandbox; it does **not** publish or change Production.</Warning>
+<Warning>A proposal is only a preview: it changes nothing until you approve it. For an edit, **Approve** saves the change; it doesn't publish it or make it live.</Warning>
 
 Each proposal card shows **BEFORE** and **AFTER** values, a rationale/tradeoff, and **Ask for change**, **Reject**, **Approve**, and **Approve All** (with a count of pending proposals). Compare Before and After word by word, confirm the change matches your request and preserves important constraints, then resolve each card. After **Approve** or **Approve All**, inspect the affected configuration and verify every expected value was saved.
 
 ## Release an approved change
 
-Keep these states separate: **Proposal** (nothing written) → **Saved in Sandbox** (Approve writes the edit) → **Sandbox test** (verify behavior and an edge case) → **Live** (explicitly publish the tested change). You can ask Assistant to publish, or use **Publish** at the top right (see [Release management](/using/deployments/release-management)); approval and publishing remain distinct decisions. A deployment edit is its own card in the Publish panel, so publish only the cards that changed.
+Keep these steps separate: **Proposal** (nothing saved) → **Saved** (Approve saves the edit) → **Test** (check the behavior and an edge case) → **Live** (publish the tested change). You can ask Assistant to publish, or use **Publish** at the top right (see [Release management](/using/deployments/release-management)); approval and publishing remain distinct decisions. A deployment edit is its own card in the Publish panel, so publish only the cards that changed.
 
 ## Lightning mode
 
-<Warning>**Lightning mode bypasses the normal proposal-review and release-confirmation gates.** Subsequent requests can execute edits, publish, or perform Production-impacting actions without the usual approval step, and those actions can be destructive.</Warning>
+Lightning mode is available only on some accounts.
 
-Leave Lightning mode off for normal self-serve work. Turn it on only when explicitly authorized, when you understand every requested action, and when you are prepared for it to execute without another confirmation. A visible **SANDBOX** badge does not make those instructions harmless.
+<Warning>**Lightning mode skips the usual proposal review and release confirmation.** Requests can edit, publish or change Production without another approval, and those actions can be destructive.</Warning>
+
+Leave it off for normal work. Turn it on only when you're authorized to, you understand every action you're asking for, and you're prepared for it to run without another confirmation.
 
 ## Voice Input and attachments
 
@@ -43,9 +53,8 @@ Leave Lightning mode off for normal self-serve work. Turn it on only when explic
 
 ## Troubleshooting
 
-- **"Available only in Sandbox"**: you are on the Production page; select **Switch to Sandbox** and confirm the badge.
 - **Send is unavailable**: enter text (Send requires composer text); if a proposal is pending, resolve it first.
-- **Response says work is complete but behavior did not change**: check the change in Sandbox, retest, then publish with the right card selected.
+- **The response says the work is done but behavior didn't change**: an approved edit is saved, not live. Test it, then publish with the right card selected.
 
 ## Related
 
