@@ -60,7 +60,7 @@ details differ and are covered in each connector's guide.
 | Can't see the Integrations area | You aren't a Workspace Admin or Super Admin | Ask an admin to grant the role or add the connector |
 | Authentication fails | Wrong credentials, or the account lacks access to the source | Re-enter credentials; confirm the account can read the selected content |
 | Files aren't appearing | Sync hasn't run yet, or the folder wasn't included in scope | Wait for the next sync window; confirm the folder is selected |
-| A file synced but isn't live | The Knowledge Hub hasn't been published since the sync | Test, then publish with the Knowledge Hub selected |
+| A file synced but isn't live | The Knowledge Hub hasn't been published since the sync | Test, then publish with the Knowledge Hub selected, or check the Superhuman's [scheduled releases](/using/deployments/release-management#release-knowledge-on-a-schedule) |
 | A large file won't process | Over the 100MB limit (or near it) | Reduce the file size; keep under 50MB |
 | A deleted source file still shows | Sync hasn't run since the delete | Wait for the next sync; deletes propagate automatically |
 
@@ -76,7 +76,7 @@ If a problem persists, contact your 1mind Customer Success Manager.
     For Google Drive and SharePoint/OneDrive, yes: add a connection for each folder you want to sync. For other sources, you connect one instance of each type.
   </Accordion>
   <Accordion title="Do synced files go live automatically?">
-    No. Synced files reach a Superhuman's Production environment only after you publish with the Knowledge Hub selected.
+    Not by default. Synced files reach a Superhuman's Production environment when someone publishes with the Knowledge Hub selected. If the Superhuman has [scheduled releases](/using/deployments/release-management#release-knowledge-on-a-schedule) set to **Sandbox and Production**, synced files go live at the next scheduled run, with no one publishing them.
   </Accordion>
   <Accordion title="What happens when I delete a file at the source?">
     The corresponding knowledge is removed from 1mind on the next sync.
