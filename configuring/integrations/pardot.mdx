@@ -1,6 +1,6 @@
 ---
 title: "Salesforce Marketing Cloud Account Engagement (Pardot)"
-description: "Connect 1mind to Account Engagement (Pardot) through the 1mind External Client App, how 1mind reads context before a conversation and writes Prospect fields, lists, and activities after."
+description: "Connect 1mind to Account Engagement (Pardot) through the 1mind Integration Client, how 1mind reads context before a conversation and writes Prospect fields, lists, and activities after."
 contentType: "reference"
 status: "published"
 public: true
@@ -8,7 +8,7 @@ public: true
 
 <Note>
   **Audience:** Marketing Operations, Account Engagement (Pardot) administrators, Salesforce administrators, Revenue Operations.
-  **Purpose:** How to connect 1mind to Account Engagement through the **1mind External Client App**, how 1mind uses Account Engagement before, during, and after a conversation, and which Prospect fields and conversation-history options 1mind can write.
+  **Purpose:** How to connect 1mind to Account Engagement through the **1mind Integration Client**, how 1mind uses Account Engagement before, during, and after a conversation, and which Prospect fields and conversation-history options 1mind can write.
 </Note>
 
 ## 1. Introduction
@@ -24,7 +24,7 @@ The Account Engagement (Pardot) integration sends that output to your marketing 
 
 Account Engagement then does what it already does: scoring and grading, automation rules, Engagement Studio, completion actions, assignment, and synchronization with Salesforce through the Salesforce connector.
 
-**One app for both connections.** You install the **1mind External Client App (1mind ECA)**, and the same app authorizes 1mind for Salesforce and for Account Engagement. You don't build an OAuth app or run two apps for 1mind. Your work is limited to installing the app, approving access as a dedicated integration user, and giving 1mind your Account Engagement Business Unit ID.
+**One app for both connections.** You install the **1mind Integration Client**, and the same app authorizes 1mind for Salesforce and for Account Engagement. You don't build an OAuth app or run two apps for 1mind. Your work is limited to installing the app, approving access as a dedicated integration user, and giving 1mind your Account Engagement Business Unit ID.
 
 ### 1.2 What this guide covers
 
@@ -99,7 +99,7 @@ The write order decides whether 1mind needs the Account Engagement API at all.
     In Salesforce **Setup**, search for **Account Engagement → Business Unit Setup**. Copy the 18-character ID that starts with `0Uv` (different from the numeric Pardot account ID). Record staging and production IDs if separate, and share with 1mind. Every Account Engagement API call sends this ID in the `Pardot-Business-Unit-Id` header.
   </Step>
   <Step title="Install and authorize the 1mind ECA (Paths A and B)">
-    Install the **1mind External Client App** using the install link from your 1mind implementation engineer (production and sandbox orgs are installed separately). In **Setup → External Client App Manager → 1mind**, set the policies:
+    Install the **1mind Integration Client** package using the install link from your 1mind implementation engineer (production and sandbox orgs are installed separately). In **Setup → External Client App Manager → 1mind**, set the policies:
 
     | Policy | Value |
     | --- | --- |
@@ -139,7 +139,7 @@ The write order decides whether 1mind needs the Account Engagement API at all.
 
 ### Revoke 1mind's access
 
-Account Engagement uses the same 1mind External Client App and integration user as Salesforce, so revoking access in Salesforce cuts off both. You don't need to contact 1mind. See [Revoke 1mind's access](/configuring/integrations/salesforce/oauth-setup#revoke-1minds-access) for the steps.
+Account Engagement uses the same 1mind Integration Client and integration user as Salesforce, so revoking access in Salesforce cuts off both. You don't need to contact 1mind. See [Revoke 1mind's access](/configuring/integrations/salesforce/oauth-setup#revoke-1mind%E2%80%99s-access) for the steps.
 
 1mind also deletes the credentials it stores for a connection when you ask. Contact your 1mind Customer Success Manager.
 
