@@ -1,46 +1,101 @@
 ---
 title: "Multilingual support"
-description: "How Superhuman Teammates work in languages other than English, what you can adjust, and current limitations."
+description: "Which languages each surface supports, how the language is chosen, and how to correct translated widget text and translated slides."
 contentType: "explanation"
 status: "published"
 ---
 
-## The one thing to remember
+Your Superhuman is set up once, in English, and works in other languages from that setup. Some text is translated live and some is saved for each language. Which one you're dealing with decides how you correct it:
 
-Teammates are configured in English. The Brain and knowledge are written in
-English, and the language model generates responses in other languages in real
-time. Because no translated copy is stored, translations can't be edited directly.
+| What | How it's translated | Can you edit it? |
+| --- | --- | --- |
+| What the Superhuman says and writes in a conversation | Generated live from your English Brain and knowledge | No. Change the English source instead. |
+| Text on the widget or embed: headings, buttons, suggested topics, privacy text | Saved for each language | Yes, in the Experience Builder |
+| Presentable slides | Translated ahead of time and saved, one copy per language | Yes, in the Knowledge Hub |
 
-## How it works today
+## Supported languages
 
-- The Brain and knowledge are in English. There is no separate configuration per language.
-- Non-English output is generated on the fly by the model at conversation time.
-- We don't keep a Dutch / German / French / etc. copy of the content to edit.
-- Translation quality is tied to the model and improves as newer models ship.
+| Surface | Status |
+| --- | --- |
+| Website widgets and embeds | Available |
+| Ride-Along meetings | Beta |
+| Translated slides | Available |
+| Voice chosen per language | Available |
 
-**A helpful way to think about it:** English is the **source document**: change it
-and it stays changed. Other languages are like a **live interpreter** reading that
-document aloud each time: you can't edit the interpreter's phrasing (and it may
-word things slightly differently each time), though you can hand them a short
-glossary for specific terms (which is how brand names and acronyms are handled).
+Each surface works in the languages your Superhuman's persona is set to speak, and translated slides use the same list (without the English varieties):
 
-## Supported today
+- **English:** English (US), English (UK), English (Australia), English (India)
+- **Other languages:** Arabic, Chinese, Chinese (Traditional), Danish, Dutch, French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Portuguese (Brazil), Russian, Spanish, Swedish, Thai, Turkish, Vietnamese
 
-- **Number and currency pronunciation** in the target language (spoken words vs. reading out decimals, correct currency phrasing), supported.
+**How the language is chosen**
 
-## Current limitations
+- **Widgets and embeds:** turn on **Multilingual support** under **Experience Builder → Languages & Greeting**. Visitors pick a language from the language menu in the Superhuman. See [Create & configure a deployment](/using/deployments/create-and-configure).
+- **Ride-Along:** pick the language for each meeting when you add the Superhuman. It speaks the languages its persona is set to speak. See [Ride-Along Conferencing](/using/superhumans/ride-along/conferencing).
+- **Voice:** each language can have its own voice, set on the persona.
 
-- **Edit or correct a translation**: word choice, swapping a phrase, or changing tone/formality (e.g., forcing "Hola" over "Buenos días"). It happens at the model level, so there's nothing stored to edit.
-- **Match a specific regional dialect on request** (e.g., Spain vs. Mexican Spanish), under investigation.
-- **Per-language training**: each Teammate serves every supported language from one English configuration.
-- **Word-by-word translation corrections**: individual translations can't be corrected. For brand names, product names, and acronyms, add them to the term glossary instead.
+## What the Superhuman says
 
-## In progress
+Your Brain and knowledge are in English. In a conversation, the model writes and speaks the reply in the visitor's language as it goes, much like a live interpreter reading your English source aloud. No translated copy of a reply is kept, so you can't edit one. To change what it says in every language, change the English source.
 
-- Language-specific link/CTA overrides.
-- Dialect-level control (passing regional dialect to the model), no committed date.
-- Newer models, translation quality improves as newer models are adopted, with no changes needed on your side.
+Numbers and currency are spoken the way a native speaker would say them.
+
+To control how brand names, product names and acronyms are spoken, add them to [Pronunciations](/configuring/administration/pronunciations). The Translation glossary below applies to slides only.
+
+## Translated widget text
+
+The text on your widget or embed, such as headings, action buttons, suggested topics and privacy text, is saved separately for each language. You can see and edit each one.
+
+### Edit the text for one language
+
+1. Open the deployment, then **Experience Builder**.
+2. Open the section with the text, such as **Compliance & Privacy** or **Smart actions**.
+3. Choose the language in the language menu at the top of the section, such as **Configure in supported languages**.
+4. Edit the text, then select **Save**.
+
+You can also ask the [Console Assistant](/using/superhumans/assistant) to rewrite saved translations for headings, buttons, privacy text and loading messages.
+
+### What Auto-translate changes
+
+**Auto-translate** fills in empty fields for the language you've chosen. What it does with text that's already saved depends on the field:
+
+| Field | When Auto-translate replaces saved text |
+| --- | --- |
+| Headings and other widget text | Only when the English text for that field has changed |
+| Suggested topics and action buttons | Never. It only fills empty translations. |
+
+So to correct a heading, change it in that language directly. Running Auto-translate again won't replace it unless the English changed.
+
+**After you rename a suggested topic or action button in English,** its translations keep the old name. Replace it in each language: **Experience Builder → Smart actions** (or **Suggested topics** on a deployment that uses the earlier setup), choose the language, edit the text, then **Save**.
+
+**Auto-translate appears only in a section that has an empty field** for the chosen language. If you don't see it, the section's fields are already filled. Edit them directly. The booking button's section never shows it.
+
+### Button name length
+
+Suggested topic names can be up to 26 characters and action button names up to 24, in every language. Auto-translate cuts a longer translation off at the limit without a warning. After translating, check each language and shorten any name that was cut.
+
+## Translated slides
+
+Presentable slides can be translated ahead of time. Each translation is saved separately from the original, one copy per language.
+
+A slide is translated when all of these are true:
+
+- Your workspace has target languages, set under **Settings → Workspace → Multilingual Slide Translation**.
+- The slide is presentable.
+- **Multi-language support** is on for the document.
+
+To control how terms are translated on slides, add them to the **Translation glossary** in the same settings. You can import terms from your pronunciations or from a CSV file. See [Settings & Administration](/configuring/administration/overview).
+
+If a translated slide isn't right, anyone who can edit the Knowledge Hub can accept it, regenerate it with AI, or replace it with an uploaded image. Visitors see the original slide until the translated one is live.
+
+## Not supported
+
+- **Editing a reply in a conversation,** such as swapping a word or changing formality. Replies are generated live, so there is nothing saved to edit.
+- **Choosing a regional variety on request,** beyond those listed above, such as Spain or Mexican Spanish.
+- **A separate setup for each language.** One English setup serves every language.
 
 ## Related
 
+- [Create & configure a deployment](/using/deployments/create-and-configure)
+- [Ride-Along Conferencing](/using/superhumans/ride-along/conferencing)
+- [Settings & Administration](/configuring/administration/overview)
 - [Knowledge overview](/configuring/knowledge/overview)
