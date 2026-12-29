@@ -226,6 +226,7 @@
             "group": "Data API",
             "pages": [
               "developers/data-api/overview",
+              "developers/data-api/changelog",
               "developers/data-api/snowflake",
               "developers/data-api/databricks",
               "developers/data-api/bigquery",

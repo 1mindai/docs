@@ -1,0 +1,43 @@
+---
+title: "Data API changelog"
+description: "Changes to the 1mind Data API that can affect your integration, and what to do about each one."
+contentType: "reference"
+status: "draft"
+---
+
+<Info>
+  **In review (DOCS-138).** Pending review. Remove this banner before publishing. Intended visibility: public, like the [1mind Data API](/developers/data-api/overview) page.
+</Info>
+
+This page lists changes to the [1mind Data API](/developers/data-api/overview) that can affect an integration you've built, newest first. Each entry says what changed, who it affects, and what to do.
+
+<Update label="January 2027" description="Lead qualification level moves to conversation signals">
+  The lead qualification level has a new field with new values. The old field is being retired.
+
+  | | Old field (being retired) | New field |
+  | --- | --- | --- |
+  | Path in each record | `salesInsights.leadQualificationLevel` | `conversationSignals.leadQualificationLevel.value` |
+  | Values | `qualified`, `unqualified`, `unclear` | `Qualified`, `Unqualified`, `No outcome`, `Other` |
+
+  **Who this affects:** you, if your integration reads the lead qualification level from `GET /platform/api/v1/integration-reports`, or from the file `POST /platform/api/v1/integration-reports/export` creates.
+
+  **What changes today:** nothing. Both fields are in every record now, so your integration keeps working.
+
+  **What to do:**
+
+  1. Find where your integration reads `salesInsights.leadQualificationLevel` and change it to read `conversationSignals.leadQualificationLevel.value`.
+  2. Update anything that compares the value. The new values are capitalized, `unclear` is gone, and `No outcome` and `Other` are new. A filter that looks for `qualified` won't match `Qualified`.
+  3. If you load CSV exports, switch to the new column.
+
+  {/* TODO (DOCS-138): the new CSV column's name, once TECH-11989 switches it on. Publish this step only after the column is live. */}
+
+  **When the old field stops:** the old field is sent until **[retirement date]**. {/* TODO (DOCS-138, Michael Bissani and Sumedh Nimkarde): the agreed retirement date. About April 8, 2027 is proposed. */}After that date it's no longer in the response.
+
+  The API response also includes a notice about the retirement. {/* TODO (DOCS-138): confirm the notice's field name and wording once TECH-11989 ships, or remove this line. */}
+
+  Questions? Contact your 1mind CSM.
+</Update>
+
+## Related
+
+- [1mind Data API](/developers/data-api/overview)
