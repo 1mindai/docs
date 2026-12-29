@@ -21,19 +21,19 @@ This page lists changes to the [1mind Data API](/developers/data-api/overview) t
 
   **Who this affects:** you, if your integration reads the lead qualification level from `GET /platform/api/v1/integration-reports`, or from the file `POST /platform/api/v1/integration-reports/export` creates.
 
-  **What changes today:** nothing. Both fields are in every record now, so your integration keeps working.
+  **What changes today:** nothing. Both fields are in the response now, so your integration keeps working.
+
+  **The two fields won't always agree.** They're worked out separately from the conversation. Conversations the old field called `unqualified` are often `Other` in the new field, and most it called `unclear` are `No outcome`. The new `Unqualified` is narrower: it's used when the conversation shows clear disqualifying signals.
+
+  **Older conversations:** before mid-September 2026, `conversationSignals.leadQualificationLevel` was plain text, so those records have no `value` inside it.
 
   **What to do:**
 
   1. Find where your integration reads `salesInsights.leadQualificationLevel` and change it to read `conversationSignals.leadQualificationLevel.value`.
-  2. Update anything that compares the value. The new values are capitalized, `unclear` is gone, and `No outcome` and `Other` are new. A filter that looks for `qualified` won't match `Qualified`.
-  3. If you load CSV exports, switch to the new column.
+  2. Update anything that compares the value. The new values are capitalized, `unclear` is gone, and `No outcome` and `Other` are new. A filter that looks for `qualified` won't match `Qualified`, and one that looks for `unqualified` will now miss most conversations that land on `Other`.
+  3. If you load CSV exports, read the new column, `conversation_conversationSignals_leadQualificationLevel`, at the end of the file. If you don't see it, ask your 1mind CSM to turn it on for your account.
 
-  {/* TODO (DOCS-138): the new CSV column's name, once TECH-11989 switches it on. Publish this step only after the column is live. */}
-
-  **When the old field stops:** the old field is sent until **[retirement date]**. {/* TODO (DOCS-138, Michael Bissani and Sumedh Nimkarde): the agreed retirement date. About April 8, 2027 is proposed. */}After that date it's no longer in the response.
-
-  The API response also includes a notice about the retirement. {/* TODO (DOCS-138): confirm the notice's field name and wording once TECH-11989 ships, or remove this line. */}
+  **When the old field stops:** the old field is sent until **[retirement date]**. {/* TODO (DOCS-138, Michael Bissani and Sumedh Nimkarde): the agreed retirement date. A shorter period than 90 days is being discussed (about 45 days). */}After that date it's no longer in the response or the export.
 
   Questions? Contact your 1mind CSM.
 </Update>
