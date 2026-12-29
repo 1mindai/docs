@@ -5,10 +5,6 @@ contentType: "explanation"
 status: "published"
 ---
 
-<Info>
-  **In review (DOCS-101).** This page adds supported languages, translated widget text and translated slides, and is pending review. Remove this banner before publishing.
-</Info>
-
 Your Superhuman is set up once, in English, and works in other languages from that setup. Some text is translated live and some is saved for each language. Which one you're dealing with decides how you correct it:
 
 | What | How it's translated | Can you edit it? |
@@ -26,7 +22,14 @@ Your Superhuman is set up once, in English, and works in other languages from th
 | Translated slides | Available |
 | Voice chosen per language | Available |
 
-{/* TODO (DOCS-101): the confirmed language list or count for each surface. Owners: Sabina Mamedova (Ride-Along, voice), Jos Kuttan (website deployments, slides). Add a Languages column once confirmed. */}
+Each surface works in the languages your Superhuman's persona is set to speak, and translated slides use the same languages:
+
+| Language | Varieties |
+| --- | --- |
+| English | US, UK, Australia, India |
+| Chinese | Simplified, Traditional |
+| Portuguese | Portugal, Brazil |
+| Arabic, Danish, Dutch, French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Russian, Spanish, Swedish, Thai, Turkish, Vietnamese | |
 
 **How the language is chosen**
 
@@ -34,15 +37,13 @@ Your Superhuman is set up once, in English, and works in other languages from th
 - **Ride-Along:** pick the language for each meeting when you add the Superhuman. It speaks the languages its persona is set to speak. See [Ride-Along Conferencing](/using/superhumans/ride-along/conferencing).
 - **Voice:** each language can have its own voice, set on the persona.
 
-{/* TODO (DOCS-101): link the persona voice setting once the Personas page is published (DOCS-75). */}
-
 ## What the Superhuman says
 
 Your Brain and knowledge are in English. In a conversation, the model writes and speaks the reply in the visitor's language as it goes, much like a live interpreter reading your English source aloud. No translated copy of a reply is kept, so you can't edit one. To change what it says in every language, change the English source.
 
 Numbers and currency are spoken the way a native speaker would say them.
 
-{/* TODO (DOCS-101, Jos Kuttan): what should readers use to keep brand names, product names and acronyms right in conversation? The Translation glossary applies to slides only. */}
+To control how brand names, product names and acronyms are spoken, add them to [Pronunciations](/configuring/administration/pronunciations). The Translation glossary below applies to slides only.
 
 ## Translated widget text
 
@@ -86,16 +87,14 @@ A slide is translated when all of these are true:
 - The slide is presentable.
 - **Multi-language support** is on for the document.
 
-To control how terms are translated on slides, add them to the **Translation glossary** in the same settings. See [Settings & Administration](/configuring/administration/overview).
+To control how terms are translated on slides, add them to the **Translation glossary** in the same settings. You can import terms from your pronunciations or from a CSV file. See [Settings & Administration](/configuring/administration/overview).
 
 If a translated slide isn't right, anyone who can edit the Knowledge Hub can accept it, regenerate it with AI, or replace it with an uploaded image. Visitors see the original slide until the translated one is live.
-
-{/* TODO (DOCS-101, Jos Kuttan): confirm slide translation and its review steps are available to every customer. */}
 
 ## Not supported
 
 - **Editing a reply in a conversation,** such as swapping a word or changing formality. Replies are generated live, so there is nothing saved to edit.
-- **Choosing a regional variety on request,** such as Spain or Mexican Spanish.
+- **Choosing a regional variety on request,** beyond those listed above, such as Spain or Mexican Spanish.
 - **A separate setup for each language.** One English setup serves every language.
 
 ## Related
