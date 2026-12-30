@@ -74,6 +74,34 @@ Reverting changes only the Brain and the Knowledge Hub, not deployments. It does
   <img src="/images/release-management-history.png" alt="History tab of the Publish panel, with a Sandbox and Production switch, the live release and Revert to this version on an earlier one" />
 </Frame>
 
+## Release knowledge on a schedule
+
+**Scheduled releases** publish a Superhuman's saved Knowledge Hub changes for you, on a timer, so nobody has to select **Publish**. Brain changes are never included: they still go live only when someone publishes them.
+
+To set it up, open **Publish** in the top bar, go to the **History** tab, and select **Scheduled releases** at the bottom. Then:
+
+1. Turn on **Release knowledge on a schedule**.
+2. Under **Release to**, choose:
+   - **Sandbox only**: saved knowledge goes to Sandbox on the schedule. Production still needs a person to publish it.
+   - **Sandbox and Production**: saved knowledge goes to Sandbox and then straight to Production, with no one approving it.
+3. Under **Run every**, choose how often it runs.
+4. Select **Save**.
+
+<Frame>
+  <img src="/images/release-management-scheduled-releases.png" alt="Scheduled releases in the History tab of the Publish panel, with the Release knowledge on a schedule switch, Release to set to Sandbox only, Run every set to 24 hours, and Save" />
+</Frame>
+
+<Warning>
+  With **Sandbox and Production**, whatever knowledge is saved goes live on your website and in meetings at the next run. Use it only when your knowledge sources are trusted and you're happy for changes to reach visitors without a review. Synced sources, such as a connected Google Drive folder, count too.
+</Warning>
+
+**When a schedule pauses.** Going back to an earlier release pauses the schedule:
+
+- **After reverting Sandbox:** every scheduled release pauses, until someone publishes knowledge to Sandbox again.
+- **After reverting Production:** only releases to Production pause, until someone publishes knowledge to Production. Releases to Sandbox keep running.
+
+Only Workspace Admins can turn scheduled releases on or off, or change them.
+
 ## Who can publish
 
 Super Admins, Workspace Admins and Superhuman Managers can publish and revert. See [Roles and permissions](/configuring/administration/roles-and-permissions). If you don't see **Publish**, ask your Workspace Admin for access.
