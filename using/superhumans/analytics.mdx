@@ -1,6 +1,6 @@
 ---
 title: "Analytics"
-description: "The Performance Overview for one Superhuman, engagement and conversion funnels, conversation duration, usage, and the XLSX export, scoped by environment, date range, and deployment."
+description: "The Performance Overview for one Superhuman: engagement and conversion funnels, Meetings Booked, conversation duration, usage, and the XLSX export, scoped by environment, date range, and deployment."
 contentType: "reference"
 status: "published"
 ---
@@ -31,6 +31,45 @@ Read them in order and identify the largest drop-off, then open Conversation Exp
 Four stages by unique visitor identifier: **Viewed → Started → Engaged → Meaningful**. Interpret as unique visitors, not authenticated people, a person on a new browser/device can appear as another visitor. A visitor seen in both Embedded and Widget is deduplicated in the combined total, so the combined number can be lower than the sum of the two placements.
 
 <Note>The two funnels are not expected to match: the Engagement Funnel counts sessions; the Conversion Funnel deduplicates unique visitors.</Note>
+
+## Meetings Booked
+
+The **Meetings Booked** card counts meetings booked in this Superhuman's conversations during the selected date range.
+
+<Frame>
+  <img src="/images/analytics/meetings-booked.png" alt="The Meetings Booked card, showing the number booked and the change against the previous period" />
+</Frame>
+
+### What it counts
+
+- **1mind scheduling:** confirmed bookings made through 1mind. Each conversation counts once, on the date of its first confirmed booking. Bookings made by a guest with one of your own company email domains aren't counted.
+- **Third-party scheduling:** bookings captured from a scheduler such as Chili Piper or Calendly, counted from the day capture was turned on.
+
+When both kinds of booking happen, the card shows them as separate numbers.
+
+The card covers **only the Superhuman you're viewing**, in the selected environment and deployment scope. It isn't a total for your whole site or account.
+
+### What it can't show
+
+- **Cancellations** of third-party bookings aren't tracked, so a cancelled meeting still counts.
+- **Reschedules** of third-party bookings may count again.
+- **Bookings made before capture was turned on** for a third-party scheduler aren't included.
+
+### Why your CRM report can show fewer meetings
+
+The card and a CRM or scheduler report usually count different things. Common reasons the CRM number is lower:
+
+- **A narrower definition.** For example, the report counts only meetings created on the same day as the lead, while the card counts every booking made in a conversation.
+- **The guest wasn't a new lead.** They were already a contact in your CRM, so the meeting doesn't show up on a lead report.
+- **The guest has no CRM record**, so the report can't find the meeting.
+- **The meeting was logged on a different record**, such as a contact instead of the lead.
+- **Cancellations.** Your CRM removes cancelled meetings; the card doesn't for third-party bookings.
+
+### Compare the two numbers
+
+1. Agree on one definition first: which bookings count, and which date each is counted on.
+2. Set the card to the same date range, environment and deployments as your report, and repeat for each Superhuman that books meetings.
+3. Match booking by booking, using the guest's email and the meeting date, to find the ones that differ and why.
 
 ## Duration, usage, and experience
 
