@@ -1,11 +1,15 @@
 ---
-title: "Engagement: Conversation Explorer"
-description: "Explore a Superhuman's conversations by account and by conversation, search, filters, turn-count engagement buckets, saved views, and CSV/JSON export."
+title: "Engagement"
+description: "Explore accounts, contacts and conversations across your workspace, narrow them to one Superhuman, and export them."
 contentType: "reference"
 status: "published"
 ---
 
-**Engagement** is the conversation-exploration area for a Superhuman, with two views: **Accounts** (records grouped by account) and **Conversations** (individual records with search, date, view, and filter controls). Use [Analytics](/using/superhumans/analytics) for aggregate cards, [Scorecard](/using/superhumans/scorecard) for quality evaluation, and [Signal Studio](/using/superhumans/signal-studio) to configure the topics, pain points, and qualification descriptions used here.
+**Engagement** is a Workspace page with three views: **Accounts**, **Contacts** and **Conversations**. It covers every Superhuman in the workspace; use **Filters → Superhuman** to narrow a view to one. Use [Analytics](/using/superhumans/analytics) for aggregate cards, [Scorecard](/using/superhumans/scorecard) for quality evaluation, and [Signal Studio](/using/superhumans/signal-studio) to configure the topics, pain points, and qualification descriptions used here.
+
+## Who can see Engagement
+
+Super Admins, Workspace Admins, Superhuman Managers and Viewers can open Engagement. Members can only when an admin turns on **Engagement access** under **Settings → Organization → Security and Compliance**. Members then see all accounts, contacts, conversations and account intelligence in their workspaces, not only their own. See [Settings & Administration](/configuring/administration/overview).
 
 ## Record levels
 
@@ -13,13 +17,17 @@ An **Account** is an organization rollup, a **Contact** is an identified person,
 
 ## Explore accounts
 
-The Accounts table shows Account, Domain, Conversations, Contacts, Status, and Last Activity. Filter by account, contact, **Status** (Qualified, Unqualified, No Outcome, Other), **Last Activity** (7/30/90 days), and **Company size**. The status labels match the four Qualification outcomes defined in [Signal Studio](/using/superhumans/signal-studio), review the wording there when a status is unexpected.
+The Accounts table shows Account, Domain, Conversations, Leads, Qualification and Last activity. Filter by account, contact, **Status** (Qualified, Unqualified, No Outcome, Other), **Last Activity** (7/30/90 days), and **Company size**. The status labels match the four Qualification outcomes defined in [Signal Studio](/using/superhumans/signal-studio), review the wording there when a status is unexpected.
+
+## Explore contacts
+
+The Contacts table shows Name, Title, Company, Email, Interactions, Latest qualification, Last conversation and Superhuman(s). Select **Export CSV** to download the contacts in the current view.
 
 ## Explore conversations
 
-The Conversations table shows Date, Contact, Status, Engagement, and Insights, with date controls (7d/30d/90d/All/Custom), Views, Filters, and Export. Search covers keywords, summary content, and contact information and may return related records rather than exact matches, use the Contact or Account filter for precise lookups.
+The Conversations table shows Date, Superhuman, Contact, Status, Engagement and Insights, with date controls (7d/30d/90d/All/Custom), Views, Filters, and Export. Search covers keywords, summary content, and contact information and may return related records rather than exact matches, use the Contact or Account filter for precise lookups.
 
-Filters include Account, Contact, Deployment, Engagement, and Status. The **Engagement** buckets are turn-count based: **Very Short** (1–5), **Short** (6–10), **Medium** (11–20), **Long** (>20). A turn is one message from either participant. It counts messages, not pairs or minutes. **Engagement reflects conversation depth, not quality.** **Insights** is AI-generated post-conversation context, separate from the summary. Summaries, insights, identification, and signals are generated after the session ends, so a new conversation's derived fields may lag briefly.
+Filters include Superhuman, Account, Contact, Deployment, Languages, Engagement, and Status. The **Engagement** buckets are turn-count based: **Very Short** (1–5), **Short** (6–10), **Medium** (11–20), **Long** (>20). A turn is one message from either participant. It counts messages, not pairs or minutes. **Engagement reflects conversation depth, not quality.** **Insights** is AI-generated post-conversation context, separate from the summary. Summaries, insights, identification, and signals are generated after the session ends, so a new conversation's derived fields may lag briefly.
 
 ## Saved views and export
 
