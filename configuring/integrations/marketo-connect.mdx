@@ -169,7 +169,7 @@ On the Marketo connection page, click **List objects** on the connected environm
 
 You can also confirm the credentials in Marketo: go to **Admin → LaunchPoint**, select the 1mind service, click **View Details**, then click **Get Token**. If a token is returned, the service is active.
 
-Your 1mind contact can also confirm on their end that API calls into your Marketo instance are succeeding.
+Your 1mind Customer Success Manager can also confirm that API calls into your Marketo instance are succeeding.
 
 ## Disconnecting
 
@@ -179,7 +179,17 @@ To remove the integration:
 2. In Marketo, go to **Admin → LaunchPoint** and deactivate or delete the 1mind service.
 3. Optionally, go to **Admin → Users & Roles → Users** and deactivate the 1mind API-only user.
 
+Disconnecting in the Console deletes the credentials 1mind stores for that connection, unless another connection shares them. If a workflow still uses the connection, change the workflow first, or Disconnect is refused.
+
 After you disconnect, new conversations no longer sync to Marketo. Existing Person field values and activities stay in Marketo.
+
+### Revoke 1mind's access yourself
+
+Steps 2 and 3 each work on their own. Deactivating or deleting the 1mind LaunchPoint service, or deactivating the API-only user, cuts off 1mind's access from inside Marketo without contacting 1mind. An access token already issued can keep working for up to 1 hour; after that, 1mind can't get a new one.
+
+To audit activity, go to **Admin → Integration → Web Services** and click the 7-day request count. It shows the number of calls per API user, not individual calls.
+
+1mind also deletes the credentials it stores for a connection when you ask. Contact your 1mind Customer Success Manager.
 
 ## Troubleshooting
 
@@ -201,13 +211,10 @@ After you disconnect, new conversations no longer sync to Marketo. Existing Pers
   </Accordion>
 
   <Accordion title="The connection was working and has stopped">
-    The LaunchPoint service may have been deleted, the API-only user deactivated, or the role's permissions changed. Your instance may also have reached its daily API limit. Contact 1mind support to investigate.
+    The LaunchPoint service may have been deleted, the API-only user deactivated, or the role's permissions changed. Your instance may also have reached its daily API limit. Contact your 1mind Customer Success Manager to investigate.
   </Accordion>
 </AccordionGroup>
 
 ## Support
 
-For help with connecting Marketo:
-
-- **Email:** [support@1mind.com](mailto:support@1mind.com)
-- **1mind account manager:** use your existing channel
+For help with connecting Marketo, contact your 1mind Customer Success Manager.
