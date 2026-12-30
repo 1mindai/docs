@@ -1,6 +1,6 @@
 ---
 title: "Platform overview & navigation"
-description: "How 1mind is organized, the Account → Workspace → Superhuman → Deployment model, the Workspace vs. Superhuman navigation scopes, and how to pick the right page for a task."
+description: "How 1mind is organized, the Account → Workspace → Superhuman → Deployment model, how the console sidebar is laid out, and how to pick the right page for a task."
 contentType: "explanation"
 status: "published"
 ---
@@ -23,42 +23,46 @@ The same Superhuman can power multiple deployments. Its Brain and enabled knowle
 
 <Note>Names matter here: a Superhuman's name identifies it *inside the console*. The name a visitor sees comes from the **Persona** selected on that visitor's deployment.</Note>
 
-## The two navigation scopes
+## How the sidebar is laid out
 
-When the sidebar is expanded, its top has two tabs, **Workspace** and **Superhuman**. The selected tab sets the scope of everything beneath it.
+The sidebar has **Assistant** at the top, then a **Superhuman** section and a **Workspace** section. The header shows the selected Superhuman, the **Sandbox** and **Production** switch, and **Publish**. Settings opens from the gear icon at the bottom of the sidebar, and your own settings from **Profile** in the menu under your name.
 
-### Workspace navigation
+Some pages show only for some Superhumans, some roles or some accounts, so your sidebar may not list every page below.
 
-Use the **Workspace** tab for objects and settings that sit above an individual Superhuman.
+### Superhuman section
 
-| Page | What it is for |
-| --- | --- |
-| **Personas** | Create and manage reusable identities visitors see (name, appearance, voice, languages, behavior). |
-| **Knowledge Hub** | Add and manage workspace knowledge sources. Knowledge must also be enabled per Superhuman in **Superhuman Knowledge**. |
-| **Integrations** | Configure workspace integration surfaces and event listeners. |
-| **Settings** | Workspace and organization administration available to your role. |
-
-### Superhuman navigation
-
-Use the **Superhuman** tab when the task belongs to one selected Superhuman. The header shows a Superhuman selector, **Sandbox**/**Production** tabs, and the **Publish** button.
+These pages apply to the Superhuman selected in the header. Switch Superhumans from the header.
 
 | Page | What it is for |
 | --- | --- |
 | **Brain** | Configure the Superhuman's core information, instructions, and behavior. |
-| **Analytics** | Review performance and usage for the selected Superhuman and environment. |
-| **Assistant** | Ask 1mind to help train and configure the Superhuman, and approve each proposed change. |
-| **Engagement** | Explore conversations and engagement details. |
-| **Scorecard** | Define or review structured conversation evaluation and scoring. |
 | **Signal Studio** | Configure the signals used to identify meaningful conversation events or outcomes. |
-| **Superhuman Knowledge** | Choose which Knowledge Hub items this Superhuman can use. |
 | **Deployments** | Create, duplicate, open, preview, and configure the Superhuman's deployments. |
-| **Settings** | Manage settings for the selected Superhuman. |
+| **What's live** | See which release is serving in Sandbox and in Production, and recent changes. |
+| **Meetings** | Ride-Along Superhumans only. Upcoming, live and past meetings. See [Ride-Along Conferencing](/using/superhumans/ride-along/conferencing). |
+| **Email** | Email campaigns for this Superhuman. See [Email campaigns](/using/superhumans/email-campaigns). |
+| **Analytics** | Website Superhumans only. Performance and usage for the selected environment. See [Analytics](/using/superhumans/analytics). |
+| **Insights** | Ride-Along Superhumans only. Insights across meetings. |
+| **Improvement Hub** | On some accounts. Pages for testing and improving the Superhuman. |
+
+### Workspace section
+
+These pages cover the whole workspace, not one Superhuman.
+
+| Page | What it is for |
+| --- | --- |
+| **Pipeline Influence** | How conversations influence pipeline. |
+| **Engagement** | Accounts, Contacts and Conversations across the workspace. See [Engagement](/using/superhumans/engagement). |
+| **Personas** | Create and manage reusable identities visitors see (name, appearance, voice, languages, behavior). |
+| **Knowledge Hub** | Add and manage knowledge, and choose which Superhumans use each document. View it as one Superhuman to see that Superhuman's knowledge. |
+| **Integrations** | Connect your systems, event listeners and external events. |
+| **Scheduling & Meetings** | On some accounts. Scheduling links, routing and booked meetings. |
 
 **Publish** is a header-level control, not a sidebar page. It makes saved changes to the Brain, the Knowledge Hub and deployments live, and its **History** tab lists earlier releases. See [Release management](/using/deployments/release-management).
 
 ## Check your scope before editing
 
-1. **Check the sidebar tab.** Workspace = shared objects/administration. Superhuman = one selected Superhuman.
+1. **Check the section.** Workspace pages change shared objects. Superhuman pages change the Superhuman in the header.
 2. **Check the Superhuman selector.** Confirm the header names the Superhuman you intend to change.
 3. **Check the environment.** Confirm Sandbox or Production. Do not infer it from the page title.
 
@@ -80,11 +84,12 @@ Do not assume saving a change updates Production. Publish, then verify in Produc
 | Change the name/appearance/voice/languages a visitor experiences | **Personas** |
 | Configure instructions or shared core behavior | **Brain** |
 | Add a reusable workspace knowledge source | **Knowledge Hub** |
-| Let one Superhuman use workspace knowledge | **Superhuman Knowledge** |
+| Let one Superhuman use workspace knowledge | **Knowledge Hub**, viewed as that Superhuman |
 | Train or configure the Superhuman by asking | **Assistant** |
 | Create a new experience from an existing Superhuman | **Deployments** inside that Superhuman |
 | Archive or restore a deployment | Your 1mind Customer Success Manager |
-| Review conversation records | **Engagement** |
+| Review conversation records | **Engagement → Conversations** |
+| Review a Ride-Along meeting | **Meetings → Meeting history** |
 | Review aggregate performance | **Analytics** |
 | Configure evaluation criteria | **Scorecard** |
 | Define detectable outcomes or events | **Signal Studio** |
@@ -92,7 +97,7 @@ Do not assume saving a change updates Production. Publish, then verify in Produc
 
 ## Safe navigation checklist
 
-- Confirm the Workspace or Superhuman tab before editing.
+- Confirm whether the page is in the Workspace or Superhuman section before editing.
 - Confirm the selected Superhuman in the header.
 - Confirm Sandbox or Production before reviewing data or changing configuration.
 - Treat shared workspace objects (Personas, Knowledge Hub content) as reusable dependencies, review which deployments use one before changing it.
