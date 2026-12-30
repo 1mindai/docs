@@ -312,6 +312,10 @@
     {
       "source": "/configuring/knowledge/superhuman-knowledge",
       "destination": "/configuring/knowledge/overview"
+    },
+    {
+      "source": "/using/skills/overview",
+      "destination": "/using/superhumans/brain#skills"
     }
   ]
 }
