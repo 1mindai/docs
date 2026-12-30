@@ -289,7 +289,7 @@ Use this when whole sections of your site need a different greeting, persona or 
 #### Add the router with Google Tag Manager
 
 1. **Turn off your existing 1mind tags.** In Google Tag Manager, pause or remove each tag that loads a 1mind launcher script, so no page loads two deployments.
-2. **Create one tag for the router.** Go to **Tags → New**, name it (for example, "1mind section router"), choose **Custom HTML** as the tag type, and paste in your filled-in router.
+2. **Create one tag for the router.** Go to **Tags → New**, name it (for example, "1mind section router"), choose **Custom HTML** as the tag type, and paste the router script with your deployment details filled in.
 3. **Add the triggers.** Under **Triggering**, add **Initialization - All Pages**. On a single-page site, also add a **History Change** trigger set to **All History Changes**, so the router runs again after each in-app page change.
 4. **Let the tag fire more than once.** Under **Advanced Settings → Tag firing options**, choose **Once per event**.
 5. **Preview, then publish.** Use **Preview** to open one page from each section and one page outside them. Then **Submit** and **Publish** the container.
