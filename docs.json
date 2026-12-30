@@ -85,12 +85,6 @@
             ]
           },
           {
-            "group": "Skills",
-            "pages": [
-              "using/skills/overview"
-            ]
-          },
-          {
             "group": "Analytics & Attribution",
             "pages": [
               "using/analytics-attribution"
