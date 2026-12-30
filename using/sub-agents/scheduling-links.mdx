@@ -9,7 +9,7 @@ Scheduling links let a rep or a team share a booking page outside a Superhuman c
 
 ## Personal links
 
-Each rep has a personal link for each meeting type. A rep copies theirs from their profile, under **Scheduling**. A personal link follows the rep's own availability settings (working hours, time zone, buffers, and minimum notice).
+Each rep has a personal link for each meeting type. A rep copies theirs from **Settings → Personal → Scheduling & Meeting**. A personal link follows the rep's own availability settings (working hours, time zone, buffers, and minimum notice).
 
 ## Team links
 
@@ -17,9 +17,20 @@ A team link books across the team through round-robin: the prospect is offered t
 
 Team-link bookings and Superhuman bookings share **one round-robin queue** per team, so a booking from either source affects the order for both. See [Manage a round-robin team](/configuring/integrations/round-robin-teams).
 
+A team link's address contains `/schedule/`. Use it exactly as you copied it.
+
 ## Routed links
 
 A routed link is one public booking link that runs your routing workflow for every visitor. It lives on `book.1mind.com`, for example `https://book.1mind.com/enterprise-demo`. Your workflow checks your rules, such as account owner, company size, or customer status in your CRM, then shows the right rep's real availability or ends without offering a meeting. A visitor doesn't need to talk to a Superhuman first.
+
+## Put a booking page on your website
+
+You can embed any of the three links on your own website: a personal link, a team link or a routed link. All three load only on websites your organization has approved, in **Settings → Organization → Company info → Email domains**. See [Step 4: Approve your website](#step-4-approve-your-website).
+
+- **Personal or team link:** embed the address exactly as the rep copied it from **Settings → Personal → Scheduling & Meeting**. A team link's address contains `/schedule/`.
+- **Routed link:** embed its short address, such as `https://book.1mind.com/enterprise-demo`, as in the steps below.
+
+{/* TODO (DOCS-117, Vishal Sharma): confirm the embed code for a personal or team link is the same iframe as the embedded option in Step 5, with the personal or team address in place of the routed link. */}
 
 ## Connect your website form to a routed link
 
@@ -105,6 +116,10 @@ For security, an embedded booking page only loads on websites your organization 
 1. Open **Settings** (bottom left of the console) **→ Organization → Company info** and find **Email domains**.
 2. Add the exact hostname of each page that will show the booking page.
 3. Select **Save changes**.
+
+**If your website's domain is already in the list,** for example because you added it for [Ride-Along auto-join](/configuring/integrations/ride-along-auto-join), saving again doesn't turn embedding on. Select **Save and enable booking embeds** instead. That button shows only while embedding is off and the list has at least one domain, so if you don't see it, embedding is already on.
+
+{/* TODO (DOCS-117, Vishal Sharma): is there anything on Company info, besides the button being gone, that shows embedding is on? */}
 
 | If your form is at | Add |
 | --- | --- |
@@ -366,7 +381,8 @@ For a pop-up, also check:
 | --- | --- |
 | Your workflow isn't listed when you create the link | Release it to Production. |
 | The pop-up doesn't open | Confirm your form calls `openBooking(...)` after it's submitted. |
-| The booking page is blank or blocked | Check that the exact hostname is approved (Step 4), including `www`. Then check your site's Content Security Policy. |
+| The booking page is blank or blocked | Check that the exact hostname is approved (Step 4), including `www`. If the hostname was already saved, select **Save and enable booking embeds** (Step 4). Then check your site's Content Security Policy. |
+| The booking page asks for a work email and never shows times, or stays blank when embedded | Check the address. A team link contains `/schedule/`. An address with only a name after `book.1mind.com/` is read as a routed link, and one that matches no routed link still asks for a work email but can't be embedded. Copy the link again from **Settings → Personal → Scheduling & Meeting**, or from the routed link's settings. |
 | The booking page asks for an email that was already entered | Check that the link includes `email`, in lowercase, with a value. |
 | Visitors are routed as if a form field were missing | Compare the field name in the link with the name in the workflow. They must match exactly. |
 | Visitors who don't qualify see an error | Check that the workflow branch returns `not_routed` with a supported reason. |
