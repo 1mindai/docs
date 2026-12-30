@@ -1,127 +1,621 @@
 ---
-title: "Salesforce integration"
-description: "How the 1mind Superhuman reads from and writes to Salesforce to personalize conversations, qualify leads, and hand off to sales."
+title: "Salesforce"
+description: "How 1mind connects your Inbound Website SDR and Ride-Along Superhumans to Salesforce, what data flows in each direction, and the decisions you'll make with 1mind."
 contentType: "reference"
 status: "published"
 public: true
+sidebarTitle: "Salesforce"
+icon: "salesforce"
 ---
 
-## Introduction
+1mind connects to Salesforce in two ways, depending on which Superhuman you use. Both use the same Salesforce connection, but each reads and writes different data. Choose your Superhuman in the tabs below.
 
-The 1mind Superhuman functions as an always-on, intelligent online Business
-Development Representative and Sales Engineer, engaging prospects using
-methodologies such as MEDDPICC, BANT, and SPICED. This guide details how it
-integrates with Salesforce: by using your Leads, Contacts, and Opportunities, the
-Superhuman delivers a personalized experience, identifies high-intent prospects,
-and routes them to your sales team with automatically created Tasks containing
-summarized and detailed insights.
+|  | **Inbound Website SDR** | **Ride-Along** |
+| --- | --- | --- |
+| **Where it runs** | On your website, talking with a single visitor | Inside a scheduled or live Zoom, Microsoft Teams, or Google Meet call alongside your rep |
+| **Who it knows about** | Often an anonymous visitor who may identify themselves during the conversation | Meeting attendees, matched to Contacts, plus their Account and Opportunity |
+| **What it reads** | The visitor's Lead or Contact | Attendee Contacts, their Account, and the in-scope Opportunity |
+| **What it writes** | Lead or Contact fields, and optionally a Task, a custom object record, or campaign membership | One Ride-Along Conversation record per meeting and one Ride-Along Attendee record per person |
 
-## Integration approach
+## Connecting Salesforce
 
-- **Intelligent pre-processing (read):** rapidly access relevant Lead/Contact data and activity history so every conversation is informed and personalized from the first interaction, optimized for the critical few seconds of a smooth UX.
-- **Actionable post-processing (write):** update Lead/Contact records with qualification details and engagement signals, and create actionable Tasks for the sales team.
-- **Accelerated workflow enhancement:** integrate with your existing Salesforce processes, Assignment Rules, and workflows to accelerate the flow of qualified leads.
+1mind connects through OAuth 2.0 using the **1mind Integration Client** app, which appears under that name in your Salesforce org. You don't need to build your own Connected App, you control the 1mind app, and you can revoke access at any time. Both Superhumans use the same connection. See [Salesforce OAuth and package install](/configuring/integrations/salesforce/oauth-setup) for full setup steps.
 
-### What pre-processing reads
+To connect:
 
-Core fields from Lead/Contact plus summarized activity:
+1. A **Workspace Admin** in 1mind goes to **Workspace → Integrations** in the 1mind Console.
+2. They connect **Sandbox** and **Production** separately, signing in to Salesforce as the integration user for each.
+3. They confirm each environment's tile shows **Connected**.
 
-- **Lead/Contact:** `GET /services/data/v58.0/sobjects/Lead/{Id}` and `/Contact/{Id}`; e.g. `SELECT Id, FirstName, LastName, Email, Company, Title, Industry, LeadScore__c, LeadSource, Status, Rating FROM Lead WHERE Email = '{email}'`
-- **Fields extracted:** name, email, job title, company, industry, lead score/source, rating/status, and custom scoring fields (e.g., `Aggregated_Content_Engagement_Score__c`).
-- **Activity insights (summarized):** rather than querying thousands of raw activity records, use custom aggregated fields (`Recent_Web_Activity__c`, `Aggregated_Email_Engagement_Score__c`, `Last_Content_Topic__c`, `Recent_Campaign_Responses__c`, `Intent_Activity_Score__c`) populated via Flow, Apex triggers, or scheduled batch jobs.
-- **Campaign membership:** `CampaignMember` to detect content engagement, event attendance, and webinar registrations.
-
-### What post-processing writes
-
-- LLM-derived insights and qualification metadata on Lead/Contact records
-- Conversation summaries
-- Automatically created Tasks for follow-up
-- APIs: `PATCH /sobjects/Lead/{Id}`, `PATCH /sobjects/Contact/{Id}`, `POST /sobjects/Task`
-- Optional: custom objects for detailed conversation storage, attachments, structured summaries
-
-## Part 1: Use cases
-
-<AccordionGroup>
-  <Accordion title="1. On-demand product exploration & feature deep dive">
-    A prospect exploring a product is engaged by the Superhuman as a Sales Engineer, answering technical/pricing questions, presenting slides or spec PDFs on demand, and gathering demo requirements. **Reads** Lead/Contact ID, `Previous_Product_Interest__c`, `Is_Existing_Customer__c`. **Writes** `1mind_Product_Interest_Detail__c`, `1mind_Technical_Questions_Asked__c`, `1mind_Pricing_Discussion_Level__c`, `1mind_Proposed_Use_Cases__c`, `1mind_Summary__c`, `1mind_Top_Topics__c`, `1mind_Engagement_Score__c`, plus a High-priority "1mind Superhuman Product Interest Follow-up" Task due within 24h.
-  </Accordion>
-  <Accordion title="2. On-demand content presentation & instant qualification">
-    The Superhuman presents whitepapers/ebooks/case studies interactively and qualifies in real time. **Reads** Lead/Contact core fields, `Recent_Content_Topic__c`, `Content_Engagement_Score__c`, content-related CampaignMember records. **Writes** `1mind_Content_Consumed_Via_Agent__c`, `1mind_Content_Areas_of_Interest__c`, `1mind_Content_Related_Pains__c`, `1mind_Summary__c`, `1mind_Qualification_Stage__c`, plus a "Content Follow-up" Task.
-  </Accordion>
-  <Accordion title="3. Hyper-personalized engagements from email campaigns">
-    Prospects clicking email campaigns meet a Superhuman that knows their context. **Reads** Lead Score, recent campaign responses, `Last_Email_Click_Topic__c`, `Campaign_Engagement_Score__c`. **Writes** `1mind_Campaign_Engagement_Depth__c`, `1mind_Email_Follow_Up_Interest__c`, `1mind_Campaign_Source__c`, `1mind_Next_Best_Action__c`, plus a "Campaign Response Follow-up" Task related to the originating Campaign.
-  </Accordion>
-  <Accordion title="4. Re-engaging stalled opportunities & warming cold leads">
-    The Superhuman re-engages with contextual outreach. **Reads** Opportunity info, last activity dates, `Current_Sales_Stage__c`, `Prior_Objections__c`, `Stall_Reason__c`. **Writes** `1mind_Re_Engagement_Reason__c`, `1mind_Previous_Objections_Addressed__c`, `1mind_New_Requirements_Identified__c`, `1mind_Competitive_Intelligence__c`, plus a High-priority "Re-engagement" Task.
-  </Accordion>
-  <Accordion title="5. Intelligent event follow-up & post-webinar qualification">
-    The Superhuman follows up with attendees, clarifies doubts, and can re-present webinar content. **Reads** event attendance/CampaignMember status, `Last_Event_Attended__c`, `Webinar_Engagement_Score__c`. **Writes** `1mind_Event_Key_Takeaways__c`, `1mind_Follow_Up_Content_Interest__c`, `1mind_Event_Qualification_Score__c`, plus an "Event Follow-up" Task due within 48h.
-  </Accordion>
-</AccordionGroup>
-
-## Part 2: Technical integration
-
-### Access & authentication
-
-1mind uses **OAuth 2.0**; the **Connected App is managed by 1mind**, so no
-customer-side Connected App configuration is required. 1mind provides an OAuth
-authorization URL per environment (Sandbox, Production); a Salesforce admin
-completes the flow signed in as the designated **integration user**. (Full steps:
-[Salesforce OAuth & package install](/configuring/integrations/salesforce/oauth-setup).)
+We strongly recommend connecting a Salesforce **sandbox** first, testing, then connecting production.
 
 ### Integration user
 
-Use a **dedicated integration/service account** (not an individual employee):
-created specifically for 1mind, governed by least-privilege access, and independent
-of any one employee for continuity and audit. Assign only the required Profile
-and/or Permission Sets, and restrict object permissions, field-level security, and
-record access to the minimum scope.
+Use a dedicated integration user created specifically for 1mind, rather than an employee's account. This keeps the connection independent of any one person and makes access easy to audit. Assign only the profile and permission sets the integration needs, and limit field-level security and record access to the fields and records 1mind uses. The permissions each Superhuman needs are listed in its tab.
 
-### Minimum object permissions
+<Tabs>
+  <Tab title="Inbound Website SDR">
+    The 1mind Salesforce integration connects your Inbound Website SDR to Salesforce at three points in every conversation: before it starts, while it's happening, and after it ends. The Superhuman uses your Leads, Contacts, and engagement data to personalize each conversation, then writes what it learned back to Salesforce and hands qualified prospects to your sales team.
 
-- **Read (pre-processing):** Lead, Contact, Task, Event, Campaign, CampaignMember
-- **Create/Update (post-processing):** Lead, Contact, Task
+    <Info>
+      1mind Services builds each integration with your team, based on the data you want captured, your business rules, and how your Salesforce org is configured.
+    </Info>
 
-No broader administrative or unrestricted data access is required for a standard
-deployment; field-level security should expose only the fields 1mind uses.
+    ## Inbound decisions
 
-### Data flow
+    Your answers to these questions are captured in the field mapping worksheet and shape how your integration is built.
 
-**Pre-processing, user identification (critical):** your web infrastructure must
-identify known Leads/Contacts by extracting their Salesforce ID or hashed email
-from cookies, local storage, or web session variables. Without it, the Superhuman
-treats the visitor as anonymous with generic qualification. If the Salesforce ID
-isn't available but an email is, 1mind attempts a Lead/Contact lookup by email.
-Retrieved data is injected into the session in real time.
+    | Decision | Where it's covered |
+    | --- | --- |
+    | How your website identifies known visitors | [What 1mind can capture](#what-1mind-can-capture) |
+    | Which Salesforce fields the Superhuman can reference in conversation | [Deciding what the Superhuman says](#deciding-what-the-superhuman-says) |
+    | Which form questions the Superhuman asks in conversation | [Collecting form information in conversation](#collecting-form-information-in-conversation) |
+    | Whether conversation data lives on Lead and Contact fields, Tasks, a custom object, or a campaign | [Where conversation data lives](#where-conversation-data-lives) |
+    | Which conversation fields to capture | [Recommended fields](#recommended-fields) |
+    | How Leads and Contacts are created, updated, and assigned | [Creating and updating Leads and Contacts](#creating-and-updating-leads-and-contacts) |
 
-**Post-processing, enrichment fields** (written to Lead/Contact):
-`1mind_Qualification_Status__c`, `1mind_Budget_Identified__c`,
-`1mind_Authority_Identified__c`, `1mind_Need_Pain_Points__c`,
-`1mind_Timeline_Identified__c`, `1mind_Decision_Criteria__c`,
-`1mind_Champion_Identified__c`, `1mind_Competition_Mentioned__c`,
-`1mind_Product_Interest__c`, `1mind_Engagement_Duration__c`,
-`1mind_Engagement_Quality_Score__c`.
+    ## Inbound requirements
 
-**Task creation**: standard fields (Subject, Description, WhoId, WhatId, OwnerId,
-Priority, Status, Type = "1mind Follow-up", CallType) plus custom fields
-(`1mind_Conversation_ID__c`, `1mind_Qualification_Score__c`,
-`1mind_Key_Topics_Discussed__c`, `1mind_Recommended_Next_Action__c`,
-`1mind_Objections_Identified__c`, `1mind_Resources_Shared__c`).
+    - A Salesforce **System Administrator**, to create fields, set up the integration user, and authorize the connection.
+    - A dedicated Salesforce **integration user** for 1mind. See [Integration user](#integration-user).
+    - Admin access to your 1mind workspace.
+    - A Salesforce **sandbox** (strongly recommended). 1mind connects to your sandbox first, then to production once testing is complete.
+    - Your **web development team**, to place the Superhuman on your site and pass visitor identifiers to it.
 
-**Advanced LLM-derived insights:** `Derived_Urgency_Indicator__c`,
-`Derived_Budget_Range__c`, `Derived_Decision_Timeline__c`,
-`Derived_Buying_Stage__c`, `Derived_Competitive_Pressure__c`,
-`Derived_Technical_Complexity__c`, `Derived_Stakeholder_Map__c`,
-`Derived_Risk_Factors__c`, `Derived_Expansion_Opportunity__c`.
+    ### Inbound permissions
 
-### Objects & fields
+    The integration user needs these object permissions. Field-level security should expose only the fields in your field mapping.
 
-- **Objects:** Lead (net-new prospects), Contact (existing/converted), Task (follow-up), Campaign/CampaignMember (attribution), Opportunity (deal context).
-- **Read:** Lead/Contact core fields + engagement history (Tasks, Events, CampaignMember, custom scoring).
-- **Write:** the `1mind_`-prefixed custom fields above, and a Task with the custom fields above.
+    | Object | Access | Required | Purpose |
+    | --- | --- | --- | --- |
+    | Lead | Read, Create, Edit | Yes | Recognize known visitors, create new Leads, and write conversation outcomes |
+    | Contact | Read, Edit | Yes | Recognize existing Contacts and write conversation outcomes |
+    | Task | Read, Create | Yes | Create follow-up Tasks for your sales team |
+    | Account | Read | Optional | Bring account context into the conversation |
+    | Opportunity | Read | Optional | Bring open deal context into the conversation |
+    | Campaign, CampaignMember | Read | Optional | Bring campaign and event engagement into the conversation |
+    | CampaignMember | Create, Edit | Optional | Required only if Leads or Contacts are added to a 1mind campaign |
+    | Event | Read | Optional | Bring recent meetings into the conversation |
+    | 1mind Conversation (custom object) | Read, Create, Edit | Optional | Required only if conversations are stored on a 1mind custom object |
 
-### Workflow, reporting, and testing
+    No broader administrative access is required.
 
-- **Workflow:** highly qualified interactions can trigger direct AE assignment (bypassing SDR triage); integrate via Process Builder/Flow, Assignment Rules, and Email Alerts. Auto-created Tasks are the primary handoff mechanism.
-- **Reporting:** native Lead/Contact/Task/Campaign reports on the `1mind_` fields; KPIs include engagement rate by source, qualification conversion, time-to-opportunity, and revenue attribution. Full transcripts can be stored externally with Salesforce ID linkage.
-- **Testing/deployment:** validate known vs. anonymous users, Lead vs. Contact handling, and Task creation/assignment in Sandbox; phased rollout with performance and API-usage monitoring.
+    ## How the Inbound integration works
+
+    | Phase | When | What 1mind does with Salesforce |
+    | --- | --- | --- |
+    | **Before the conversation** | The visitor has landed on your site but hasn't started talking | Uses identifiers from your site (Salesforce ID, email, UTMs, form values) to look up the Lead or Contact |
+    | **During the conversation** | The visitor and the Superhuman are talking | Looks up visitors who identify themselves and collects the information your forms would normally capture |
+    | **After the conversation** | The conversation has ended | Writes conversation data back to Salesforce: Lead or Contact fields, and optionally a follow-up Task, a custom object record, or campaign membership |
+
+    ## Deployment types
+
+    Where the Superhuman lives on your site determines what it knows at the start of a conversation. Integration work carries over between deployment types, so many teams deploy more than one.
+
+    - **Widget:** Floats in the corner of your pages as the visitor scrolls. You choose which pages it appears on.
+    - **Embedded:** Lives on a dedicated landing page. Well suited to campaigns that drive traffic to a single page.
+    - **Behind the form:** Appears after a visitor submits one of your forms, typically on the thank-you page. The submitted values are passed to the Superhuman, so the conversation starts with context about who the visitor is.
+
+    ## Before the conversation
+
+    ### What 1mind can capture
+
+    Salesforce doesn't set a tracking cookie on your website, so known visitors are identified by values your website passes to the Superhuman:
+
+    - **Salesforce Lead or Contact ID:** For example, from a logged-in session, a personalized email link, or your marketing automation platform. 1mind reads the record directly.
+    - **Email address:** If no Salesforce ID is available but an email is, 1mind looks up the Lead or Contact by email.
+    - **UTMs and URL values:** Campaign, source, medium, and other values in the page URL. These are written back after the conversation for attribution.
+    - **Other session values:** Anything else your site stores in the session, such as first-party cookies or data from de-anonymization tools like 6sense.
+    - **Form values (behind-the-form only):** The fields the visitor just submitted.
+
+    <Note>
+      Without a Salesforce ID or email from your website, the Superhuman treats the visitor as anonymous until they identify themselves in the conversation.
+    </Note>
+
+    ### What 1mind can read
+
+    For a known Lead or Contact, 1mind reads the fields you approve, such as name, title, company, industry, lead source, status, rating, and lead score. With the optional permissions, it can also read the related Account, open Opportunities, recent Events, and Campaign membership, for example to recognize a webinar attendee or a stalled deal.
+
+    <Tip>
+      Summarize engagement history into a few custom fields, such as a recent web activity summary or an email engagement score, populated by Flow or a scheduled job. 1mind can read these in the first seconds of a conversation, which is much faster than querying raw activity records.
+    </Tip>
+
+    ### Deciding what the Superhuman says
+
+    Knowing something about a visitor doesn't mean the Superhuman should mention it. For example, if your website passes a Lead ID, should the Superhuman greet the visitor by name before they've introduced themselves?
+
+    You make this decision **field by field**. For each value, choose whether the Superhuman can reference it in conversation, or use it only in the background and write it back to Salesforce afterward.
+
+    <Tip>
+      Start conservative and expand over time as you see how visitors respond.
+    </Tip>
+
+    ### How 1mind treats identity
+
+    - A visitor is treated as a known Lead or Contact when 1mind has a trusted identifier: a Salesforce ID or email address passed by your site, or an email address provided during the conversation.
+    - 1mind assigns each visitor a 1mind visitor ID, which can be written to Salesforce to link repeat conversations. The visitor ID is never used on its own to identify a person.
+    - Without a trusted identifier, the conversation starts anonymously.
+
+    ## During the conversation
+
+    While the visitor is talking with the Superhuman, 1mind can interact with Salesforce in the following ways.
+
+    ### Identifying visitors mid-conversation
+
+    If 1mind couldn't identify the visitor before the conversation, it can try again once the visitor shares their email address. 1mind searches Salesforce for a matching Lead or Contact and, if one exists, brings the approved fields (and related Account or Opportunity context, if enabled) into the Superhuman's context.
+
+    The Superhuman can then tailor the rest of the conversation, following the same field-by-field rules you set in [Deciding what the Superhuman says](#deciding-what-the-superhuman-says). If no match is found, the conversation continues and the visitor's details are written to Salesforce after the conversation, based on your create and update rules.
+
+    ### Collecting form information in conversation
+
+    Instead of a form, the Superhuman can ask the questions your contact or demo-request form would normally ask, such as name, company, or role. The answers are written to the Lead or Contact fields you choose after the conversation.
+
+    ### Booking meetings
+
+    Meeting booking and rep routing are handled by 1mind calendaring. See [Calendar routing](/using/sub-agents/calendar-routing). Meetings booked through the Superhuman are written back to Salesforce as part of the conversation outcome.
+
+    ## After the conversation
+
+    When the conversation ends, 1mind writes what it learned back to Salesforce. You decide where that data lives, which fields to capture, and how existing records are handled.
+
+    ### Where conversation data lives
+
+    | Option | Benefits | Considerations |
+    | --- | --- | --- |
+    | **Lead and Contact fields** | Simple to set up, easy for sellers to see, and usable in reports, Flows, and assignment rules | Holds only the most recent conversation. Each new conversation replaces the previous values. |
+    | **Follow-up Task** | One Task per conversation, assigned to the record owner with a summary and recommended next step. The most common handoff to sales. | Adds to reps' Task lists, so most teams create Tasks only for qualified conversations. |
+    | **1mind Conversation custom object** | One record per conversation, related to the Lead or Contact, preserving full history and keeping Superhuman data separate from core fields | Requires creating the object, its fields, and page layouts. |
+    | **Campaign membership** | Adds the Lead or Contact to a 1mind campaign with a member status, such as Engaged or Meeting Booked. Fits your existing campaign reporting and attribution. | Records that a conversation happened and its outcome, not the conversation details. Pair it with fields or a Task. |
+
+    Many teams combine options: key fields on the Lead and Contact for routing and reporting, a Task for qualified conversations, and campaign membership for attribution. 1mind Services can review your org with you to determine the best fit.
+
+    ### Recommended fields
+
+    All fields are optional, but **we strongly recommend creating dedicated fields to capture conversation data**. Without them, conversation data has nowhere to land in Salesforce, and sellers would need to read full transcripts to understand each conversation.
+
+    The most valuable fields are the conversation summary, key topics discussed, and pain points. 1mind can also derive other information that matters to your team, such as budget, authority, timeline, competitors mentioned, or the recommended next step, following the qualification framework you use, such as BANT, MEDDPICC, or SPICED. Create a field for it in Salesforce, and 1mind Services will include it in the integration.
+
+    Answers the visitor gives in conversation, such as the questions your demo-request form would normally ask, are written to the Lead or Contact fields you choose.
+
+    The tables below are a suggested starting point. Your final field list is confirmed in the field mapping worksheet.
+
+    <Note>
+      Salesforce API names can't start with a number. A field labeled **1mind Summary** gets the API name `X1mind_Summary__c` by default. Record the API names, not the labels, in your field mapping worksheet.
+    </Note>
+
+    **Lead and Contact fields**
+
+    Create the same fields on both Lead and Contact, and map them so they carry over when a Lead is converted. Each field holds data from the most recent conversation.
+
+    | Field label | Type | Contents |
+    | --- | --- | --- |
+    | 1mind Visitor ID | Text | 1mind visitor ID |
+    | 1mind Last Conversation ID | Text | ID of the most recent conversation |
+    | 1mind Last Conversation Date | Date/Time | When the most recent conversation ended |
+    | 1mind Conversation Signal | Picklist | Conversation Signal: Qualified, Unqualified, No outcome, or Other |
+    | 1mind Meeting Booked | Checkbox | True only when the scheduler confirms a booking |
+    | 1mind Summary | Long Text Area | Short summary for sellers |
+    | 1mind Top Topics | Long Text Area | Key topics discussed |
+    | 1mind Pain Points | Long Text Area | Pain points the visitor described |
+    | 1mind Product Interest | Text or Picklist | Products the visitor asked about |
+    | Custom fields | Any | Any additional information you want derived from the conversation, such as budget, timeline, or competitors |
+
+    The Conversation Signal reflects the outcome of the conversation. For example, **Qualified** means the visitor met your qualification criteria during the conversation.
+
+    <Note>
+      Match your picklist values exactly to the Conversation Signal values 1mind sends, including capitalization. The defaults are **Qualified**, **Unqualified**, **No outcome**, and **Other**. If your team renames its outcomes in 1mind, update the picklist to match. Otherwise, workflows that filter on a value 1mind never sends won't run.
+    </Note>
+
+    **Follow-up Task (optional)**
+
+    | Field | Contents |
+    | --- | --- |
+    | Subject | For example, "1mind Superhuman follow-up" |
+    | Description | Conversation summary and recommended next step |
+    | Related To (WhoId / WhatId) | The Lead or Contact, and optionally the Account, Opportunity, or Campaign |
+    | Assigned To (OwnerId) | The record owner, or the owner set by your assignment rules |
+    | Priority, Status, Type, Due Date | Set by your rules, for example High priority and due within 24 hours for Qualified conversations |
+    | 1mind Conversation ID, Key Topics, Recommended Next Action, Objections | Optional custom Task fields |
+
+    **1mind Conversation custom object (optional)**
+
+    One record per conversation, related to the Lead or Contact.
+
+    | Field | Type | Contents |
+    | --- | --- | --- |
+    | Conversation ID | Text (External ID, unique) | Conversation ID |
+    | Visitor ID | Text | 1mind visitor ID |
+    | Started / Ended | Date/Time | Conversation start and end |
+    | Conversation Signal | Picklist | Same values as the Lead and Contact field |
+    | Summary | Long Text Area | Short summary for sellers |
+    | Transcript URL | URL | Link to the full conversation transcript |
+    | Product Interest, Pain Points, Objections, Next Action | Long Text Area | Captured only from what the visitor said |
+    | Meeting Booked | Checkbox | True only when the scheduler confirms a booking |
+    | Source URL, UTM Campaign | Text | Page and campaign where the conversation started |
+
+    ### Creating and updating Leads and Contacts
+
+    1mind matches visitors to existing records by Salesforce ID or email address:
+
+    - **Existing Contact:** 1mind updates the Contact.
+    - **Existing Lead:** 1mind updates the Lead.
+    - **No match:** 1mind creates a new Lead, if you allow it. 1mind can run your active Lead assignment rules when it creates the Lead, so it reaches the right owner or queue.
+
+    You define how 1mind handles existing records, **field by field**:
+
+    - **Fill empty fields only:** Common for standard fields such as first name, last name, and company.
+    - **Overwrite with what the visitor said:** Useful for fields that go out of date, such as title.
+    - **Conditional rules:** Rules can reference other Salesforce fields. For example, if a Contact belongs to a customer Account, leave their fields unchanged and log the conversation only as a Task or custom object record.
+
+    If a marketing automation platform such as Marketo, Pardot, or HubSpot also creates people in Salesforce, decide which system creates new people first. This prevents duplicate records and keeps your routing intact.
+
+    | If | Then 1mind |
+    | --- | --- |
+    | Salesforce owns lead creation and assignment | Writes the Lead or Contact (and any Task, custom object record, or campaign membership) directly to Salesforce |
+    | Your marketing automation platform owns lead creation | Writes to that platform first. Your existing sync creates the Lead in Salesforce, and 1mind does not also create it in Salesforce. |
+
+    1mind does not change owner, lead status, lifecycle stage, or opportunity stage unless you request it. Your Flows and assignment rules continue to handle routing, alerts, and conversion.
+
+    ## Using 1mind data in Salesforce
+
+    Because conversation data is stored in standard Salesforce fields and records, you can use it anywhere Salesforce supports filters and automation:
+
+    - **Flows and assignment rules:** For example, when the 1mind Conversation Signal is Qualified, assign the Lead directly to an AE and skip SDR triage. When it's Unqualified, keep the Lead with marketing for nurture. When it's No outcome, take no action.
+    - **Tasks and alerts:** Use auto-created Tasks as the handoff to sales, and add email alerts for high-priority conversations.
+    - **List views:** Give reps a view of Leads and Contacts with a recent 1mind conversation, sorted by Conversation Signal.
+    - **Reports and dashboards:** Report on conversations, Conversation Signals, meetings, and pipeline by source, campaign, or page.
+
+    <Tip>
+      If you use the custom object, build reports on it to see every conversation over time. Lead and Contact fields only show the most recent one.
+    </Tip>
+
+    ## How the Inbound integration is built
+
+    <Steps>
+      <Step title="Integrations session">
+        1mind Services walks your team through the three conversation phases, confirms your deployment types, and shares a field mapping worksheet.
+      </Step>
+      <Step title="Field mapping worksheet">
+        Your team completes the worksheet. It's the source of truth for both teams and covers how your site identifies visitors, which Salesforce fields 1mind reads, what the Superhuman can reference in conversation, which fields 1mind writes after the conversation, your Task and assignment rules, and your update rules. Use Salesforce API names, not labels.
+      </Step>
+      <Step title="Salesforce fields and connection">
+        Your team creates the Salesforce fields (and, optionally, the custom object), sets up the integration user, then connects your sandbox and production orgs. See [Salesforce OAuth and package install](/configuring/integrations/salesforce/oauth-setup).
+      </Step>
+      <Step title="Sandbox page">
+        Your web development team places the Superhuman on a sandbox page using the launcher scripts 1mind provides, and passes the visitor identifiers agreed in the worksheet.
+      </Step>
+      <Step title="Build">
+        1mind Services builds the integration.
+      </Step>
+      <Step title="Test and go live">
+        Both teams test known and anonymous visitors, Lead and Contact handling, and Task creation and assignment in sandbox, iterate as needed, then connect production.
+      </Step>
+    </Steps>
+
+    ## Inbound FAQs and troubleshooting
+
+    <AccordionGroup>
+      <Accordion title="Will my sellers need to read the full transcript?">
+        No. The recommended fields and the follow-up Task give sellers the summary, key topics, pain points, and recommended next step at a glance. The full transcript is available when they need more detail.
+      </Accordion>
+
+      <Accordion title="Will the Superhuman greet visitors by name?">
+        Only if you allow it. You choose field by field which Salesforce values the Superhuman can reference. All other values are used only in the background and written back to Salesforce.
+      </Accordion>
+
+      <Accordion title="Why wasn't a known visitor recognized?">
+        Salesforce doesn't track website visitors on its own. Confirm that your website passes a Salesforce ID or email address to the Superhuman on that page. Without one, the visitor appears anonymous until they share their email in the conversation.
+      </Accordion>
+
+      <Accordion title="Can the conversation replace a short form?">
+        Yes. If your form asks only a few questions, the Superhuman can collect the answers in conversation and write them to the Lead or Contact afterward.
+      </Accordion>
+
+      <Accordion title="Why wasn't a Lead created or updated after a conversation?">
+        Confirm that the visitor provided a trusted identifier. Anonymous visitors who never share an email address don't create or update a record. If they did, review your create and update rules, your Salesforce duplicate and validation rules, and whether your marketing automation platform creates Leads first. Salesforce also requires a **last name** and a **company** to create a Lead, in addition to the email. If the visitor didn't share them, the Lead can't be created unless your mapping provides a default value.
+      </Accordion>
+
+      <Accordion title="Why am I seeing duplicate Leads?">
+        This usually happens when both 1mind and a marketing automation sync create the same person. Review which system creates people first under [Creating and updating Leads and Contacts](#creating-and-updating-leads-and-contacts).
+      </Accordion>
+
+      <Accordion title="Why didn't my Flow or assignment rule run?">
+        Compare the Flow's entry criteria to the exact values 1mind writes, including picklist values. For new Leads, confirm that 1mind is set to run your active assignment rules.
+      </Accordion>
+
+      <Accordion title="Why are fields not being written?">
+        The integration user may be missing object permissions or field-level security on those fields. Confirm the fields are editable by the integration user and that their API names match your field mapping.
+      </Accordion>
+
+      <Accordion title="The integration was working and has stopped.">
+        The integration user may have been deactivated, its password or permissions changed, or the 1mind app's access revoked. Your org may also have reached its daily API limit. Contact 1mind Services to investigate.
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+  <Tab title="Ride-Along">
+    The 1mind Salesforce integration connects your Ride-Along Superhuman to Salesforce before and after every call. Ride-Along joins a scheduled or live Zoom, Microsoft Teams, or Google Meet call alongside your rep, and a single call can include several members of your team and several external attendees.
+
+    The integration runs two workflows:
+
+    - **Pre-call:** Reads the attendees' Contacts, their Account, and the in-scope Opportunity from Salesforce, so the Ride-Along joins knowing the account, the deal, and who is attending.
+    - **Post-call:** Writes what happened on the call back to Salesforce, with one record for the meeting and one for each attendee.
+
+    <Info>
+      1mind Services builds each integration with your team, using the Ride-Along integration mapping worksheet to agree on exactly which fields 1mind reads and writes.
+    </Info>
+
+    ## Ride-Along decisions
+
+    Your answers to these questions are captured in the mapping worksheet and shape how your integration is built.
+
+    | Decision | Where it's covered |
+    | --- | --- |
+    | Which email domains belong to your company | [Before the call](#before-the-call) |
+    | Which Salesforce fields the Ride-Along knows before a call | [What 1mind reads](#what-1mind-reads) |
+    | Which Opportunity to load when an Account has more than one open | [Choosing the Opportunity](#choosing-the-opportunity) |
+    | Whether to create the Ride-Along custom objects | [Where call data lives](#where-call-data-lives) |
+    | Which existing fields 1mind updates, and whether it can overwrite what a rep entered | [Updating your existing fields](#updating-your-existing-fields) |
+    | Which optional extras to turn on | [Optional extras](#optional-extras) |
+
+    ## Ride-Along requirements
+
+    - A Salesforce **System Administrator**, to install the 1mind app, create the custom objects, and provide field API names.
+    - 1mind Console access for your Salesforce admin and integration owners (through SSO, if enabled).
+    - A Salesforce **sandbox** (strongly recommended). 1mind connects to your sandbox first, then to production once testing is complete.
+    - **Test records** in your sandbox: a Contact with a related Account and an open Opportunity.
+
+    ### Ride-Along permissions
+
+    The integration user needs these object permissions. Field-level security should expose only the fields in your mapping worksheet.
+
+    | Object | Access | Required | Purpose |
+    | --- | --- | --- | --- |
+    | Contact | Read | Yes | Match external attendees and read their details |
+    | Account | Read | Yes | Read account context for the briefing |
+    | Opportunity | Read | Yes | Read deal context for the briefing |
+    | Ride-Along Conversation (custom object) | Read, Create, Edit | Recommended | Write one record per meeting |
+    | Ride-Along Attendee (custom object) | Read, Create, Edit | Recommended | Write one record per attendee |
+    | Lead | Read | Optional | Match attendees who are Leads rather than Contacts |
+    | Contact, Lead, Opportunity | Edit | Optional | Required only if 1mind updates your existing fields after the call |
+    | Task | Create | Optional | Required only if 1mind logs a Task |
+    | CampaignMember | Create, Edit | Optional | Required only if 1mind adds attendees to a Campaign |
+
+    ## How the Ride-Along integration works
+
+    | Phase | When | What 1mind does with Salesforce |
+    | --- | --- | --- |
+    | **Before the call** | The meeting is scheduled or about to start | Matches external attendees to Contacts, then reads their Account and the in-scope Opportunity to prepare the Ride-Along |
+    | **During the call** | Your team and the attendees are meeting | Uses that context to assist your rep. Seller-only CRM context is never shared with external attendees. |
+    | **After the call** | The meeting has ended | Writes a Ride-Along Conversation record and one Ride-Along Attendee record per person, plus any existing fields and extras you choose |
+
+    ## Before the call
+
+    The pre-call workflow runs in four steps:
+
+    1. **Find external attendees.** 1mind compares the attendee emails on the meeting invite with your company's email domains. Anyone outside those domains is treated as external.
+    2. **Match attendees to Salesforce.** External attendees are matched to Contacts by email address.
+    3. **Pull deal context.** From each matched Contact, 1mind reads the related Account and the in-scope Opportunity.
+    4. **Load the Ride-Along.** The fields you choose are loaded into the Ride-Along before it joins, along with what was discussed in earlier Ride-Along conversations with that account.
+
+    <Warning>
+      List **every** email domain your reps send meeting invites from, including subsidiaries and acquired brands. 1mind adds them under **Settings → Organization → Company info**. If a domain is missing, colleagues on that domain are treated as external attendees.
+    </Warning>
+
+    <Tip>
+      Without the integration, reps can still type context into the **Meeting Context** field in the 1mind Console when they add the Ride-Along to a meeting.
+    </Tip>
+
+    ### What 1mind reads
+
+    The fields marked **Matching** are the minimum 1mind needs. The rest are a suggested starting point: add the fields your reps want the Ride-Along to know, such as qualification fields, and remove any you don't want 1mind to read. Use exact API names. Pre-call context can't be loaded from field labels.
+
+    **Opportunity**
+
+    | Field | API name | Used for |
+    | --- | --- | --- |
+    | Opportunity ID | `Id` | Matching |
+    | Account | `AccountId` | Matching |
+    | Closed | `IsClosed` | Matching. Limits pulls to open Opportunities. |
+    | Opportunity Owner | `OwnerId` | Context. Can be used to pick the Opportunity owned by the rep on the invite. |
+    | Opportunity Name | `Name` | Context |
+    | Stage | `StageName` | Context |
+    | Close Date | `CloseDate` | Context |
+    | Amount | `Amount` | Context |
+    | Opportunity Type | `Type` | Context |
+    | Next Step | `NextStep` | Context |
+
+    **Contact**
+
+    | Field | API name | Used for |
+    | --- | --- | --- |
+    | Contact ID | `Id` | Matching |
+    | Email | `Email` | Matching. Compared with attendee emails on the invite. |
+    | Account | `AccountId` | Matching |
+    | First Name, Last Name | `FirstName`, `LastName` | Context |
+    | Title | `Title` | Context. Helps the Ride-Along match technical depth to the audience. |
+
+    **Account**
+
+    | Field | API name | Used for |
+    | --- | --- | --- |
+    | Account ID | `Id` | Matching |
+    | Account Name | `Name` | Context |
+    | Account Owner | `OwnerId` | Context |
+    | Industry | `Industry` | Context |
+    | Account Type | `Type` | Context |
+    | Employees | `NumberOfEmployees` | Context |
+
+    <Note>
+      If your attendees are often Leads rather than Contacts, tell 1mind Services so Lead matching can be added.
+    </Note>
+
+    ### Choosing the Opportunity
+
+    When an Account has more than one open Opportunity, you and 1mind Services agree on which one to load. Common rules are:
+
+    - Open Opportunities only.
+    - The Opportunity owned by the rep on the meeting invite.
+
+    ## During the call
+
+    Your rep leads the meeting. The Ride-Along assists using the context loaded before the call. Seller-only CRM context, such as deal amount or stage, is never shared with external attendees.
+
+    ## After the call
+
+    When the call ends, 1mind writes what happened back to Salesforce through the same Salesforce connection.
+
+    ### Where call data lives
+
+    We recommend two custom objects. 1mind writes one **Ride-Along Conversation** record per meeting and one **Ride-Along Attendee** record per person on the call, linked together. Because both are related to the Contact, Lead, Account, and Opportunity, each of those records shows its Ride-Along conversations.
+
+    | Object | Suggested API name | What it stores |
+    | --- | --- | --- |
+    | Ride-Along Conversation | `Ride_Along_Conversation__c` | One record per meeting: summary, transcript, key topics, pain points, and next steps, linked to the Opportunity and Account |
+    | Ride-Along Attendee | `Ride_Along_Attendee__c` | One record per person on the call: name, title, sentiment, priority rank, and a stakeholder summary, linked to the Conversation and the Contact or Lead |
+
+    <Note>
+      Your Salesforce admin creates both objects using the field lists below. 1mind's Salesforce connection doesn't create them. You can keep the suggested API names or use your own and record them in the mapping worksheet.
+    </Note>
+
+    **Ride-Along Conversation fields**
+
+    | Field | Suggested API name | Type | What 1mind writes |
+    | --- | --- | --- | --- |
+    | Meeting Title | `Meeting_Title__c` | Text | Title of the calendar event |
+    | Meeting Start | `Meeting_Start__c` | Date/Time | When the meeting started |
+    | Meeting End | `Meeting_End__c` | Date/Time | When the meeting ended |
+    | Duration (Seconds) | `Duration_Seconds__c` | Number | Length of the conversation |
+    | Organizer | `Organizer__c` | Text | Rep who scheduled the meeting |
+    | Meeting Provider | `Meeting_Provider__c` | Picklist | Zoom, Microsoft Teams, or Google Meet |
+    | Conversation URL | `Conversation_URL__c` | URL | Link to the full conversation in 1mind |
+    | Opportunity | `Opportunity__c` | Lookup (Opportunity) | The in-scope Opportunity found before the call |
+    | Account | `Account__c` | Lookup (Account) | The Account matched before the call |
+    | Summary | `Summary__c` | Long Text Area | Summary of the conversation |
+    | Full Transcript | `Full_Transcript__c` | Long Text Area (131,072) | Complete conversation transcript |
+    | Key Topics | `Key_Topics__c` | Long Text Area | Main themes discussed |
+    | Pain Points | `Pain_Points__c` | Long Text Area | Problems the attendees described |
+    | Next Steps | `Next_Steps__c` | Long Text Area | Agreed next steps |
+    | Action Items | `Action_Items__c` | Long Text Area | Follow-ups and who owns them |
+    | Deal Progression Plan | `Deal_Progression_Plan__c` | Long Text Area | Suggested plan to move the deal forward |
+
+    <Warning>
+      Text longer than a Salesforce field's length is cut off. Long Text Area fields default to 32,768 characters, which a long meeting's transcript can exceed. Set **Full Transcript** to the maximum length, 131,072 characters, when you create the field.
+    </Warning>
+
+    **Ride-Along Attendee fields**
+
+    | Field | Suggested API name | Type | What 1mind writes |
+    | --- | --- | --- | --- |
+    | Conversation | `Ride_Along_Conversation__c` | Lookup (Ride-Along Conversation) | Links the attendee to the meeting |
+    | Contact | `Contact__c` | Lookup (Contact) | The attendee's Contact, matched by email |
+    | Lead | `Lead__c` | Lookup (Lead) | Used when the attendee is a Lead rather than a Contact |
+    | Name | `Attendee_Name__c` | Text | Attendee's name |
+    | Email | `Email__c` | Email | Attendee's email |
+    | Title | `Title__c` | Text | Attendee's job title |
+    | Priority Rank | `Priority_Rank__c` | Picklist | P1 for C-level, P2 for VP or director, lower for others |
+    | Sentiment | `Sentiment__c` | Picklist | Overall sentiment and engagement on the call |
+    | Stakeholder Summary | `Stakeholder_Summary__c` | Long Text Area | What this person said and cared about |
+    | Next Action | `Next_Action__c` | Long Text Area | Follow-up for this person |
+
+    ### Updating your existing fields
+
+    If your reps fill in fields after calls today, such as Next Step on the Opportunity, 1mind can fill them from the conversation instead. For each field, list the object, the exact API name, and whether 1mind can **overwrite** a value a rep already entered.
+
+    | Example | API name | What 1mind writes | Overwrite? |
+    | --- | --- | --- | --- |
+    | Opportunity Next Step | `NextStep` | Agreed next step from the call | Your choice |
+
+    This section is optional. If you leave it empty, 1mind doesn't change your existing Contact, Lead, Account, or Opportunity fields.
+
+    ### Optional extras
+
+    | Option | Object | What it does |
+    | --- | --- | --- |
+    | **Log a Task** | Task | Logs the conversation on the activity timeline of the attendees and the Opportunity or Account, with the summary, key topics, and next steps. |
+    | **Add to a Campaign** | CampaignMember | Adds attendees to a Campaign with a member status, for attribution. You choose the Campaign and status. |
+    | **Qualification fields** | Ride-Along Conversation | Adds qualification fields filled from the conversation, such as budget, authority, need, timeline, decision criteria, champion, and competition, following your methodology (for example BANT or MEDDPICC). Your admin adds these fields to the Conversation object. |
+    | **Deal signals** | Ride-Along Conversation | Adds products mentioned, objections raised, competitors, and use cases discussed. Your admin adds these fields to the Conversation object. |
+
+    ### Record access
+
+    Transcripts, stakeholder summaries, and attendee sentiment can be sensitive. Use profiles, permission sets, and sharing settings to limit the Ride-Along objects and fields to the teams that should see them.
+
+    ## Using Ride-Along data in Salesforce
+
+    - **Deal reviews:** Open an Opportunity or Account to see every Ride-Along conversation, with its summary, next steps, and attendees.
+    - **Stakeholder mapping:** Use Attendee records to see who has joined calls, their priority rank, and their sentiment over time.
+    - **Flows:** For example, create Tasks from action items, or alert the Opportunity owner when a new P1 stakeholder joins a call.
+    - **Reports and dashboards:** Report on Ride-Along conversations by Account, Opportunity, stage, or rep.
+
+    ## How the Ride-Along integration is built
+
+    <Steps>
+      <Step title="Integrations session">
+        1mind Services walks your team through the pre-call and post-call workflows and shares the Ride-Along integration mapping worksheet.
+      </Step>
+      <Step title="Setup checklist">
+        Your team provides your company email domains, Console access for your admins, and the Opportunity scope rule.
+      </Step>
+      <Step title="Mapping worksheet">
+        Your team chooses the pre-call fields, confirms the custom object fields, lists any existing fields to update, and marks optional extras. Use exact API names, not labels.
+      </Step>
+      <Step title="Salesforce objects and connection">
+        Your admin creates the Ride-Along custom objects in sandbox and connects Salesforce. See [Salesforce OAuth and package install](/configuring/integrations/salesforce/oauth-setup).
+      </Step>
+      <Step title="Build">
+        1mind Services builds the pre-call and post-call workflows.
+      </Step>
+      <Step title="Test and go live">
+        Both teams test with sandbox records and meetings, confirm the right Contacts, Account, and Opportunity are loaded and written, then repeat the setup in production.
+      </Step>
+    </Steps>
+
+    ## Ride-Along FAQs and troubleshooting
+
+    <AccordionGroup>
+      <Accordion title="Why was a colleague treated as an external attendee?">
+        Their email domain probably isn't in your company domains. Send the missing domain to 1mind Services so it can be added under Settings → Organization → Company info.
+      </Accordion>
+
+      <Accordion title="Why didn't the Ride-Along know about an attendee?">
+        The attendee's invite email may not match a Contact in Salesforce, or they may be a Lead. Confirm the email on the Contact matches the invite, and tell 1mind Services if attendees are often Leads.
+      </Accordion>
+
+      <Accordion title="Why did the Ride-Along load the wrong Opportunity?">
+        Review the Opportunity scope rule with 1mind Services. For example, limit pulls to open Opportunities, or to the one owned by the rep on the invite.
+      </Accordion>
+
+      <Accordion title="Can prospects see our CRM data?">
+        No. Seller-only context from Salesforce is used to assist your team and is never shared with external attendees during the call.
+      </Accordion>
+
+      <Accordion title="Why aren't Ride-Along records appearing after a call?">
+        Confirm the custom objects exist with the API names in your mapping worksheet, and that the integration user has Create and Edit access to them and their fields.
+      </Accordion>
+
+      <Accordion title="Will 1mind overwrite what my reps enter?">
+        Only for the existing fields you list and mark **Overwrite: Yes**. Everything else 1mind writes goes to the Ride-Along custom objects.
+      </Accordion>
+
+      <Accordion title="The integration was working and has stopped.">
+        The 1mind Integration Client app may have been uninstalled or blocked, or the integration user deactivated or its permissions changed. Contact 1mind Services to investigate.
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+</Tabs>
+
+## Disconnecting Salesforce
+
+To stop syncing, go to **Workspace → Integrations** in the 1mind Console, open the Salesforce connection, and select **Disconnect** on each environment's tile.
+
+<Note>
+  The Console won't disconnect Salesforce while a workflow still uses the connection. Change or remove that workflow first, then disconnect.
+</Note>
+
+To revoke 1mind's access on the Salesforce side, see [Revoke 1mind's access](/configuring/integrations/salesforce/oauth-setup#revoke-1mind%E2%80%99s-access).
+
+After you disconnect, the Inbound Website SDR and Ride-Along no longer read from or write to Salesforce. Existing field values, Tasks, and records remain in Salesforce.
+
+## Support
+
+For help, contact 1mind Services with your Salesforce org ID, the conversation or meeting ID, and the approximate time it happened.
