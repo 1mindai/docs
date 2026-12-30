@@ -1,70 +1,118 @@
 ---
 title: "Settings & Administration"
-description: "Manage configuration at three scopes, Workspace, Organization, and Personal, including workspace members, organization users and roles, company info, data retention, and Speech."
+description: "What each Settings tab controls and who sees it: Personal, Workspace, Organization, People & Access and Team tasks, including Company info, data retention and Speech."
 contentType: "reference"
 status: "published"
 public: true
 ---
 
-**Settings** manages configuration at three scopes, plus **People & Access** for who can use 1mind. Always confirm the scope before saving, a similarly named control can have a very different impact at each level.
+Open **Settings** from the left sidebar. Settings has five tabs. Check which tab you're on before you save: a change on **Organization** applies to every workspace, while a change on **Workspace** applies only to the workspace you're in.
 
-| Scope | Controls | Where to open it |
-| --- | --- | --- |
-| **Workspace** | Workspace name, slide-translation languages and glossary | **Settings → Workspace** |
-| **Organization** | Organization profile, workspace directory, retention, org-wide Speech | **Settings → Organization** |
-| **People & Access** | Invitations, workspace roles, and access across every workspace | **Settings → People & Access** |
-| **Personal** | Your profile, password, Gmail connection, theme, sign-out | Account menu → **My profile** |
-
-<Note>**Company info** is an important exception: it appears under Organization, but its values belong to the **current workspace** and can be used by every Superhuman there, but it does not update every workspace. By contrast, **Speech** settings are organization-wide and apply across workspaces and deployments.</Note>
-
-## Workspace settings
-
-- **General**: rename the current workspace (Save is available only after the name changes). Notify teammates who rely on the name.
-- **Multilingual Slide Translation**: choose target languages (English is the implicit source) and build a **Translation glossary** for terms that should be preserved or translated a specific way. The add-term form requires at least one target language; you can import from pronunciations or CSV.
-
-### Roles
-
-1mind has five roles. **Super Admin** is organization-wide; the other four apply within a workspace.
-
-| Role | Use it for |
+| Tab | What it controls |
 | --- | --- |
-| **Super Admin** | Organization administrators. Manages every workspace, organization settings, and organization-wide access. |
-| **Workspace Admin** | The person running a workspace. Manages its people, integrations, workflows, knowledge, and deployments. |
-| **Superhuman Manager** | People training Superhumans. Can train, upload, create, edit, and assign knowledge, and promote versions to production. Cannot delete library content or manage people or workspace credentials. |
-| **Member** | Reps and other users. Can use their Superhumans and access their own meetings and related context. |
-| **Viewer** | Access to permitted conversations and reports. Can export and submit feedback, but cannot view Superhuman configuration. |
+| **Personal** | Your own profile, sign-in security, scheduling, email and notifications. Changes affect only you. |
+| **Workspace** | The current workspace: its name, brand kit, slide translation and Ride-Along auto-join |
+| **Organization** | Settings for the whole organization: company info, data retention, security, Speech, recording, Assistant usage and email limits. Changes apply to every workspace. Only Super Admins see this tab. |
+| **People & Access** | Who can use 1mind and their role in each workspace |
+| **Team tasks** | Every open task in the organization and who has it |
 
-These summaries are orientation. For the complete matrix of who can do what, see [Roles and permissions](/configuring/administration/roles-and-permissions). Grant the least access required, then verify the person's actual tasks.
+<Frame>
+  <img src="/images/administration/settings-organization-retention.png" alt="Settings with the Organization tab open on Security and Compliance, showing the five tabs, the Organization sections, and the Conversation data and Meeting recordings retention settings" />
+</Frame>
 
-## Organization settings
+## Personal
 
-- **General**: update the organization profile/logo and manage the workspace list (**Create Workspace**, rename).
-- **Company info** *(workspace-scoped)*, structured company facts every Superhuman in the current workspace can use: an organization overview and products/services, links to share with visitors (added only when canonical and safe), and **Website URLs** queued for Knowledge Hub crawling. Removing a URL stops future crawls but does not delete already-collected content, delete that in Knowledge Hub separately.
-- **Security and Compliance**: data retention and Legal Hold (see below).
-- **Speech** *(organization-wide)*, **Text replacements** (normalize speech-to-text spellings to a canonical term) and **Pronunciations** (define a spoken rendering per locale). Both support JSON/CSV import up to 500 rows. A saved pronunciation is a hint, not a guarantee, and it is live for your whole account as soon as you save it. See [Pronunciations](/configuring/administration/pronunciations) for who sets them up and how to write and test one.
+Your own settings. Open them from **Settings → Personal**, or from **Profile** in the profile menu at the bottom of the left sidebar.
 
-### Data retention and Legal Hold
+- **General:** your name, your password and multi-factor authentication. Your email address can't be changed here.
+- **Scheduling & Meeting:** your meeting link, out-of-office, calendar and conferencing connections, Ride-Along auto-join, and your availability and time zone.
+- **Email:** connect your Gmail or Outlook mailbox so your Superhuman can sync and send email for you, set your daily sending limit (up to 50), your booking link for campaigns, and whether every AI reply waits as a draft for your approval.
+- **Notifications:** follow-up emails after a meeting, and [meeting prep emails](/using/superhumans/ride-along/meeting-prep-emails) before one.
+- **Tasks:** tasks from your notifications that still need you.
 
-<Warning>
-  Retention options are 30/60/90/180/365 days or Indefinite; data older than the selected period is described as permanently deleted unless **Legal Hold** is enabled. Treat a shorter period as a potentially irreversible deletion decision, and confirm legal/privacy/operational requirements first. Do not rely on the Legal Hold UI switch alone as evidence a preservation requirement is satisfied, coordinate covered data, effective time, and required evidence with an authorized administrator and your legal/compliance owner before enabling, disabling, or relying on it.
-</Warning>
-
-## People & Access
-
-**Settings → People & Access** manages people and workspace roles in one place: invite people with **Add people**, filter by workspace, status, or role, and open **Manage** on a person to change their roles or remove their access. **Compare roles** shows what each role can do. **Super Admin** is organization-level access spanning all workspaces; other roles are assigned per workspace. Invitations expire **seven days** after sending. Grant the least access required and use Super Admin only for organization-wide administration.
-
-## Personal settings (My profile)
-
-Update your name (email is read-only) and, under **Security**, change a local password. The password form applies only when you have a local 1mind password, **SSO-only users** manage credentials through the organization's identity provider; an existing local user joining an SSO-enabled organization may enter their password once to link identities, then sign in through the provider. **Theme** (Light/Dark/Match system) is a personal display preference only.
+The theme (Light, Dark or Match system) is under **Appearance** in the same profile menu.
 
 ### Password requirements
 
-A local 1mind password, set at sign-up or changed under **Security**, must contain at least 15 characters, including 1 capital letter, 1 lowercase letter, 1 number, and 1 special character.
+A local 1mind password, set at sign-up or changed under **Personal → General**, must contain at least 15 characters, including 1 capital letter, 1 lowercase letter, 1 number and 1 special character.
 
-These rules apply to local 1mind passwords only. If your organization uses SSO, your identity provider sets the password rules.
+These rules apply to local 1mind passwords only. If your organization uses SSO, your identity provider sets the password rules, and the password form doesn't apply to you. An existing user joining an organization that uses SSO may enter their 1mind password once to link the two, then signs in through the identity provider.
 
-<Warning>Connecting **Gmail** starts Google's authorization flow and grants message read/modify and send permissions for the connected mailbox, an external authorization, not a harmless preference. Do not connect until the mailbox owner and organization administrator have approved the mailbox, workflow, and permissions, and never use a shared, customer-facing, or privileged mailbox as an experiment. Treat disconnect as disconnecting the 1mind Email feature, not as proof that every Google authorization or stored record was removed.</Warning>
+<Warning>Connecting a mailbox gives 1mind access to read and send email from it. Connect only a mailbox whose owner and your administrators have approved, and don't use a shared or customer-facing mailbox as an experiment. Disconnecting stops the 1mind Email feature; it isn't proof that every authorization in Google or Microsoft was removed.</Warning>
+
+## Workspace
+
+Settings for the workspace you're in. They don't change other workspaces.
+
+- **General:** rename the workspace. **Save** is available once the name changes. Let teammates who rely on the name know.
+- **Brand Kit:** the theme, brand colors and fonts your deployments use by default, including custom fonts you upload.
+- **Multilingual Slide Translation:** choose target languages (English is the source) and build a **Translation glossary** for terms that should be kept or translated a certain way. See [Multilingual support](/configuring/knowledge/multilingual).
+- **Ride-along:** auto-join settings, the Default Superhuman and per-person overrides. Shown where auto-join is enabled. See [Ride-Along auto-join](/configuring/integrations/ride-along-auto-join).
+
+A **Knowledge Hub** section also appears where 1mind has turned it on for your account.
+
+## Organization
+
+Settings for the whole organization. Only Super Admins see this tab, and every change applies to every workspace.
+
+- **General:** the organization's name and logo, and the list of workspaces (**Create Workspace**).
+- **Company info:** facts about your company that every Superhuman in every workspace can use. See [Company info](#company-info).
+- **Security and Compliance:** data retention, Legal hold, multi-factor authentication and Engagement access. See [Data retention and Legal hold](#data-retention-and-legal-hold).
+- **SSO:** single sign-on setup. Shown only where SSO is turned on for your account. See [SSO configuration](/configuring/administration/sso).
+- **Speech:** **Text replacements** (map words speech-to-text mishears to the right term) and **Pronunciations** (how your Superhumans say a term). Both apply in every workspace and accept JSON or CSV imports of up to 500 rows. A pronunciation is live for your whole account as soon as you save it. See [Pronunciations](/configuring/administration/pronunciations).
+- **Ride-along:** whether Ride-Along may save audio and video recordings of meetings. Recording is also turned on separately for each Ride-Along deployment. Turning this on doesn't obtain consent from meeting participants.
+- **Assistant usage:** how much of the team's monthly Assistant allowance each person has used.
+- **Email:** the maximum emails per day, per inbox, for every inbox in the organization without a limit of its own (30 by default, up to 150).
+
+### Company info
+
+Company info is one set of values for the whole organization. Saving it changes it for every workspace.
+
+- **Organization overview** and **Products and services:** what your company is and sells.
+- **Customer-facing links:** your trust center, security page, pricing, support, help center, customer stories, status page, careers and press kit. Add only links you're happy for visitors to receive.
+- **Website URLs:** up to 10. Adding a URL queues a crawl into the Knowledge Hub. Removing one stops future crawls but doesn't delete what was already collected; delete that in the Knowledge Hub.
+- **Email domains:** the domains your organization owns. They do two things: attendees with these domains count as internal in meetings, and saving the list lets those exact HTTPS hosts embed your booking pages. Add `www` and preview hostnames separately. Clearing the list blocks embedding.
+
+### Data retention and Legal hold
+
+Conversation data and meeting recordings have separate retention settings. Data older than the period you choose is deleted automatically.
+
+| Setting | What it covers | Options |
+| --- | --- | --- |
+| **Conversation data** | Transcripts, summaries, insights and other conversation data | 30, 60, 90 or 180 days (the default), 1 year, or Indefinite |
+| **Meeting recordings** | Video and audio recordings from Ride-Along meetings | 30, 90 or 180 days, 1 year, or Indefinite |
+
+When you shorten either period, the console asks you to confirm first, because data older than the new period is deleted. **Legal hold** stops automatic deletion of retained data, for when your organization must preserve information for legal, compliance or investigation reasons.
+
+<Warning>Treat a shorter retention period as a deletion you can't undo. Confirm your legal, privacy and operational requirements before you change it, and agree with your legal or compliance owner before turning Legal hold on or off.</Warning>
+
+The same tab also has:
+
+- **Multi-factor authentication** (where your account has it): **Optional** lets each person turn on two-factor authentication for themselves; **Required** means everyone must enroll before they can sign in.
+- **Engagement access:** whether Members can view Engagement in their workspaces. When on, Members see all accounts, contacts, conversations and account intelligence in their workspaces, whatever they own. Viewers always can.
+
+## People & Access
+
+**Settings → People & Access** manages people and workspace roles in one place. Invite people with **Add people**, filter by workspace, status or role, and select **Manage** on a person to change their roles or remove their access. **Compare roles** shows what each role can do. Invitations expire **seven days** after they're sent.
+
+### Roles
+
+1mind has five roles. **Super Admin** applies to the whole organization; the other four apply within a workspace.
+
+| Role | Use it for |
+| --- | --- |
+| **Super Admin** | Organization administrators. Manages every workspace, the Organization tab and access across the organization. |
+| **Workspace Admin** | The person running a workspace. Manages its people, integrations, workflows, knowledge and deployments. |
+| **Superhuman Manager** | People training Superhumans. Can train, upload, create, edit and assign knowledge, and publish changes. Can't delete library content or manage people or workspace credentials. |
+| **Member** | Reps and other users. Can use their Superhumans and see their own meetings and related context. |
+| **Viewer** | Access to permitted conversations and reports. Can export and submit feedback, but can't view Superhuman configuration. |
+
+For the full list of who can do what, see [Roles and permissions](/configuring/administration/roles-and-permissions). Give people the least access they need.
+
+## Team tasks
+
+**Settings → Team tasks** lists every open task in the organization and who has it, Super Admins included. Filter by workspace and status.
 
 ## Related
 
-- [SSO configuration](/configuring/administration/sso) · [Platform overview & navigation](/get-started/platform-overview) · [Knowledge Hub](/configuring/knowledge/overview) · [Personas](/using/deployments/personas)
+- [SSO configuration](/configuring/administration/sso) · [Roles and permissions](/configuring/administration/roles-and-permissions) · [Pronunciations](/configuring/administration/pronunciations) · [Platform overview & navigation](/get-started/platform-overview) · [Knowledge Hub](/configuring/knowledge/overview)

@@ -71,18 +71,20 @@ Once the Genesis User receives the invitation email, you can proceed with the se
   </Step>
   <Step title="Enter Your Email Domain">
 
-    1. On the **SSO** page, click “**Configure SSO**” 
-    2. In the SSO configuration screen, enter your organization's **domain only**:
+    1. On the **SSO** page, click **Configure SSO**.
+    2. In **Email domain**, enter your organization's **domain only**:
         - **Correct:** `company.com`
         - **Incorrect:** `user@company.com`
-    3. Click “**Generate Onboarding Link”**
-    4. You’ll see a configuration link in a modal (valid for 1 hour)
+    3. Click **Configure SSO**, then **Continue**. If your domain is already saved, this step is skipped.
+    4. The configuration link appears, valid for 1 hour. Use the copy icon next to it to copy it.
+
+    {/* TODO (DOCS-128): new screenshots of the Email domain step and the link step, from an account with SSO turned on. The two below may show the earlier button name. */}
 
     <Frame>
       <img src="/images/administration/sso/01-image.png" alt="Image" />
     </Frame>
 
-    5. Click “**Log out & open link**” to be redirected to the configuration portal:
+    5. Click **Log out & open link**. You're signed out of the console so you can test signing in through your identity provider, and the configuration portal opens:
 
     <Frame>
       <img src="/images/administration/sso/02-image.png" alt="Image" />
@@ -232,11 +234,11 @@ Your users can always sign in at [app.1mind.com](https://app.1mind.com) with the
 
 **Q: The configuration link expired. How do I get a new one?**
 
-A: Configuration links are valid for 1 hour only. Go back to 1mind Console and go to: Settings > SSO > Configure SSO to generate a new link. Complete the setup within the time limit.
+A: Configuration links are valid for 1 hour only. Sign in to the 1mind Console, go to **Settings → Organization → SSO** and click **Configure SSO**. Your domain is already saved, so click **Continue** to get a new link. Complete the setup within the time limit.
 
 **Q: I can't see SSO in Settings. Why not?**
 
-A: Either SSO isn't enabled for your account, or you don't have Admin permissions. Contact your 1mind Customer Success Manager or Services contact to enable the feature.
+A: SSO appears under **Settings → Organization** only for Super Admins, and only when SSO is turned on for your account. If you're a Super Admin and don't see it, contact your 1mind Customer Success Manager or Services contact to turn it on.
 
 **Q: SSO was working but now it's not. What happened?**
 
