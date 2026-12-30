@@ -140,9 +140,14 @@ When the script is loaded, it reads the custom attributes, as well as any other 
 
 ### Single-page sites and in-app navigation
 
-On a single-page site, where moving between pages does not fully reload the browser, the launcher starts the next page's deployment after the in-app navigation. If different pages load different deployments, a visitor moving between them sees each page's own deployment. Two deployments on the same page are unchanged: the first to load wins.
+On a single-page site, moving between pages doesn't reload the browser. The deployment switches after an in-app page change only when the new page adds its own launcher script, with a different deployment, after the address changes. A launcher loaded once stays on the same deployment for the whole visit.
 
-On a single-page site, load the launcher once, site-wide, rather than inserting it into the page as raw HTML on each navigation. A script inserted as raw HTML does not run after an in-app page change, while the launcher loaded once handles page changes itself.
+When the deployment does switch:
+
+- If a conversation is live and the visitor is still on the page, the conversation continues. The new deployment loads when it ends, if the visitor is still on that page.
+- If two deployments load on the same page, the first one stays.
+
+To load a different deployment on each section of a single-page site, use the [section router](#load-a-different-deployment-on-each-section-of-your-site) and run it again after each in-app page change, as described in [Add the router with Google Tag Manager](#add-the-router-with-google-tag-manager).
 
 ## 5. Deploying via Google Tag Manager
 
@@ -236,7 +241,7 @@ Use this when whole sections of your site need a different greeting, persona or 
 1. **List your sections and their deployments.** For each section, note its path (such as `/pricing`) and the launcher URL of the deployment it should load. Pick one deployment as the catch-all for every page that isn't in a section.
 2. **Copy the router below and fill it in.** Put exact-page exceptions first, then sections, then the catch-all. The router checks the rules in order and uses the first one that matches.
 3. **Remove every other 1mind launcher script from your site.** The router replaces them, so no page loads two deployments.
-4. **Add the router once, on every page.** Use one tag in your tag manager that fires on all pages, or add it to your site's `<head>`.
+4. **Add the router on every page.** Use one tag in your tag manager, as in [Add the router with Google Tag Manager](#add-the-router-with-google-tag-manager), or add it to your site's `<head>`.
 5. **Check each section.** After you publish, open one page from each section, and one page outside them, in a private or incognito window, and confirm the right Superhuman appears.
 
 ```html
@@ -278,7 +283,17 @@ Use this when whole sections of your site need a different greeting, persona or 
 - Replace each `YOUR_..._DEPLOYMENT` URL with the launcher URL from that deployment. Add or remove `else if` blocks to match your sections.
 - The router ignores a trailing slash, so `/pricing/` and `/pricing` match the same rule.
 - The example loads each deployment as a widget. For an embed, remove the `data-display_mode` line and add the embed `<div>` from [Placement](#2-placement) to the pages that use it.
-- This router suits sites where each page loads fully. On a single-page site, where moving between pages doesn't reload the browser, it runs only on the first page a visitor opens, and that page's deployment stays for the whole visit. Running the router again on in-app navigation doesn't switch it. Ask your 1mind CSM before using it there.
+- On a single-page site, the router has to run again after each in-app page change. Adding it to your site's `<head>` runs it only on the first page a visitor opens. Use the Google Tag Manager setup below, with both triggers.
+- The router reads the page's path. It doesn't work on sites that move between pages by changing only the part of the address after `#`.
+
+#### Add the router with Google Tag Manager
+
+1. **Turn off your existing 1mind tags.** In Google Tag Manager, pause or remove each tag that loads a 1mind launcher script, so no page loads two deployments.
+2. **Create one tag for the router.** Go to **Tags → New**, name it (for example, "1mind section router"), choose **Custom HTML** as the tag type, and paste the router script with your deployment details filled in.
+3. **Add the triggers.** Under **Triggering**, add **Initialization - All Pages**. On a single-page site, also add a **History Change** trigger set to **All History Changes**, so the router runs again after each in-app page change.
+4. **Let the tag fire more than once.** Under **Advanced Settings → Tag firing options**, choose **Once per event**.
+5. **Preview, then publish.** Use **Preview** to open one page from each section and one page outside them. Then **Submit** and **Publish** the container.
+6. **Check each section on your live site** in a private or incognito window. On a single-page site, move between sections without reloading and confirm the Superhuman changes. A conversation that's already open stays until it ends.
 
 
 ## 7. Example Usage in HTML
