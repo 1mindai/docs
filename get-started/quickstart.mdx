@@ -25,33 +25,39 @@ The Superhuman's name helps teammates identify it in the console; it is not what
 
 A Persona belongs to the workspace and can be reused. Create it before configuring the deployment.
 
-1. Switch the sidebar to **Workspace** and open **Personas**.
+1. In the sidebar, under **Workspace**, open **Personas**.
 2. Reuse an existing Persona only when its identity, voice, languages, and behavior fit.
 3. Otherwise create one: choose an appearance, set the name and identity visitors see, configure voice, add every required language, review behavior controls, and save.
 
 Creating a Persona does not attach it, you select it later in **Deployment → Basics → About**.
 
-## 3. Prepare a reusable knowledge source
+## 3. Add knowledge
 
-1. In the workspace navigation, open **Knowledge Hub** and select **Add document**.
-2. Choose **Upload file**, **Add from URL** (single page, URL list, or crawl), or **Add integrations**.
-3. Add tags and any source instructions; set **Presentable** only if assets may be shown to visitors.
-4. Complete the flow and wait for processing to finish (**Completed**).
+1. In the sidebar, under **Workspace**, open **Knowledge Hub**. In **View as**, choose **Workspace**.
+2. Select **Add knowledge**, then choose **File upload**, **Add from link** (one page, a whole website, or a CSV list of links) or, if it's listed, **Sync documents** to connect a system such as Google Drive.
+3. Add tags. Set content as presentable only if your Superhuman may show it to visitors.
+4. Under **Add to Superhumans**, keep only the Superhumans that should use this knowledge. In the **Workspace** view, every Superhuman starts selected. For a file, this option appears after you add the file.
+5. Finish adding it, then wait for its status to show **Ready**.
 
-A successful upload confirms ingestion only. It does not publish anything to Sandbox or Production.
+<Frame>
+  <img src="/images/knowledge/add-knowledge-from-link.png" alt="Add knowledge page with Add from link open, the presentable and tag settings on the right, and Add to Superhumans above the Add website button" />
+</Frame>
 
-## 4. Enable the source for this Superhuman
+**Ready** means processing finished. The knowledge is in Sandbox for the Superhumans you chose, and isn't live until you publish.
 
-1. Open the Superhuman and confirm **Sandbox** is selected.
-2. Open **Superhuman Knowledge** → **Add document → Add from Knowledge Hub**.
-3. Add the exact workspace source and confirm it appears with a **Completed** status.
+## 4. Check this Superhuman's knowledge
 
-**Completed** means processing finished, not that the source is published.
+1. In **Knowledge Hub**, open **View as**, choose your Superhuman, and select **Sandbox**. You can't add knowledge in the **Production** view.
+2. Confirm each document you added is listed and shows **Ready**.
+3. To use a document that's already in your workspace, select **Add knowledge → Add from workspace**, tick the document, and select **Add documents**.
+4. If the bar at the bottom shows unsaved edits, select **Save**.
+
+See [Knowledge Hub](/configuring/knowledge/overview) for file limits, statuses and what not to upload.
 
 ## 5. Configure the Brain in Sandbox
 
 1. Open **Brain** and confirm **Sandbox** (Production Brain is read-only).
-2. Complete required **Setup → Superhuman Info** fields; define company context, role, audience, goal, and success criteria.
+2. Complete required **Superhuman Info** fields; define company context, role, audience, goal, and success criteria.
 3. Add approved destinations in **Links**, a consistent style in **Behavior**, and current guidance in **Content**.
 4. Configure the greeting, and enable only the tools, skills, and variables the first experience needs.
 5. Select **Save** on the Brain. Waiting for the **Saved** label isn't enough.
@@ -68,12 +74,12 @@ A successful upload confirms ingestion only. It does not publish anything to San
 1. Inside the Superhuman, open **Deployments → Create deployment**.
 2. In **Basics → About**, select the Persona and confirm the identity card.
 3. Configure **Experience Builder** (surface, template, theme, brand colors, content, CTA, consent).
-4. Configure **Context** (deployment variables, optional deployment goal), **Campaign Tracking**, and **Launch Settings** (authorized domains only).
+4. Configure **Context** (deployment variables, optional deployment goal), **Tracking**, and **Launch Settings** (authorized domains only).
 5. Save and confirm no placeholder copy, private URL, secret, or unapproved asset remains.
 
 ## 8. Preview and test in Sandbox
 
-Start a new test conversation in Sandbox and verify the Persona identity, Brain behavior and boundaries, each enabled knowledge source, deployment-specific settings, and at least one edge case (missing variable, unsupported request, unmatched page, alternate language).
+Select **Preview** at the top of the console, keep **With saved changes** selected, and open your deployment. Start a new conversation and verify the Persona identity, Brain behavior and boundaries, each enabled knowledge source, deployment-specific settings, and at least one edge case (missing variable, unsupported request, unmatched page, alternate language).
 
 ## 9. Publish
 
