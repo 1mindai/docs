@@ -212,7 +212,7 @@ the event occurs; an object with event-relevant data is passed in.
 | `onConversationStarted` | A chat room is created with the Superhuman and the user | `{ timestamp }` |
 | `onConversationEnded` | The user session ends | `{ timestamp, conversationStartTimestamp, conversationEndTimestamp, conversationId, userMessagesCount, userVoiceMessagesCount, agentRepliesCount }` |
 | `onChatMessageSent` | The user sends a message (voice or text) | `{ timestamp, conversationStartTimestamp, conversationId, userMessagesCount, userVoiceMessagesCount, agentRepliesCount }` |
-| `onChatMessageReceived` | The user receives a message from the Superhuman | `{ timestamp }` |
+| `onChatMessageReceived` | The user receives a message from the Superhuman | `{ timestamp, conversationStartTimestamp, conversationId, userMessagesCount, userVoiceMessagesCount, agentRepliesCount }` |
 | `onUrlClicked` | The user clicks a URL in the chat | |
 
 **Syntax:**

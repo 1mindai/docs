@@ -36,9 +36,14 @@ Deleting a token immediately breaks anything still using it.
 
 ## Define your events
 
-Events aren't a fixed list. In **Event Definitions**, give each event a name, a description, and the payload fields it carries. Then enable the event for each Superhuman that should receive it.
+Events aren't a fixed list. In **Event Definitions**, give each event a name, a description, and the payload fields it carries.
 
-Which events are enabled depends on the environment, so enable the event in Sandbox to test it and in Production for live conversations.
+An active definition applies to every Superhuman in the workspace, in both Sandbox and Production. There's nothing to turn on for each Superhuman.
+
+- **With no active definitions,** the workspace accepts any event name.
+- **With at least one active definition,** only defined events are accepted. Any other event name is refused with a 403.
+
+Every payload field in a definition is required, so define only the fields you always send. Fields that aren't in the definition are dropped before the Superhuman sees the event.
 
 ## Send an event
 
@@ -56,14 +61,12 @@ curl -X POST https://interaction.1mind.com/platform/api/v1/webhook-events \
 | URL | `https://interaction.1mind.com/platform/api/v1/webhook-events`. Sandbox uses the same URL. |
 | Header | `x-api-key: <your token>`. No other header carries the token. |
 | `event` | The event's name, as defined in **Event Definitions**. |
-| `payload` | The event's fields, matching its definition. |
-| `externalSessionId` | Your own ID for the conversation, when your page started the conversation with one. This is the usual case for form tools and schedulers. |
-| `sessionId` | 1mind's own ID for the conversation. |
+| `payload` | The event's fields. Include every field in its definition. |
+| `externalSessionId` | Your own ID for the conversation, set on your page. Use a different ID for each conversation. This is the usual case for form tools and schedulers. See [Get the conversation ID](#get-the-conversation-id). |
+| `sessionId` | 1mind's own ID for the conversation, read with the SDK. See [Get the conversation ID](#get-the-conversation-id). |
 | `forceTurn` | Optional. Set to `false` so the Superhuman doesn't speak right away for this event. |
 
 Send exactly one of `externalSessionId` or `sessionId`. Field names are case-sensitive and must match the table exactly. Don't use query parameters.
-
-{/* TODO: blocked on Alex Quin: how a page reads 1mind's sessionId to send it back. */}
 
 A successful request returns:
 
@@ -71,12 +74,24 @@ A successful request returns:
 {"success": true, "message": "Event processed successfully", "logId": "<uuid>"}
 ```
 
-Which environment applies depends on the conversation: an event sent to a Sandbox conversation uses the Sandbox event definitions.
+## Get the conversation ID
+
+Your page supplies the ID, and your system sends it with each event. Use one of these:
+
+- **Your own ID (`externalSessionId`).** Set `data-external_session_id` on the launcher script tag, then send the same value as `externalSessionId`:
+
+  ```javascript
+  s.setAttribute('data-external_session_id', 'abc-123');
+  ```
+
+  Here `s` is the launcher script element, as in [Website embed & script installation](/configuring/integrations/website-embed). If several live conversations share an ID, the event goes to only one of them, the most recently updated.
+
+- **1mind's ID (`sessionId`).** Read `conversationId` from the SDK's `onChatMessageReceived` event, and send it as `sessionId`. It's available once the Superhuman's first reply arrives. `onConversationStarted` doesn't include it. See the [SDK reference](/developers/sdk-reference#events).
 
 ## What the Superhuman does with an event
 
 - The event is added to the conversation history, so the Superhuman sees it on its next turn.
-- The Superhuman speaks right away only when an event listener set to respond immediately is set up for that event. Send `forceTurn: false` to turn that off for one event.
+- The Superhuman speaks right away only when an event listener for that event has **Force response** turned on. Send `forceTurn: false` to turn that off for one event.
 - The latest value of each event is kept in the conversation variable `ext_event_latest_<event>`, which you can reference in your Superhuman's instructions.
 
 ## When a request is refused
@@ -84,12 +99,11 @@ Which environment applies depends on the conversation: an event sent to a Sandbo
 | Status | What it means |
 | --- | --- |
 | 401 | The `x-api-key` header is missing, or the token is invalid or deleted. |
-| 403 | The conversation belongs to another account, the event isn't enabled for that Superhuman in that environment (the response lists the enabled events), or the account is suspended. |
-| 404 | No conversation matches the ID you sent. |
-| 409 | More than one conversation has that `externalSessionId`. |
-| 400 | The conversation has already ended. This is the most common refusal: send events while the conversation is live. |
-| 422 | The body is missing `event` or `payload`, has both `externalSessionId` and `sessionId` or neither, or uses a field name spelled differently from the table. |
-| 500 | Often a payload that doesn't match the event's definition. Check the payload fields against **Event Definitions**. |
+| 403 | The conversation belongs to another account, the workspace has active event definitions and this event isn't one of them (the response lists the defined events), or the account is suspended. |
+| 400 | The conversation has already ended, and you sent `sessionId`. Send events while the conversation is live. |
+| 404 | No conversation matches the ID you sent. With `externalSessionId`, this includes a conversation that has already ended, because only live conversations are searched. |
+| 422 | The body is missing `event` or `payload`, has both `externalSessionId` and `sessionId` or neither, or misspells `event`, `payload` or the ID field. A misspelled `forceTurn` is ignored, and the event is still accepted. |
+| 500 | Often a payload that doesn't match the event's definition, such as one with a field left out. Check the payload fields against **Event Definitions**. |
 
 ## Related
 
